@@ -18,27 +18,23 @@
       --brand-grad: linear-gradient(90deg, #1e293b 0%, #3f6212 42%, #a3e635 92%);
       --emerald: #16a34a;
       --emerald-dark: #15803d;
-      --amber: #f59e0b;
-      --amber-hi: #fbbf24;
       --card-shadow: 0 12px 26px rgba(0, 0, 0, 0.48);
     }
 
     body.bright-theme {
-      --bg-app: #eef2f6;
-      --bg-panel: #ffffff;
-      --bg-tile: #f8fafc;
+      --bg-app: #ffffff;
+      --bg-panel: #f8fafc;
+      --bg-tile: #ffffff;
       --line: #cbd5e1;
       --ink-main: #0f172a;
-      --ink-sub: #475569;
+      --ink-sub: #334155;
       --ink-dim: #64748b;
       --lime: #15803d;
       --lime-bg: rgba(21, 128, 61, 0.12);
       --brand-grad: linear-gradient(90deg, #1e293b 0%, #15803d 92%);
       --emerald: #16a34a;
       --emerald-dark: #15803d;
-      --amber: #d97706;
-      --amber-hi: #f59e0b;
-      --card-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+      --card-shadow: 0 6px 18px rgba(15, 23, 42, 0.07);
     }
 
     * {
@@ -77,12 +73,12 @@
       }
     }
 
-    @keyframes pulseGold {
-      0%, 100% {
-        box-shadow: 0 4px 18px rgba(245, 158, 11, 0.42);
+    @keyframes spinNeon {
+      0% {
+        transform: translate(-50%, -50%) rotate(0deg);
       }
-      50% {
-        box-shadow: 0 6px 26px rgba(251, 191, 36, 0.72);
+      100% {
+        transform: translate(-50%, -50%) rotate(360deg);
       }
     }
 
@@ -172,21 +168,33 @@
     }
 
     .theme-switch {
+      width: 34px;
+      height: 34px;
       background-color: var(--bg-tile);
       border: 1px solid var(--line);
       color: var(--ink-main);
       border-radius: 9px;
-      padding: 7px 10px;
-      font-size: 11.5px;
-      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
+    }
+
+    .theme-switch svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     .tg-top-link {
       background: linear-gradient(135deg, #0284c7, #0369a1);
       color: #ffffff;
       border-radius: 9px;
-      padding: 7px 11px;
+      padding: 8px 11px;
       font-size: 11.5px;
       font-weight: 800;
       white-space: nowrap;
@@ -568,8 +576,8 @@
       line-height: 1.48;
     }
 
-    /* Floating Gold CTA */
-    .sticky-gold-wrap {
+    /* Floating Promo CTA with Rotating Neon Border */
+    .sticky-promo-wrap {
       position: fixed;
       bottom: 68px;
       left: 0;
@@ -579,21 +587,54 @@
       pointer-events: none;
     }
 
-    .sticky-gold-btn {
+    .sticky-promo-ring {
       pointer-events: auto;
+      position: relative;
       max-width: 460px;
       margin: 0 auto;
+      border-radius: 999px;
+      padding: 2.5px;
+      overflow: hidden;
+      background: #090d16;
+      box-shadow: 0 0 18px rgba(0, 245, 212, 0.35), 0 0 28px rgba(168, 85, 247, 0.25);
+    }
+
+    .sticky-promo-ring::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 240%;
+      height: 520%;
+      background: conic-gradient(
+        from 0deg,
+        #00f5d4 0deg,
+        #38bdf8 80deg,
+        #a855f7 160deg,
+        #ec4899 240deg,
+        #22c55e 310deg,
+        #00f5d4 360deg
+      );
+      animation: spinNeon 2.6s linear infinite;
+      z-index: 0;
+    }
+
+    .sticky-promo-btn {
+      position: relative;
+      z-index: 1;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      background: linear-gradient(90deg, var(--amber), var(--amber-hi));
-      color: #090b10;
-      font-size: 12.5px;
+      width: 100%;
+      background: linear-gradient(90deg, #091326 0%, #0f2942 50%, #1b1138 100%);
+      color: #e0f7ff;
+      font-size: 12.2px;
       font-weight: 900;
+      letter-spacing: 0.45px;
       padding: 10px 15px;
       border-radius: 999px;
-      animation: pulseGold 2.4s infinite;
+      text-shadow: 0 0 8px rgba(56, 189, 248, 0.65);
     }
 
     /* Clean 4-Item Bottom Dock */
@@ -678,8 +719,12 @@
       </div>
     </a>
     <div class="top-right">
-      <button type="button" class="theme-switch" id="themeSwitch">Bright</button>
-      <a href="https://t.me/earnoy" target="_blank" rel="noopener noreferrer" class="tg-top-link">TG Channel</a>
+      <button type="button" class="theme-switch" id="themeSwitch" aria-label="Toggle Theme" title="Toggle Theme">
+        <span id="themeIconWrap">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </span>
+      </button>
+      <a href="https://t.me/earnoy" target="_blank" rel="noopener noreferrer" class="tg-top-link">Telegram</a>
     </div>
   </header>
 
@@ -767,11 +812,13 @@
 
   </main>
 
-  <!-- Floating Gold CTA -->
-  <div class="sticky-gold-wrap">
-    <a href="https://t.me/earnoy" target="_blank" rel="noopener noreferrer" class="sticky-gold-btn">
-      NEW YONO DOWNLOAD • JOIN TELEGRAM
-    </a>
+  <!-- Floating Promo CTA -->
+  <div class="sticky-promo-wrap">
+    <div class="sticky-promo-ring">
+      <a href="https://t.me/earnoy" target="_blank" rel="noopener noreferrer" class="sticky-promo-btn">
+        FREE PROMO CODE &amp; VOUCHER
+      </a>
+    </div>
   </div>
 
   <!-- Bottom Dock: Home, All Apps, New Yono, Telegram -->
@@ -821,7 +868,7 @@
       { name: "JEET SPIN", bonus: "Bonus Up To ₹20 - ₹210", url: "https://www.jeetspin17.com/?code=SYHQ1BC5J45&t=1795715873", logo: "" },
       { name: "SAGA SLOT", bonus: "Bonus Up To ₹10 - ₹149", url: "https://www.sagaslots22.com/?code=41LRC82D1NN&t=1795744759", logo: "" },
       { name: "ABC RUMMY", bonus: "Bonus Up To ₹30 - ₹220", url: "https://www.abcrummy4.com/?code=75CG49U9G8C&t=1795774853", logo: "" },
-      { name: "SPIN CRUSH", bonus: "Bonus Up To ₹10 - ₹199", url: "https://www.ausndbfiesga.1jvysnweybdisn01.com/?code=PYSCNRH7PW2&t=1795774887", logo: "" },
+      { name: "SPIN CRUSH", bonus: "Bonus Up To ₹10 - ₹199", url: "https://bsiusagakaao.2sosbfgsnaosle02.com/?code=PYSJDX956FP&t=1795818974", logo: "" },
       { name: "567 SLOTS", bonus: "Bonus Up To ₹25 - ₹250", url: "https://join567slots.cc/?code=4NY9XBL6P2Z&t=1795775070", logo: "" },
       { name: "MAHA GAMES", bonus: "Bonus Up To ₹50 - ₹350", url: "https://mahagames-52.com/?code=J24ZXG52D6H&t=1795775281", logo: "" },
       { name: "SPIN 101", bonus: "Bonus Up To ₹10 - ₹101", url: "https://101-spin.com/?code=P4CHVSJRF4E&t=1795752945", logo: "" },
@@ -845,7 +892,17 @@
       { bg: "linear-gradient(135deg, #0d9488, #134e4a)", fg: "#ccfbf1" }
     ];
 
+    const SUN_SVG = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
+    const MOON_SVG = '<svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+
     let activeTab = "home";
+
+    function syncThemeIcon() {
+      const wrap = document.getElementById("themeIconWrap");
+      if (!wrap) return;
+      const isBright = document.body.classList.contains("bright-theme");
+      wrap.innerHTML = isBright ? MOON_SVG : SUN_SVG;
+    }
 
     function wireLogo(imgId, fbId) {
       const img = document.getElementById(imgId);
@@ -880,6 +937,7 @@
 
     function makeGlyphText(name) {
       if (name === "SPIN CRUSH") return "SC";
+      if (name === "567 SLOTS") return "567";
       const parts = name.trim().split(/\s+/);
       if (parts.length >= 2) {
         return (parts[0][0] + parts[1].slice(0, 2)).toUpperCase();
@@ -890,6 +948,9 @@
     function pickPalette(name) {
       if (name === "SPIN CRUSH") {
         return { bg: "linear-gradient(135deg, #ca8a04, #7c2d12)", fg: "#fef08a" };
+      }
+      if (name === "567 SLOTS") {
+        return { bg: "linear-gradient(135deg, #15803d, #052e16)", fg: "#fde047" };
       }
       let sum = 0;
       for (let i = 0; i < name.length; i++) {
@@ -911,11 +972,11 @@
 
       const custom = game.logo && game.logo.trim() !== "" ? game.logo.trim() : "";
       const host = getHost(game.url);
-      const isCrush = game.name === "SPIN CRUSH";
+      const forceBadge = (game.name === "SPIN CRUSH" || game.name === "567 SLOTS");
 
       const sources = [];
       if (custom) sources.push(custom);
-      if (!isCrush && host) {
+      if (!forceBadge && host) {
         sources.push("https://www.google.com/s2/favicons?domain=" + encodeURIComponent(host) + "&sz=128");
         sources.push("https://icons.duckduckgo.com/ip3/" + encodeURIComponent(host) + ".ico");
       }
@@ -1106,9 +1167,8 @@
     }
 
     function toggleBrightDark() {
-      const btn = document.getElementById("themeSwitch");
       const brightOn = document.body.classList.toggle("bright-theme");
-      btn.textContent = brightOn ? "Dark" : "Bright";
+      syncThemeIcon();
       try {
         localStorage.setItem("earnoy_theme_mode", brightOn ? "bright" : "dark");
       } catch (e) {}
@@ -1152,10 +1212,10 @@
       try {
         if (localStorage.getItem("earnoy_theme_mode") === "bright") {
           document.body.classList.add("bright-theme");
-          document.getElementById("themeSwitch").textContent = "Dark";
         }
       } catch (e) {}
 
+      syncThemeIcon();
       renderDirectory();
     })();
   </script>
