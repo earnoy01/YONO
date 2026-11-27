@@ -73,7 +73,7 @@
       }
     }
 
-    @keyframes spinNeon {
+    @keyframes spinYellowNeon {
       0% {
         transform: translate(-50%, -50%) rotate(0deg);
       }
@@ -576,7 +576,7 @@
       line-height: 1.48;
     }
 
-    /* Floating Promo CTA with Rotating Neon Border */
+    /* Floating Promo CTA: Dark Red BG + Rotating Yellow Neon Border */
     .sticky-promo-wrap {
       position: fixed;
       bottom: 68px;
@@ -593,10 +593,10 @@
       max-width: 460px;
       margin: 0 auto;
       border-radius: 999px;
-      padding: 2.5px;
+      padding: 3px;
       overflow: hidden;
-      background: #090d16;
-      box-shadow: 0 0 18px rgba(0, 245, 212, 0.35), 0 0 28px rgba(168, 85, 247, 0.25);
+      background: #2b0606;
+      box-shadow: 0 0 16px rgba(250, 204, 21, 0.55), 0 0 28px rgba(234, 179, 8, 0.35);
     }
 
     .sticky-promo-ring::before {
@@ -604,18 +604,18 @@
       position: absolute;
       left: 50%;
       top: 50%;
-      width: 240%;
-      height: 520%;
+      width: 520px;
+      height: 520px;
       background: conic-gradient(
         from 0deg,
-        #00f5d4 0deg,
-        #38bdf8 80deg,
-        #a855f7 160deg,
-        #ec4899 240deg,
-        #22c55e 310deg,
-        #00f5d4 360deg
+        transparent 0deg,
+        rgba(250, 204, 21, 0.15) 140deg,
+        #facc15 220deg,
+        #fef08a 275deg,
+        #fde047 325deg,
+        transparent 360deg
       );
-      animation: spinNeon 2.6s linear infinite;
+      animation: spinYellowNeon 2.2s linear infinite;
       z-index: 0;
     }
 
@@ -627,14 +627,14 @@
       justify-content: center;
       gap: 6px;
       width: 100%;
-      background: linear-gradient(90deg, #091326 0%, #0f2942 50%, #1b1138 100%);
-      color: #e0f7ff;
+      background: linear-gradient(90deg, #450a0a 0%, #6b0f0f 50%, #450a0a 100%);
+      color: #fef08a;
       font-size: 12.2px;
       font-weight: 900;
       letter-spacing: 0.45px;
       padding: 10px 15px;
       border-radius: 999px;
-      text-shadow: 0 0 8px rgba(56, 189, 248, 0.65);
+      text-shadow: 0 0 8px rgba(250, 204, 21, 0.75);
     }
 
     /* Clean 4-Item Bottom Dock */
