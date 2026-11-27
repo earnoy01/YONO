@@ -15,7 +15,7 @@
       --ink-dim: #64748b;
       --lime: #8ce600;
       --lime-bg: rgba(140, 230, 0, 0.14);
-      --brand-grad: linear-gradient(90deg, #64748b 0%, #94a3b8 38%, #a3e635 88%);
+      --brand-grad: linear-gradient(90deg, #1e293b 0%, #3f6212 42%, #a3e635 92%);
       --emerald: #16a34a;
       --emerald-dark: #15803d;
       --amber: #f59e0b;
@@ -33,7 +33,7 @@
       --ink-dim: #64748b;
       --lime: #15803d;
       --lime-bg: rgba(21, 128, 61, 0.12);
-      --brand-grad: linear-gradient(90deg, #334155 0%, #16a34a 90%);
+      --brand-grad: linear-gradient(90deg, #1e293b 0%, #15803d 92%);
       --emerald: #16a34a;
       --emerald-dark: #15803d;
       --amber: #d97706;
@@ -117,7 +117,7 @@
       height: 42px;
       border-radius: 12px;
       background: radial-gradient(circle at 30% 25%, #1e293b, #05070c);
-      border: 1.5px solid var(--lime);
+      border: 1.5px solid #4d7c0f;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -133,7 +133,7 @@
     }
 
     .brand-code {
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 900;
       color: #a3e635;
       display: flex;
@@ -142,9 +142,9 @@
     }
 
     .brand-meta h1 {
-      font-size: 16px;
+      font-size: 16.5px;
       font-weight: 900;
-      letter-spacing: 0.35px;
+      letter-spacing: 0.4px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -161,6 +161,7 @@
       color: var(--ink-sub);
       letter-spacing: 0.7px;
       text-transform: uppercase;
+      margin-top: 1px;
     }
 
     .top-right {
@@ -369,14 +370,15 @@
       width: 44px;
       height: 44px;
       border-radius: 11px;
-      background: linear-gradient(145deg, #166534, #052e16);
-      border: 1px solid rgba(140, 230, 0, 0.45);
+      background: #0f172a;
+      border: 1px solid rgba(140, 230, 0, 0.35);
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
       margin-bottom: 5px;
       flex-shrink: 0;
+      position: relative;
     }
 
     .app-thumb img {
@@ -392,16 +394,10 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(135deg, #15803d, #0f172a);
-      color: #d9f99d;
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 900;
-      letter-spacing: 0.3px;
-    }
-
-    .badge-glyph.spin-crush-badge {
-      background: linear-gradient(135deg, #ca8a04, #7c2d12);
-      color: #fef08a;
+      letter-spacing: 0.4px;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
     }
 
     .app-label {
@@ -516,39 +512,6 @@
       background-color: var(--emerald-dark);
     }
 
-    /* English Guide & Description */
-    .desc-card {
-      background-color: var(--bg-panel);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 15px;
-      margin-bottom: 12px;
-      box-shadow: var(--card-shadow);
-    }
-
-    .desc-card h3 {
-      font-size: 15px;
-      font-weight: 900;
-      color: var(--lime);
-      margin-top: 10px;
-      margin-bottom: 6px;
-    }
-
-    .desc-card h3:first-child {
-      margin-top: 0;
-    }
-
-    .desc-card p {
-      font-size: 12px;
-      color: var(--ink-sub);
-      margin-bottom: 8px;
-      line-height: 1.58;
-    }
-
-    .desc-card p:last-child {
-      margin-bottom: 0;
-    }
-
     /* Footer */
     .site-foot {
       background-color: var(--bg-panel);
@@ -633,7 +596,7 @@
       animation: pulseGold 2.4s infinite;
     }
 
-    /* Clean 4-Item Bottom Dock (No Search) */
+    /* Clean 4-Item Bottom Dock */
     .nav-dock {
       position: fixed;
       bottom: 0;
@@ -766,7 +729,7 @@
       </section>
     </div>
 
-    <!-- NEW YONO VIEW: Only Top 4 New Games + Detailed English Description -->
+    <!-- NEW YONO VIEW: Only Top 4 New Games -->
     <div id="viewNewYono" style="display:none;">
       <section class="box-card fade-card">
         <div class="box-head">
@@ -774,33 +737,7 @@
         </div>
         <div class="row-of-4" id="newOnlyRow4"></div>
       </section>
-
-      <article class="desc-card fade-card">
-        <h3>About New Yono, Rummy &amp; Slots Apps</h3>
-        <p>
-          Platforms featured under New Yono Games gather rummy tables, spin-wheel rooms, slot-style lobbies, and casual multiplayer titles in one organized directory for Android users. Instead of searching across scattered chat posts, visitors can view each title, check its listed bonus bracket, and open the destination link directly.
-        </p>
-        <h3>Understanding Bonus Ranges &amp; Platform Links</h3>
-        <p>
-          Every game displays a varied promotional range—such as Bonus Up To ₹10 - ₹100, Bonus Up To ₹20 - ₹199, or higher range tiers—representing typical promotional structures rather than fixed payouts. Bonus eligibility, welcome credits, event rewards, and withdrawal rules are determined solely by each individual platform and may update without prior notice.
-        </p>
-        <h3>Telegram Updates, Safety &amp; Responsible Play</h3>
-        <p>
-          Because promotional campaigns and active links rotate frequently, users often check the official EARNOY Telegram channel for fresh updates and announcements. Always read each app's terms, verify regional rules in your state, protect your account details, and play responsibly within personal limits. Intended strictly for users aged 18 and above.
-        </p>
-      </article>
     </div>
-
-    <!-- Detailed English Guide on Home & All Apps -->
-    <article class="desc-card fade-card" id="mainGuideBox">
-      <h3>EARNOY - ALL YONO GAMES Overview</h3>
-      <p>
-        EARNOY ALL YONO GAMES organizes Rummy, Spin, Slots, and VIP gaming applications with distinct bonus ranges and direct download buttons. The Home tab shows the top four New Yono Games across one row followed by single-line cards, while All Apps displays the full catalog in a four-per-row grid.
-      </p>
-      <p>
-        All bonus figures shown are indicative promotional ranges subject to each app's terms and conditions. Join the official EARNOY Telegram channel for new listings and updates. Please play responsibly and follow local laws (18+ only).
-      </p>
-    </article>
 
     <!-- Footer with Copyright Disclaimer -->
     <footer class="site-foot">
@@ -899,6 +836,15 @@
     ];
 
     const TOP4_NAMES = ["RUSH GALA", "SPIN RUMMY", "123 RUMMY", "VIP RUMMY"];
+    const PALETTES = [
+      { bg: "linear-gradient(135deg, #16a34a, #064e3b)", fg: "#ecfdf5" },
+      { bg: "linear-gradient(135deg, #0284c7, #1e1b4b)", fg: "#e0f2fe" },
+      { bg: "linear-gradient(135deg, #d97706, #7c2d12)", fg: "#fef9c3" },
+      { bg: "linear-gradient(135deg, #9333ea, #312e81)", fg: "#f3e8ff" },
+      { bg: "linear-gradient(135deg, #e11d48, #4c0519)", fg: "#ffe4e6" },
+      { bg: "linear-gradient(135deg, #0d9488, #134e4a)", fg: "#ccfbf1" }
+    ];
+
     let activeTab = "home";
 
     function wireLogo(imgId, fbId) {
@@ -941,22 +887,40 @@
       return name.slice(0, 3).toUpperCase();
     }
 
+    function pickPalette(name) {
+      if (name === "SPIN CRUSH") {
+        return { bg: "linear-gradient(135deg, #ca8a04, #7c2d12)", fg: "#fef08a" };
+      }
+      let sum = 0;
+      for (let i = 0; i < name.length; i++) {
+        sum += name.charCodeAt(i);
+      }
+      return PALETTES[sum % PALETTES.length];
+    }
+
     function buildThumb(game) {
       const wrap = document.createElement("div");
       wrap.className = "app-thumb";
 
+      const pal = pickPalette(game.name);
       const glyph = document.createElement("div");
-      glyph.className = game.name === "SPIN CRUSH" ? "badge-glyph spin-crush-badge" : "badge-glyph";
+      glyph.className = "badge-glyph";
+      glyph.style.background = pal.bg;
+      glyph.style.color = pal.fg;
       glyph.textContent = makeGlyphText(game.name);
 
       const custom = game.logo && game.logo.trim() !== "" ? game.logo.trim() : "";
       const host = getHost(game.url);
       const isCrush = game.name === "SPIN CRUSH";
-      const gIcon = (!isCrush && host) ? "https://www.google.com/s2/favicons?domain=" + encodeURIComponent(host) + "&sz=128" : "";
-      const dIcon = (!isCrush && host) ? "https://icons.duckduckgo.com/ip3/" + encodeURIComponent(host) + ".ico" : "";
-      const startUrl = custom || gIcon;
 
-      if (!startUrl) {
+      const sources = [];
+      if (custom) sources.push(custom);
+      if (!isCrush && host) {
+        sources.push("https://www.google.com/s2/favicons?domain=" + encodeURIComponent(host) + "&sz=128");
+        sources.push("https://icons.duckduckgo.com/ip3/" + encodeURIComponent(host) + ".ico");
+      }
+
+      if (!sources.length) {
         wrap.appendChild(glyph);
         return wrap;
       }
@@ -965,26 +929,37 @@
       const img = document.createElement("img");
       img.alt = game.name;
       img.loading = "lazy";
-      img.src = startUrl;
+
+      let step = 0;
+      function showFallbackBadge() {
+        img.style.display = "none";
+        glyph.style.display = "flex";
+      }
+
+      function tryNextSource() {
+        if (step >= sources.length) {
+          showFallbackBadge();
+          return;
+        }
+        img.src = sources[step++];
+      }
 
       img.addEventListener("load", function () {
-        if (img.naturalWidth <= 16) {
-          img.dispatchEvent(new Event("error"));
+        if (!img.naturalWidth || img.naturalWidth <= 16 || !img.naturalHeight || img.naturalHeight <= 16) {
+          tryNextSource();
+        } else {
+          img.style.display = "block";
+          glyph.style.display = "none";
         }
       });
 
       img.addEventListener("error", function () {
-        if (!img.dataset.ddgDone && dIcon && img.src !== dIcon) {
-          img.dataset.ddgDone = "1";
-          img.src = dIcon;
-        } else {
-          img.style.display = "none";
-          glyph.style.display = "flex";
-        }
+        tryNextSource();
       });
 
       wrap.appendChild(img);
       wrap.appendChild(glyph);
+      tryNextSource();
       return wrap;
     }
 
@@ -1068,15 +1043,6 @@
       return card;
     }
 
-    function syncTabContext() {
-      const mainGuide = document.getElementById("mainGuideBox");
-      if (activeTab === "new") {
-        mainGuide.style.display = "none";
-      } else {
-        mainGuide.style.display = "block";
-      }
-    }
-
     function populateList(targetId, items, factory, emptyMsg, spanAllCols) {
       const host = document.getElementById(targetId);
       host.innerHTML = "";
@@ -1135,7 +1101,6 @@
       const currentDock = document.getElementById("tab-" + tab);
       if (currentDock) currentDock.classList.add("active");
 
-      syncTabContext();
       renderDirectory();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -1191,7 +1156,6 @@
         }
       } catch (e) {}
 
-      syncTabContext();
       renderDirectory();
     })();
   </script>
