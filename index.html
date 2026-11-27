@@ -15,7 +15,7 @@
       --ink-dim: #64748b;
       --lime: #8ce600;
       --lime-bg: rgba(140, 230, 0, 0.14);
-      --brand-grad: linear-gradient(90deg, #475569 0%, #a3e635 88%);
+      --brand-grad: linear-gradient(90deg, #64748b 0%, #94a3b8 38%, #a3e635 88%);
       --emerald: #16a34a;
       --emerald-dark: #15803d;
       --amber: #f59e0b;
@@ -142,7 +142,7 @@
     }
 
     .brand-meta h1 {
-      font-size: 15.5px;
+      font-size: 16px;
       font-weight: 900;
       letter-spacing: 0.35px;
       white-space: nowrap;
@@ -175,7 +175,7 @@
       border: 1px solid var(--line);
       color: var(--ink-main);
       border-radius: 9px;
-      padding: 7px 9px;
+      padding: 7px 10px;
       font-size: 11.5px;
       font-weight: 800;
       cursor: pointer;
@@ -185,7 +185,7 @@
       background: linear-gradient(135deg, #0284c7, #0369a1);
       color: #ffffff;
       border-radius: 9px;
-      padding: 7px 10px;
+      padding: 7px 11px;
       font-size: 11.5px;
       font-weight: 800;
       white-space: nowrap;
@@ -633,7 +633,7 @@
       animation: pulseGold 2.4s infinite;
     }
 
-    /* New Styled Bottom Dock */
+    /* Clean 4-Item Bottom Dock (No Search) */
     .nav-dock {
       position: fixed;
       bottom: 0;
@@ -643,10 +643,10 @@
       background-color: var(--bg-panel);
       border-top: 1px solid var(--line);
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       align-items: center;
-      gap: 4px;
-      padding: 4px 6px;
+      gap: 6px;
+      padding: 4px 8px;
       z-index: 100;
       box-shadow: var(--card-shadow);
     }
@@ -654,17 +654,17 @@
     .dock-item {
       background: transparent;
       border: 1px solid transparent;
-      border-radius: 10px;
+      border-radius: 11px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2px;
+      gap: 3px;
       color: var(--ink-sub);
-      font-size: 9.8px;
+      font-size: 10.5px;
       font-weight: 800;
       cursor: pointer;
-      padding: 4px 2px;
+      padding: 4px;
       transition: all 0.18s ease;
     }
 
@@ -674,30 +674,22 @@
       border-color: var(--lime);
     }
 
-    .dock-badge {
-      width: 24px;
-      height: 20px;
-      border-radius: 7px;
-      display: flex;
+    .dock-ico {
+      width: 22px;
+      height: 22px;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 10px;
-      font-weight: 900;
-      background-color: var(--bg-tile);
-      border: 1px solid var(--line);
-      color: var(--ink-main);
     }
 
-    .dock-item.active .dock-badge {
-      background-color: var(--lime);
-      color: #06090f;
-      border-color: var(--lime);
-    }
-
-    .dock-badge.tg-badge {
-      background: linear-gradient(135deg, #0284c7, #0ea5e9);
-      color: #ffffff;
-      border-color: #38bdf8;
+    .dock-ico svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     .no-results {
@@ -823,7 +815,7 @@
         </div>
       </div>
       <p class="foot-summary">
-        Independent app &amp; bonus range directory by EARNOY with quick navigation across Home, All Apps, New Yono, Search, and Telegram.
+        Independent app &amp; bonus range directory by EARNOY with quick navigation across Home, All Apps, New Yono, and Telegram.
       </p>
       <div class="foot-links">
         <a href="#top" id="footLinkHome">Home</a>
@@ -845,26 +837,30 @@
     </a>
   </div>
 
-  <!-- Bottom Dock: Home, All Apps, New Yono, Search, Telegram -->
+  <!-- Bottom Dock: Home, All Apps, New Yono, Telegram -->
   <nav class="nav-dock">
     <button type="button" class="dock-item active" id="tab-home">
-      <span class="dock-badge">HM</span>
+      <span class="dock-ico">
+        <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+      </span>
       <span>Home</span>
     </button>
     <button type="button" class="dock-item" id="tab-all">
-      <span class="dock-badge">4X</span>
+      <span class="dock-ico">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      </span>
       <span>All Apps</span>
     </button>
     <button type="button" class="dock-item" id="tab-new">
-      <span class="dock-badge">NY</span>
+      <span class="dock-ico">
+        <svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+      </span>
       <span>New Yono</span>
     </button>
-    <button type="button" class="dock-item" id="tab-search">
-      <span class="dock-badge">SR</span>
-      <span>Search</span>
-    </button>
     <a href="https://t.me/earnoy" target="_blank" rel="noopener noreferrer" class="dock-item">
-      <span class="dock-badge tg-badge">TG</span>
+      <span class="dock-ico">
+        <svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+      </span>
       <span>Telegram</span>
     </a>
   </nav>
@@ -1157,14 +1153,6 @@
     document.getElementById("tab-home").addEventListener("click", function () { setTab("home"); });
     document.getElementById("tab-all").addEventListener("click", function () { setTab("all"); });
     document.getElementById("tab-new").addEventListener("click", function () { setTab("new"); });
-
-    document.getElementById("tab-search").addEventListener("click", function () {
-      document.querySelectorAll(".dock-item").forEach(function (el) { el.classList.remove("active"); });
-      this.classList.add("active");
-      const box = document.getElementById("searchInp");
-      box.scrollIntoView({ behavior: "smooth", block: "center" });
-      setTimeout(function () { box.focus(); }, 200);
-    });
 
     document.getElementById("searchInp").addEventListener("input", renderDirectory);
 
