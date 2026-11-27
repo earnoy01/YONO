@@ -711,7 +711,7 @@
   <header class="top-bar">
     <a href="#top" class="brand-link" id="topBrandBtn">
       <div class="brand-frame">
-        <img id="headerLogo" src="https://ibb.co/MDTzY6Xm" alt="ALL YONO APP" />
+        <img id="headerLogo" src="all-yono.jpg" alt="ALL YONO APP" />
         <span class="brand-code" id="headerLogoFallback" style="display:none;">YONO</span>
       </div>
       <div class="brand-meta">
@@ -789,7 +789,7 @@
     <footer class="site-foot">
       <div class="foot-brand">
         <div class="brand-frame" style="width:38px;height:38px;">
-          <img id="footLogo" src="https://ibb.co/MDTzY6Xm" alt="ALL YONO APP" />
+          <img id="footLogo" src="all-yono.jpg" alt="ALL YONO APP" />
           <span class="brand-code" id="footLogoFallback" style="display:none;font-size:11px;">YONO</span>
         </div>
         <div>
@@ -851,8 +851,6 @@
   </nav>
 
   <script>
-    const BRAND_LOGO_URL = "https://ibb.co/MDTzY6Xm";
-
     const GAMES = [
       { name: "RUSH GALA", bonus: "Bonus Up To ₹10 - ₹150", url: "https://rushgala.club/?code=E74NNSHCL2W&t=1795713975", logo: "" },
       { name: "SPIN RUMMY", bonus: "Bonus Up To ₹20 - ₹199", url: "https://spinrummy.vip/?code=7K9KAZ2GJXA&t=1795751695", logo: "" },
@@ -871,8 +869,8 @@
       { name: "JEET SPIN", bonus: "Bonus Up To ₹20 - ₹210", url: "https://www.jeetspin17.com/?code=SYHQ1BC5J45&t=1795715873", logo: "" },
       { name: "SAGA SLOT", bonus: "Bonus Up To ₹10 - ₹149", url: "https://www.sagaslots22.com/?code=41LRC82D1NN&t=1795744759", logo: "" },
       { name: "ABC RUMMY", bonus: "Bonus Up To ₹30 - ₹220", url: "https://www.abcrummy4.com/?code=75CG49U9G8C&t=1795774853", logo: "" },
-      { name: "SPIN CRUSH", bonus: "Bonus Up To ₹10 - ₹199", url: "https://bsiusagakaao.2sosbfgsnaosle02.com/?code=PYSJDX956FP&t=1795818974", logo: "https://ibb.co/rN1wnbF" },
-      { name: "567 SLOTS", bonus: "Bonus Up To ₹25 - ₹250", url: "https://join567slots.cc/?code=4NY9XBL6P2Z&t=1795775070", logo: "https://ibb.co/QvNhZtds" },
+      { name: "SPIN CRUSH", bonus: "Bonus Up To ₹10 - ₹199", url: "https://bsiusagakaao.2sosbfgsnaosle02.com/?code=PYSJDX956FP&t=1795818974", logo: "spin-crush.webp" },
+      { name: "567 SLOTS", bonus: "Bonus Up To ₹25 - ₹250", url: "https://join567slots.cc/?code=4NY9XBL6P2Z&t=1795775070", logo: "567-slots.png" },
       { name: "MAHA GAMES", bonus: "Bonus Up To ₹50 - ₹350", url: "https://mahagames-52.com/?code=J24ZXG52D6H&t=1795775281", logo: "" },
       { name: "SPIN 101", bonus: "Bonus Up To ₹10 - ₹101", url: "https://101-spin.com/?code=P4CHVSJRF4E&t=1795752945", logo: "" },
       { name: "MONEY RUMMY", bonus: "Bonus Up To ₹35 - ₹280", url: "https://moneyrummyk.com/?code=T1XHHJZXMB5&t=1795775385", logo: "" },
@@ -907,27 +905,33 @@
       wrap.innerHTML = isBright ? MOON_SVG : SUN_SVG;
     }
 
-    function wireBrandLogo(imgId, fbId) {
+    function wireBrandImg(imgId, fbId) {
       const img = document.getElementById(imgId);
       const fb = document.getElementById(fbId);
       if (!img || !fb) return;
 
+      const fallbacks = ["all-yono.png", "all-yono.webp", "logo.jpg", "logo.png"];
+      let idx = 0;
+
       img.addEventListener("load", function () {
-        if (!img.naturalWidth || img.naturalWidth <= 16) {
-          img.style.display = "none";
-          fb.style.display = "flex";
-        } else {
-          img.style.display = "block";
-          fb.style.display = "none";
+        if (img.naturalWidth <= 16) {
+          if (idx < fallbacks.length) {
+            img.src = fallbacks[idx++];
+          } else {
+            img.style.display = "none";
+            fb.style.display = "flex";
+          }
         }
       });
 
       img.addEventListener("error", function () {
-        img.style.display = "none";
-        fb.style.display = "flex";
+        if (idx < fallbacks.length) {
+          img.src = fallbacks[idx++];
+        } else {
+          img.style.display = "none";
+          fb.style.display = "flex";
+        }
       });
-
-      img.src = BRAND_LOGO_URL;
     }
 
     function getHost(url) {
@@ -977,7 +981,14 @@
       const host = getHost(game.url);
 
       const sources = [];
-      if (custom) sources.push(custom);
+      if (custom) {
+        sources.push(custom);
+        if (game.name === "SPIN CRUSH") {
+          sources.push("spin-crush.png", "spin-crush.jpg");
+        } else if (game.name === "567 SLOTS") {
+          sources.push("567-slots.jpg", "567-slots.webp");
+        }
+      }
       if (host && game.name !== "SPIN CRUSH" && game.name !== "567 SLOTS") {
         sources.push("https://www.google.com/s2/favicons?domain=" + encodeURIComponent(host) + "&sz=128");
         sources.push("https://icons.duckduckgo.com/ip3/" + encodeURIComponent(host) + ".ico");
@@ -1208,8 +1219,8 @@
     });
 
     (function boot() {
-      wireBrandLogo("headerLogo", "headerLogoFallback");
-      wireBrandLogo("footLogo", "footLogoFallback");
+      wireBrandImg("headerLogo", "headerLogoFallback");
+      wireBrandImg("footLogo", "footLogoFallback");
 
       try {
         if (localStorage.getItem("earnoy_theme_mode") === "bright") {
