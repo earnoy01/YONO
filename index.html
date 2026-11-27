@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ALL YONO GAMES - EARNOY Official Directory</title>
+  <style>
+    :root {
+      --bg-main: #090b10;
+      --bg-card: #121620;
+      --bg-card-hover: #181e2c;
+      --border-color: #1f2636;
+      --neon-green: #8ce600;
+      --btn-green: #16a34a;
+      --btn-green-hover: #15803d;
+      --gold-banner: #f59e0b;
+      --gold-banner-light: #fbbf24;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      padding-bottom: 135px;
+      line-height: 1.5;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Top Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(9, 11, 16, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo-wrap {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: #000;
+      border: 1px solid #2a3346;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-title h1 {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      background: linear-gradient(90deg, #ffffff, #a3e635);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-title span {
+      font-size: 11px;
+      color: var(--text-secondary);
+      display: block;
+      font-weight: 600;
+    }
+
+    .tg-top-btn {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 10px rgba(2, 132, 199, 0.3);
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    /* Hero Banner */
+    .hero-box {
+      background: linear-gradient(145deg, #131824, #0d1017);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(140, 230, 0, 0.12);
+      color: var(--neon-green);
+      border: 1px solid rgba(140, 230, 0, 0.3);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+    }
+
+    .hero-box h2 {
+      font-size: 21px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      letter-spacing: 0.3px;
+    }
+
+    .hero-box p {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .hero-tg-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #182030;
+      border: 1px solid #2d384e;
+      color: #fff;
+      padding: 9px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      width: 100%;
+    }
+
+    /* Search Bar */
+    .search-wrap {
+      position: relative;
+      margin-bottom: 16px;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 11px 14px 11px 38px;
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--neon-green);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    /* Category Section Box */
+    .section-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .count-pill {
+      background: #1e2638;
+      color: var(--neon-green);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 12px;
+    }
+
+    /* 4-Column Grid */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .grid-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      background: #0d1118;
+      border: 1px solid #1b2232;
+      border-radius: 10px;
+      padding: 8px 4px;
+      transition: transform 0.15s ease;
+    }
+
+    .grid-item:active {
+      transform: scale(0.96);
+    }
+
+    .app-icon-box {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 6px;
+      position: relative;
+      background: linear-gradient(135deg, #163020, #0d1f15);
+      border: 1px solid rgba(140, 230, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .app-icon-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .fallback-badge {
+      font-size: 12px;
+      font-weight: 900;
+      color: #a3e635;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      text-align: center;
+      line-height: 1.1;
+      padding: 2px;
+    }
+
+    .grid-name {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      width: 100%;
+    }
+
+    .grid-bonus {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--neon-green);
+      margin-top: 2px;
+    }
+
+    /* Full Numbered List View */
+    .list-container {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .list-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .list-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .rank-num {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-secondary);
+      min-width: 20px;
+      text-align: center;
+    }
+
+    .list-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .list-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bonus-tag {
+      display: inline-block;
+      background: rgba(22, 163, 74, 0.16);
+      color: #4ade80;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-top: 3px;
+    }
+
+    .withdraw-text {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .download-btn {
+      background: var(--btn-green);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: 8px;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(22, 163, 74, 0.35);
+      transition: background 0.15s ease;
+    }
+
+    .download-btn:hover {
+      background: var(--btn-green-hover);
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 24px;
+      padding: 18px 14px;
+      background: #0c0f16;
+      border-top: 1px solid var(--border-color);
+      border-radius: 14px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .footer-brand strong {
+      font-size: 15px;
+      color: #fff;
+    }
+
+    .footer-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 14px 0;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
+      font-size: 12px;
+    }
+
+    .disclaimer-box {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 10px;
+      line-height: 1.45;
+    }
+
+    /* Floating Yellow CTA */
+    .floating-cta-wrap {
+      position: fixed;
+      bottom: 66px;
+      left: 0;
+      right: 0;
+      z-index: 95;
+      padding: 0 16px;
+      pointer-events: none;
+    }
+
+    .floating-cta {
+      pointer-events: auto;
+      max-width: 480px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(90deg, var(--gold-banner), var(--gold-banner-light));
+      color: #090b10;
+      font-size: 14px;
+      font-weight: 900;
+      padding: 11px 18px;
+      border-radius: 30px;
+      box-shadow: 0 4px 20px rgba(245, 158, 11, 0.45);
+      letter-spacing: 0.4px;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 58px;
+      background: #0d1018;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 100;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      font-size: 10.5px;
+      font-weight: 600;
+      gap: 3px;
+      cursor: pointer;
+    }
+
+    .nav-item.active {
+      color: var(--neon-green);
+    }
+
+    .nav-icon {
+      font-size: 17px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <a href="#top" class="brand">
+      <div class="brand-logo-wrap">
+        <!-- Apne EARNOY logo ko 'logo.png' naam se save karein, warna default SVG dikhega -->
+        <img src="logo.png" alt="EARNOY" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <div style="display:none; font-weight:900; font-size:14px; color:#8ce600; align-items:center; justify-content:center;">EN</div>
+      </div>
+      <div class="brand-title">
+        <h1>ALL YONO GAMES</h1>
+        <span>BY EARNOY • EARN & GROW</span>
+      </div>
+    </a>
+    <a href="https://t.me/earnoy" target="_blank" rel="noopener noreferrer" class="tg-top-btn">
+      ✈️ Join Telegram
+    </a>
+  </header>
+
+  <main class="container" id="top">
+
+    <!-- Hero Info -->
+    <div class="hero-box">
+      <div class="hero-badge">⚡ VERIFIED 2026 LIST • INSTANT ACCESS</div>
+      <h2>ALL YONO GAMES</h2>
+      <p>Official directory of Yono, Rummy &amp; Slots apps with signup bonus details and direct download links.</p>
+      <a href="https://t.me/earnoy" target="_blank" rel="noopener noreferrer" class="hero-tg-btn">
+        📢 Join Official EARNOY Telegram Channel
+      </a>
+    </div>
+
+    <!-- Search -->
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" class="search-input" placeholder="Search Spin 777, Rummy 888, Yono VIP..." />
+    </div>
+
+    <!-- Category 1 Grid -->
+    <section class="section-card" id="grid-rummy">
+      <div class="section-header">
+        <div class="section-title">🃏 Yono Rummy Apps <span class="count-pill" id="rummyCount">0</span></div>
+      </div>
+      <div class="apps-grid" id="rummyGrid"></div>
+    </section>
+
+    <!-- Category 2 Grid -->
+    <section class="section-card" id="grid-slots">
+      <div class="section-header">
+        <div class="section-title">🎰 Slots &amp; Spin Apps <span class="count-pill" id="slotsCount">0</span></div>
+      </div>
+      <div class="apps-grid" id="slotsGrid"></div>
+    </section>
+
+    <!-- Full List Section -->
+    <section id="all-apps-section">
+      <div class="section-header" style="padding: 0 4px;">
+        <div class="section-title">🔥 All Games List <span class="count-pill" id="totalCount">28</span></div>
+      </div>
+      <div class="list-container" id="allAppsList"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-brand">
+        <div class="brand-logo-wrap" style="width:36px;height:36px;">
+          <img src="logo.png" alt="EARNOY" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div style="display:none; font-weight:900; font-size:13px; color:#8ce600;">EN</div>
+        </div>
+        <div>
+          <strong>EARNOY - ALL YONO GAMES</strong>
+          <div style="font-size:11px; color:#8ce600;">EARN • GROW</div>
+        </div>
+      </div>
+      <p>EARNOY is an independent directory listing gaming &amp; rummy apps with bonus info and direct links.</p>
+
+      <div class="footer-links">
+        <a href="#grid-rummy">Yono Rummy Apps</a>
+        <a href="#grid-slots">Slots &amp; Spin Apps</a>
+        <a href="#all-apps-section">All Yono Games</a>
+        <a href="https://t.me/earnoy" target="_blank" rel="noopener noreferrer">Official Telegram</a>
+      </div>
+
+      <div class="disclaimer-box">
+        © 2026 EARNOY. <strong>18+ Only.</strong> Play responsibly. These games may involve financial risk and can be addictive. Please verify local state laws before playing.
+      </div>
+    </footer>
+  </main>
+
+  <!-- Floating Yellow CTA -->
+  <div class="floating-cta-wrap">
+    <a href="https://t.me/earnoy" target="_blank" rel="noopener noreferrer" class="floating-cta">
+      👑 NEW YONO DOWNLOAD (TELEGRAM)
+    </a>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <a href="#top" class="nav-item active">
+      <span class="nav-icon">🏠</span>
+      <span>Home</span>
+    </a>
+    <a href="#all-apps-section" class="nav-item">
+      <span class="nav-icon">🎛️</span>
+      <span>All Apps</span>
+    </a>
+    <a href="#grid-slots" class="nav-item">
+      <span class="nav-icon">⚡</span>
+      <span>New</span>
+    </a>
+    <div class="nav-item" onclick="document.getElementById('searchInput').focus()">
+      <span class="nav-icon">🔍</span>
+      <span>Search</span>
+    </div>
+    <a href="https://t.me/earnoy" target="_blank" rel="noopener noreferrer" class="nav-item">
+      <span class="nav-icon">✈️</span>
+      <span>Telegram</span>
+    </a>
+  </nav>
+
+  <script>
+    // Yahan kisi bhi game ke 'logo' mein direct image URL dalne par wahi photo dikhegi.
+    // Khali chhodne par automatic site ka favicon ya custom badge dikhega.
+    const GAMES_DATA = [
+      { name: "SPIN 777", category: "slots", bonus: "Bonus Up To ₹10 - ₹199", minWithdraw: "₹100", url: "https://spin777ff.com/?code=7V9BLFF7ZT6&t=1795713500", logo: "" },
+      { name: "RUMMY 888", category: "rummy", bonus: "Bonus Up To ₹50 - ₹200", minWithdraw: "₹100", url: "https://rummy888vip50.com/?code=7WTB45Y48G4&t=1795713798", logo: "" },
+      { name: "RUSH GALA", category: "slots", bonus: "Bonus Up To ₹10 - ₹150", minWithdraw: "₹100", url: "https://rushgala.club/?code=E74NNSHCL2W&t=1795713975", logo: "" },
+      { name: "YONO 777", category: "slots", bonus: "Bonus Up To ₹20 - ₹250", minWithdraw: "₹100", url: "https://yono777spins.net/?code=F9MFU9C9BYZ&t=1795714120", logo: "" },
+      { name: "SPIN GOLD", category: "slots", bonus: "Bonus Up To ₹15 - ₹180", minWithdraw: "₹100", url: "https://spingoldv.com/?code=HLT46KS8X1P&t=1795714301", logo: "" },
+      { name: "101Z", category: "slots", bonus: "Bonus Up To ₹10 - ₹100", minWithdraw: "₹100", url: "https://101z11.com/?code=398CK5TX75E&t=1795714387", logo: "" },
+      { name: "YONO VIP", category: "rummy", bonus: "Bonus Up To ₹51 - ₹500", minWithdraw: "₹100", url: "https://yonovipga.me/?code=3CRS7EVCQ9Q&t=1795714623", logo: "" },
+      { name: "RUMBLE RUMMY", category: "rummy", bonus: "Bonus Up To ₹25 - ₹199", minWithdraw: "₹100", url: "https://www.rumblerummy444.net/?code=UC043EQVT97&t=1795714804", logo: "" },
+      { name: "RUMMY ZIP", category: "rummy", bonus: "Bonus Up To ₹10 - ₹120", minWithdraw: "₹100", url: "https://rummyzip9.com/?code=AMJK6WRE&t=1795714920", logo: "" },
+      { name: "VIP RUMMY", category: "rummy", bonus: "Bonus Up To ₹41 - ₹300", minWithdraw: "₹100", url: "https://viprummy1.com/?code=XSDPKE9GB3N&t=1795715526", logo: "" },
+      { name: "WIN RUMMT", category: "rummy", bonus: "Bonus Up To ₹15 - ₹175", minWithdraw: "₹100", url: "https://www.winrummy39.com/?code=8JT35X58VL9&t=1795715707", logo: "" },
+      { name: "JEET SPIN", category: "slots", bonus: "Bonus Up To ₹20 - ₹210", minWithdraw: "₹100", url: "https://www.jeetspin17.com/?code=SYHQ1BC5J45&t=1795715873", logo: "" },
+      { name: "SAGA SLOT", category: "slots", bonus: "Bonus Up To ₹10 - ₹149", minWithdraw: "₹100", url: "https://www.sagaslots22.com/?code=41LRC82D1NN&t=1795744759", logo: "" },
+      { name: "ABC RUMMY", category: "rummy", bonus: "Bonus Up To ₹30 - ₹220", minWithdraw: "₹100", url: "https://www.abcrummy4.com/?code=75CG49U9G8C&t=1795774853", logo: "" },
+      { name: "SPIN CRUSH", category: "slots", bonus: "Bonus Up To ₹10 - ₹199", minWithdraw: "₹100", url: "https://www.ausndbfiesga.1jvysnweybdisn01.com/?code=PYSCNRH7PW2&t=1795774887", logo: "" },
+      { name: "567 SLOTS", category: "slots", bonus: "Bonus Up To ₹25 - ₹250", minWithdraw: "₹100", url: "https://join567slots.cc/?code=4NY9XBL6P2Z&t=1795775070", logo: "" },
+      { name: "MAHA GAMES", category: "slots", bonus: "Bonus Up To ₹50 - ₹350", minWithdraw: "₹100", url: "https://mahagames-52.com/?code=J24ZXG52D6H&t=1795775281", logo: "" },
+      { name: "SPIN 101", category: "slots", bonus: "Bonus Up To ₹10 - ₹101", minWithdraw: "₹100", url: "https://101-spin.com/?code=P4CHVSJRF4E&t=1795752945", logo: "" },
+      { name: "MONEY RUMMY", category: "rummy", bonus: "Bonus Up To ₹35 - ₹280", minWithdraw: "₹100", url: "https://moneyrummyk.com/?code=T1XHHJZXMB5&t=1795775385", logo: "" },
+      { name: "SPIN RUMMY", category: "rummy", bonus: "Bonus Up To ₹20 - ₹190", minWithdraw: "₹100", url: "https://spinrummy.vip/?code=7K9KAZ2GJXA&t=1795751695", logo: "" },
+      { name: "BINGO 101", category: "slots", bonus: "Bonus Up To ₹10 - ₹160", minWithdraw: "₹100", url: "https://bingoo101.help/?code=3WFPGCG5UQT&t=1795775543", logo: "" },
+      { name: "JOY RUMMY", category: "rummy", bonus: "Bonus Up To ₹40 - ₹240", minWithdraw: "₹100", url: "https://www.joyrummy9.com/?code=J5KPYT1WWTP&t=1795775731", logo: "" },
+      { name: "123 RUMMY", category: "rummy", bonus: "Bonus Up To ₹15 - ₹123", minWithdraw: "₹100", url: "https://www.123rummy13.com/?code=HT997JCKU2R&t=1795775785", logo: "" },
+      { name: "YN 777", category: "slots", bonus: "Bonus Up To ₹50 - ₹299", minWithdraw: "₹100", url: "https://www.yn077.com/?code=4SWBKP728KQ&t=1795775979", logo: "" },
+      { name: "MBM BET", category: "slots", bonus: "Bonus Up To ₹25 - ₹200", minWithdraw: "₹100", url: "https://www.mbmbet9.com/?code=g9hQUFMWWYP&t=1795776321", logo: "" },
+      { name: "SHARE SLOTS", category: "slots", bonus: "Bonus Up To ₹10 - ₹185", minWithdraw: "₹100", url: "https://share0044.com/?code=YAZBA4CLL9G&t=1795776496", logo: "" },
+      { name: "NETA VIP", category: "rummy", bonus: "Bonus Up To ₹51 - ₹400", minWithdraw: "₹100", url: "https://neta7.vip/?code=DR0HU9LSKHP&t=1795776650", logo:
