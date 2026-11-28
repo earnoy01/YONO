@@ -125,7 +125,7 @@
     .brand-frame img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       display: block;
     }
 
@@ -393,7 +393,7 @@
     .app-thumb img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       display: block;
     }
 
@@ -759,17 +759,17 @@
 
       <section class="box-card fade-card">
         <div class="box-head">
-          <div class="box-title">More Yono &amp; Rummy Apps <span class="num-pill" id="homeSingleCount">24</span></div>
+          <div class="box-title">More Yono &amp; Rummy Apps <span class="num-pill" id="homeSingleCount">46</span></div>
         </div>
         <div class="one-per-line" id="homeSingleCol"></div>
       </section>
     </div>
 
-    <!-- ALL APPS VIEW: All 28 Games in 4-Column Grid -->
+    <!-- ALL APPS VIEW: All Games in 4-Column Grid -->
     <div id="viewAllApps" style="display:none;">
       <section class="box-card all-apps-style fade-card">
         <div class="box-head">
-          <div class="box-title">All Apps Directory <span class="num-pill" id="allGridCount">28</span></div>
+          <div class="box-title">All Apps Directory <span class="num-pill" id="allGridCount">50</span></div>
         </div>
         <div class="row-of-4" id="allAppsRow4"></div>
       </section>
@@ -807,7 +807,7 @@
         <a href="https://t.me/earnoy" target="_blank" rel="noopener noreferrer">Telegram</a>
       </div>
       <div class="copyright-box">
-        <strong>Copyright Disclaimer:</strong> © 2026 EARNOY. All rights reserved. Original layout, directory structure, and editorial text belong to EARNOY. Third-party app names, logos, trademarks, and promotional offers belong to their respective owners and are shown strictly for informational directory purposes. 18+ Only. Play responsibly and verify applicable local laws.
+        <strong>Copyright Disclaimer:</strong> &copy; 2026 EARNOY. All rights reserved. Original layout, directory structure, and editorial text belong to EARNOY. Third-party app names, logos, trademarks, and external download links belong to their respective owners and are listed strictly for informational purposes (18+ only; play responsibly).
       </div>
     </footer>
 
@@ -817,420 +817,228 @@
   <div class="sticky-promo-wrap">
     <div class="sticky-promo-ring">
       <a href="https://t.me/earnoy" target="_blank" rel="noopener noreferrer" class="sticky-promo-btn">
-        FREE PROMO CODE &amp; VOUCHER
+        JOIN EARNOY TELEGRAM FOR DAILY PROMO CODES
       </a>
     </div>
   </div>
 
-  <!-- Bottom Dock: Home, All Apps, New Yono, Telegram -->
-  <nav class="nav-dock">
-    <button type="button" class="dock-item active" id="tab-home">
+  <!-- Bottom 4-Tab Dock -->
+  <nav class="nav-dock" aria-label="Main Navigation">
+    <button type="button" class="dock-item active" data-tab="home">
       <span class="dock-ico">
-        <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1V9.5z"/></svg>
       </span>
       <span>Home</span>
     </button>
-    <button type="button" class="dock-item" id="tab-all">
+    <button type="button" class="dock-item" data-tab="all">
       <span class="dock-ico">
         <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
       </span>
       <span>All Apps</span>
     </button>
-    <button type="button" class="dock-item" id="tab-new">
+    <button type="button" class="dock-item" data-tab="new">
       <span class="dock-ico">
-        <svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
       </span>
       <span>New Yono</span>
     </button>
     <a href="https://t.me/earnoy" target="_blank" rel="noopener noreferrer" class="dock-item">
       <span class="dock-ico">
-        <svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M21 3L3 10.5l6.7 2.4L18 7l-6.3 7.6.2 5.4 3.6-3.7 4.3 3.2L21 3z"/></svg>
       </span>
       <span>Telegram</span>
     </a>
   </nav>
 
   <script>
-    const GAMES = [
-      { name: "RUSH GALA", bonus: "Bonus Up To ₹10 - ₹150", url: "https://rushgala.club/?code=E74NNSHCL2W&t=1795713975", logo: "" },
-      { name: "SPIN RUMMY", bonus: "Bonus Up To ₹20 - ₹199", url: "https://spinrummy.vip/?code=7K9KAZ2GJXA&t=1795751695", logo: "" },
-      { name: "123 RUMMY", bonus: "Bonus Up To ₹10 - ₹100", url: "https://www.123rummy13.com/?code=HT997JCKU2R&t=1795775785", logo: "" },
-      { name: "VIP RUMMY", bonus: "Bonus Up To ₹50 - ₹300", url: "https://viprummy1.com/?code=XSDPKE9GB3N&t=1795715526", logo: "" },
-
-      { name: "SPIN 777", bonus: "Bonus Up To ₹10 - ₹199", url: "https://spin777ff.com/?code=7V9BLFF7ZT6&t=1795713500", logo: "" },
-      { name: "RUMMY 888", bonus: "Bonus Up To ₹50 - ₹200", url: "https://rummy888vip50.com/?code=7WTB45Y48G4&t=1795713798", logo: "" },
-      { name: "YONO 777", bonus: "Bonus Up To ₹20 - ₹250", url: "https://yono777spins.net/?code=F9MFU9C9BYZ&t=1795714120", logo: "" },
-      { name: "SPIN GOLD", bonus: "Bonus Up To ₹15 - ₹180", url: "https://spingoldv.com/?code=HLT46KS8X1P&t=1795714301", logo: "" },
-      { name: "101Z", bonus: "Bonus Up To ₹10 - ₹100", url: "https://101z11.com/?code=398CK5TX75E&t=1795714387", logo: "" },
-      { name: "YONO VIP", bonus: "Bonus Up To ₹51 - ₹500", url: "https://yonovipga.me/?code=3CRS7EVCQ9Q&t=1795714623", logo: "" },
-      { name: "RUMBLE RUMMY", bonus: "Bonus Up To ₹25 - ₹199", url: "https://www.rumblerummy444.net/?code=UC043EQVT97&t=1795714804", logo: "" },
-      { name: "RUMMY ZIP", bonus: "Bonus Up To ₹10 - ₹120", url: "https://rummyzip9.com/?code=AMJK6WRE&t=1795714920", logo: "" },
-      { name: "WIN RUMMT", bonus: "Bonus Up To ₹15 - ₹175", url: "https://www.winrummy39.com/?code=8JT35X58VL9&t=1795715707", logo: "" },
-      { name: "JEET SPIN", bonus: "Bonus Up To ₹20 - ₹210", url: "https://www.jeetspin17.com/?code=SYHQ1BC5J45&t=1795715873", logo: "" },
-      { name: "SAGA SLOT", bonus: "Bonus Up To ₹10 - ₹149", url: "https://www.sagaslots22.com/?code=41LRC82D1NN&t=1795744759", logo: "" },
-      { name: "ABC RUMMY", bonus: "Bonus Up To ₹30 - ₹220", url: "https://www.abcrummy4.com/?code=75CG49U9G8C&t=1795774853", logo: "" },
-      { name: "SPIN CRUSH", bonus: "Bonus Up To ₹10 - ₹199", url: "https://bsiusagakaao.2sosbfgsnaosle02.com/?code=PYSJDX956FP&t=1795818974", logo: "spin-crush.webp" },
-      { name: "567 SLOTS", bonus: "Bonus Up To ₹25 - ₹250", url: "https://join567slots.cc/?code=4NY9XBL6P2Z&t=1795775070", logo: "567-slots.png" },
-      { name: "MAHA GAMES", bonus: "Bonus Up To ₹50 - ₹350", url: "https://mahagames-52.com/?code=J24ZXG52D6H&t=1795775281", logo: "" },
-      { name: "SPIN 101", bonus: "Bonus Up To ₹10 - ₹101", url: "https://101-spin.com/?code=P4CHVSJRF4E&t=1795752945", logo: "" },
-      { name: "MONEY RUMMY", bonus: "Bonus Up To ₹35 - ₹280", url: "https://moneyrummyk.com/?code=T1XHHJZXMB5&t=1795775385", logo: "" },
-      { name: "BINGO 101", bonus: "Bonus Up To ₹10 - ₹160", url: "https://bingoo101.help/?code=3WFPGCG5UQT&t=1795775543", logo: "" },
-      { name: "JOY RUMMY", bonus: "Bonus Up To ₹40 - ₹240", url: "https://www.joyrummy9.com/?code=J5KPYT1WWTP&t=1795775731", logo: "" },
-      { name: "YN 777", bonus: "Bonus Up To ₹50 - ₹299", url: "https://www.yn077.com/?code=4SWBKP728KQ&t=1795775979", logo: "" },
-      { name: "MBM BET", bonus: "Bonus Up To ₹25 - ₹200", url: "https://www.mbmbet9.com/?code=g9hQUFMWWYP&t=1795776321", logo: "" },
-      { name: "SHARE SLOTS", bonus: "Bonus Up To ₹10 - ₹185", url: "https://share0044.com/?code=YAZBA4CLL9G&t=1795776496", logo: "" },
-      { name: "NETA VIP", bonus: "Bonus Up To ₹51 - ₹400", url: "https://neta7.vip/?code=DR0HU9LSKHP&t=1795776650", logo: "" },
-      { name: "RUMMY LUDO", bonus: "Bonus Up To ₹20 - ₹150", url: "https://rummyludo6.download/?code=UWPAPKN791A&t=1795777114", logo: "" }
+    const APPS = [
+      { name: "SPIN 777", bonus: "Up to ₹500 Bonus", url: "https://spin777ff.com/?code=7V9BLFF7ZT6&t=1795713500", isNew: true, badge: "S777", bg: "#7f1d1d", fg: "#fde047" },
+      { name: "RUMMY 888", bonus: "Up to ₹500 Bonus", url: "https://rummy888vip50.com/?code=7WTB45Y48G4&t=1795713798", isNew: true, badge: "R888", bg: "#14532d", fg: "#86efac" },
+      { name: "RUSH GALA", bonus: "Up to ₹500 Bonus", url: "https://rushgala.club/?code=E74NNSHCL2W&t=1795713975", isNew: true, badge: "RG", bg: "#1e3a8a", fg: "#93c5fd" },
+      { name: "YONO 777", bonus: "Up to ₹500 Bonus", url: "https://yono777spins.net/?code=F9MFU9C9BYZ&t=1795714120", isNew: true, badge: "Y777", bg: "#4c1d95", fg: "#ddd6fe" },
+      { name: "SPIN GOLD", bonus: "Up to ₹500 Bonus", url: "https://spingoldv.com/?code=HLT46KS8X1P&t=1795714301", isNew: false, badge: "SG", bg: "#78350f", fg: "#fde68a" },
+      { name: "101Z", bonus: "Up to ₹500 Bonus", url: "https://101z11.com/?code=398CK5TX75E&t=1795714387", isNew: false, badge: "101Z", bg: "#064e3b", fg: "#6ee7b7" },
+      { name: "YONO VIP", bonus: "Up to ₹500 Bonus", url: "https://yonovipga.me/?code=3CRS7EVCQ9Q&t=1795714623", isNew: false, badge: "YVIP", bg: "#701a75", fg: "#f5d0fe" },
+      { name: "RUMBLE RUMMY", bonus: "Up to ₹500 Bonus", url: "https://www.rumblerummy444.net/?code=UC043EQVT97&t=1795714804", isNew: false, badge: "RR", bg: "#881337", fg: "#fecdd3" },
+      { name: "RUMMY ZIP", bonus: "Up to ₹500 Bonus", url: "https://rummyzip9.com/?code=AMJK6WRE&t=1795714920", isNew: false, badge: "RZIP", bg: "#134e4a", fg: "#99f6e4" },
+      { name: "VIP RUMMY", bonus: "Up to ₹500 Bonus", url: "https://viprummy1.com/?code=XSDPKE9GB3N&t=1795715526", isNew: false, badge: "VIPR", bg: "#312e81", fg: "#c7d2fe" },
+      { name: "WIN RUMMT", bonus: "Up to ₹500 Bonus", url: "https://www.winrummy39.com/?code=8JT35X58VL9&t=1795715707", isNew: false, badge: "WINR", bg: "#365314", fg: "#d9f99d" },
+      { name: "JEET SPIN", bonus: "Up to ₹500 Bonus", url: "https://www.jeetspin17.com/?code=SYHQ1BC5J45&t=1795715873", isNew: false, badge: "JEET", bg: "#7c2d12", fg: "#fed7aa" },
+      { name: "SAGA SLOT", bonus: "Up to ₹500 Bonus", url: "https://www.sagaslots22.com/?code=41LRC82D1NN&t=1795744759", isNew: false, badge: "SAGA", bg: "#581c87", fg: "#e9d5ff" },
+      { name: "ABC RUMMY", bonus: "Up to ₹500 Bonus", url: "https://www.abcrummy4.com/?code=75CG49U9G8C&t=1795774853", isNew: false, badge: "ABC", bg: "#1e40af", fg: "#bfdbfe" },
+      { name: "SPIN CRUSH", bonus: "Up to ₹500 Bonus", url: "https://www.ausndbfiesga.1jvysnweybdisn01.com/?code=PYSCNRH7PW2&t=1795774887", isNew: false, img: "spin-crush.webp", badge: "SC", bg: "#831843", fg: "#fbcfe8" },
+      { name: "567 SLOTS", bonus: "Up to ₹500 Bonus", url: "https://join567slots.cc/?code=4NY9XBL6P2Z&t=1795775070", isNew: false, img: "567-slots.png", badge: "567", bg: "#713f12", fg: "#fef08a" },
+      { name: "MAHA GAMES", bonus: "Up to ₹500 Bonus", url: "https://mahagames-52.com/?code=J24ZXG52D6H&t=1795775281", isNew: false, badge: "MAHA", bg: "#991b1b", fg: "#fecaca" },
+      { name: "SPIN 101", bonus: "Up to ₹500 Bonus", url: "https://101-spin.com/?code=P4CHVSJRF4E&t=1795752945", isNew: false, badge: "S101", bg: "#0f766e", fg: "#ccfbf1" },
+      { name: "MONEY RUMMY", bonus: "Up to ₹500 Bonus", url: "https://moneyrummyk.com/?code=T1XHHJZXMB5&t=1795775385", isNew: false, badge: "MONY", bg: "#166534", fg: "#bbf7d0" },
+      { name: "SPIN RUMMY", bonus: "Up to ₹500 Bonus", url: "https://spinrummy.vip/?code=7K9KAZ2GJXA&t=1795751695", isNew: false, badge: "SPNR", bg: "#3730a3", fg: "#e0e7ff" },
+      { name: "BINGO 101", bonus: "Up to ₹500 Bonus", url: "https://bingoo101.help/?code=3WFPGCG5UQT&t=1795775543", isNew: false, badge: "B101", bg: "#86198f", fg: "#fae8ff" },
+      { name: "JOY RUMMY", bonus: "Up to ₹500 Bonus", url: "https://www.joyrummy9.com/?code=J5KPYT1WWTP&t=1795775731", isNew: false, badge: "JOY", bg: "#9a3412", fg: "#ffedd5" },
+      { name: "123 RUMMY", bonus: "Up to ₹500 Bonus", url: "https://www.123rummy13.com/?code=HT997JCKU2R&t=1795775785", isNew: false, badge: "123R", bg: "#075985", fg: "#bae6fd" },
+      { name: "YN 777", bonus: "Up to ₹500 Bonus", url: "https://www.yn077.com/?code=4SWBKP728KQ&t=1795775979", isNew: false, badge: "YN7", bg: "#3f6212", fg: "#ecfccb" },
+      { name: "MBM BET", bonus: "Up to ₹500 Bonus", url: "https://www.mbmbet9.com/?code=g9hQUFMWWYP&t=1795776321", isNew: false, badge: "MBM", bg: "#9f1239", fg: "#ffe4e6" },
+      { name: "SHARE SLOTS", bonus: "Up to ₹500 Bonus", url: "https://share0044.com/?code=YAZBA4CLL9G&t=1795776496", isNew: false, badge: "SHAR", bg: "#1d4ed8", fg: "#dbeafe" },
+      { name: "NETA VIP", bonus: "Up to ₹500 Bonus", url: "https://neta7.vip/?code=DR0HU9LSKHP&t=1795776650", isNew: false, badge: "NETA", bg: "#6b21a8", fg: "#f3e8ff" },
+      { name: "RUMMY LUDO", bonus: "Up to ₹500 Bonus", url: "https://rummyludo6.download/?code=UWPAPKN791A&t=1795777114", isNew: false, badge: "RLUD", bg: "#065f46", fg: "#a7f3d0" },
+      { name: "YONO RUMMY", bonus: "Up to ₹500 Bonus", url: "https://yonorummy070.com/?code=VIP4ELJ3NT9&t=1795866014", isNew: false, badge: "YRUM", bg: "#7f1d1d", fg: "#fde047" },
+      { name: "YONO GAMES", bonus: "Up to ₹500 Bonus", url: "https://www.youonogameearn.com/?code=GK1N3SE4LU1&t=1795866548", isNew: false, badge: "YGAM", bg: "#14532d", fg: "#86efac" },
+      { name: "CLUB INR", bonus: "Up to ₹500 Bonus", url: "https://clubinrvip1.vip/?code=9VC5TDHHWXG&t=1795902117", isNew: false, badge: "CINR", bg: "#1e3a8a", fg: "#93c5fd" },
+      { name: "BOSS RUMMY", bonus: "Up to ₹500 Bonus", url: "https://www.bossrummyll.com/?code=9HFRJEQJVRW&t=1795902781", isNew: false, badge: "BOSS", bg: "#4c1d95", fg: "#ddd6fe" },
+      { name: "HINDI 777", bonus: "Up to ₹500 Bonus", url: "https://www.hindi777agent4.com/?code=7LFULFZU53W&t=1795903018", isNew: false, badge: "H777", bg: "#78350f", fg: "#fde68a" },
+      { name: "JAIHO WIN", bonus: "Up to ₹500 Bonus", url: "https://www.jaihowin12.com/?code=1XNMA3RTXLW&t=1795903068", isNew: false, badge: "JWIN", bg: "#064e3b", fg: "#6ee7b7" },
+      { name: "HI RUMMY", bonus: "Up to ₹500 Bonus", url: "https://joinhirummy.cc/?code=RX38SEXW5F9&t=1795903229", isNew: false, badge: "HIR", bg: "#701a75", fg: "#f5d0fe" },
+      { name: "LOVE RUMMY", bonus: "Up to ₹500 Bonus", url: "https://www.loverummy1.com/?code=AFCJ4EA8WYN&t=1795903276", isNew: false, badge: "LOVE", bg: "#881337", fg: "#fecdd3" },
+      { name: "DHAN GAME", bonus: "Up to ₹500 Bonus", url: "https://www.dhangameaccount.com/?code=L2VJT9CV1T6&t=1795903420", isNew: false, badge: "DHAN", bg: "#134e4a", fg: "#99f6e4" },
+      { name: "JAIHO", bonus: "Up to ₹500 Bonus", url: "https://jaihoreferral10.com/?code=AZDHH786EPP&t=1795903750", isNew: false, badge: "JAIH", bg: "#312e81", fg: "#c7d2fe" },
+      { name: "789 JACKPOT", bonus: "Up to ₹500 Bonus", url: "https://join789jackpots.cc/?code=S3M7WPLCMBA&t=1795904747", isNew: false, badge: "789J", bg: "#365314", fg: "#d9f99d" },
+      { name: "RUMMY 91", bonus: "Up to ₹500 Bonus", url: "https://www.crummy91.com/?code=4KT9W1FTL2R&t=1795904909", isNew: false, badge: "R91", bg: "#7c2d12", fg: "#fed7aa" },
+      { name: "IND RUMMY", bonus: "Up to ₹500 Bonus", url: "https://p-pg.com/?code=2BAWWLRFQZW&t=1795905259", isNew: false, badge: "INDR", bg: "#581c87", fg: "#e9d5ff" },
+      { name: "INR RUMMY", bonus: "Up to ₹500 Bonus", url: "https://inrrummy.id/?code=JMQFMX95KTV&t=1795905556", isNew: false, badge: "INRR", bg: "#1e40af", fg: "#bfdbfe" },
+      { name: "OK RUMMY", bonus: "Up to ₹500 Bonus", url: "https://www.okrummy46.com/?code=H2GJ7LBC4Z5&t=1795905679", isNew: false, badge: "OKR", bg: "#831843", fg: "#fbcfe8" },
+      { name: "SLOT WINNER", bonus: "Up to ₹500 Bonus", url: "https://slotswinnerv.com/?code=K4EVZB2NYLZ&t=1795905769", isNew: false, badge: "SLTW", bg: "#713f12", fg: "#fef08a" },
+      { name: "SPIN WINNER", bonus: "Up to ₹500 Bonus", url: "https://asspinwinner.com/?code=SDNDA1J4RJ6&t=1795906781", isNew: false, badge: "SPNW", bg: "#991b1b", fg: "#fecaca" },
+      { name: "YONO ARCADE", bonus: "Up to ₹500 Bonus", url: "https://uonoreferral5.com/?code=96LCHE4KUHA&t=1795906922", isNew: false, badge: "YARC", bg: "#0f766e", fg: "#ccfbf1" },
+      { name: "CASH RUMMY", bonus: "Up to ₹500 Bonus", url: "https://www.cashrummy77.com/?code=M3JJLC9S&t=1795907182", isNew: false, badge: "CASH", bg: "#166534", fg: "#bbf7d0" },
+      { name: "SLOT SPIN", bonus: "Up to ₹500 Bonus", url: "https://slotsspinp.com/?code=XJBMKBHGLLX&t=1795907506", isNew: false, badge: "SLTS", bg: "#3730a3", fg: "#e0e7ff" },
+      { name: "IND CLUB", bonus: "Up to ₹500 Bonus", url: "https://indclubhhh.com/?code=W23FHMKEC5G&t=1795907937", isNew: false, badge: "INDC", bg: "#86198f", fg: "#fae8ff" },
+      { name: "MAX RUMMY", bonus: "Up to ₹500 Bonus", url: "https://www.maxrummy88.com/?code=QUMTK2Q7RVH&t=1795908237", isNew: false, badge: "MAXR", bg: "#9a3412", fg: "#ffedd5" }
     ];
 
-    const TOP4_NAMES = ["RUSH GALA", "SPIN RUMMY", "123 RUMMY", "VIP RUMMY"];
-    const PALETTES = [
-      { bg: "linear-gradient(135deg, #16a34a, #064e3b)", fg: "#ecfdf5" },
-      { bg: "linear-gradient(135deg, #0284c7, #1e1b4b)", fg: "#e0f2fe" },
-      { bg: "linear-gradient(135deg, #d97706, #7c2d12)", fg: "#fef9c3" },
-      { bg: "linear-gradient(135deg, #9333ea, #312e81)", fg: "#f3e8ff" },
-      { bg: "linear-gradient(135deg, #e11d48, #4c0519)", fg: "#ffe4e6" },
-      { bg: "linear-gradient(135deg, #0d9488, #134e4a)", fg: "#ccfbf1" }
-    ];
-
-    const SUN_SVG = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
-    const MOON_SVG = '<svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
-
-    let activeTab = "home";
-
-    function syncThemeIcon() {
-      const wrap = document.getElementById("themeIconWrap");
-      if (!wrap) return;
-      const isBright = document.body.classList.contains("bright-theme");
-      wrap.innerHTML = isBright ? MOON_SVG : SUN_SVG;
-    }
-
-    function wireBrandImg(imgId, fbId) {
+    function setupLogoFallback(imgId, fallbackId) {
       const img = document.getElementById(imgId);
-      const fb = document.getElementById(fbId);
+      const fb = document.getElementById(fallbackId);
       if (!img || !fb) return;
-
-      const fallbacks = ["all-yono.png", "all-yono.webp", "logo.jpg", "logo.png"];
-      let idx = 0;
-
-      img.addEventListener("load", function () {
-        if (img.naturalWidth <= 16) {
-          if (idx < fallbacks.length) {
-            img.src = fallbacks[idx++];
-          } else {
-            img.style.display = "none";
-            fb.style.display = "flex";
-          }
-        }
-      });
-
-      img.addEventListener("error", function () {
-        if (idx < fallbacks.length) {
-          img.src = fallbacks[idx++];
-        } else {
-          img.style.display = "none";
-          fb.style.display = "flex";
-        }
-      });
-    }
-
-    function getHost(url) {
-      try {
-        return new URL(url).hostname;
-      } catch (e) {
-        return "";
-      }
-    }
-
-    function makeGlyphText(name) {
-      if (name === "SPIN CRUSH") return "SC";
-      if (name === "567 SLOTS") return "567";
-      const parts = name.trim().split(/\s+/);
-      if (parts.length >= 2) {
-        return (parts[0][0] + parts[1].slice(0, 2)).toUpperCase();
-      }
-      return name.slice(0, 3).toUpperCase();
-    }
-
-    function pickPalette(name) {
-      if (name === "SPIN CRUSH") {
-        return { bg: "linear-gradient(135deg, #ca8a04, #7c2d12)", fg: "#fef08a" };
-      }
-      if (name === "567 SLOTS") {
-        return { bg: "linear-gradient(135deg, #15803d, #052e16)", fg: "#fde047" };
-      }
-      let sum = 0;
-      for (let i = 0; i < name.length; i++) {
-        sum += name.charCodeAt(i);
-      }
-      return PALETTES[sum % PALETTES.length];
-    }
-
-    function buildThumb(game) {
-      const wrap = document.createElement("div");
-      wrap.className = "app-thumb";
-
-      const pal = pickPalette(game.name);
-      const glyph = document.createElement("div");
-      glyph.className = "badge-glyph";
-      glyph.style.background = pal.bg;
-      glyph.style.color = pal.fg;
-      glyph.textContent = makeGlyphText(game.name);
-
-      const custom = game.logo && game.logo.trim() !== "" ? game.logo.trim() : "";
-      const host = getHost(game.url);
-
-      const sources = [];
-      if (custom) {
-        sources.push(custom);
-        if (game.name === "SPIN CRUSH") {
-          sources.push("spin-crush.png", "spin-crush.jpg");
-        } else if (game.name === "567 SLOTS") {
-          sources.push("567-slots.jpg", "567-slots.webp");
-        }
-      }
-      if (host && game.name !== "SPIN CRUSH" && game.name !== "567 SLOTS") {
-        sources.push("https://www.google.com/s2/favicons?domain=" + encodeURIComponent(host) + "&sz=128");
-        sources.push("https://icons.duckduckgo.com/ip3/" + encodeURIComponent(host) + ".ico");
-      }
-
-      if (!sources.length) {
-        wrap.appendChild(glyph);
-        return wrap;
-      }
-
-      glyph.style.display = "none";
-      const img = document.createElement("img");
-      img.alt = game.name;
-      img.loading = "lazy";
-
-      let step = 0;
-      function showFallbackBadge() {
+      img.addEventListener("error", () => {
         img.style.display = "none";
-        glyph.style.display = "flex";
+        fb.style.display = "flex";
+      });
+    }
+
+    setupLogoFallback("headerLogo", "headerLogoFallback");
+    setupLogoFallback("footLogo", "footLogoFallback");
+
+    function createThumbHTML(app) {
+      if (app.img) {
+        return `<div class="app-thumb"><img src="${app.img}" alt="${app.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><span class="badge-glyph" style="display:none;background:${app.bg};color:${app.fg};">${app.badge}</span></div>`;
       }
-
-      function tryNextSource() {
-        if (step >= sources.length) {
-          showFallbackBadge();
-          return;
-        }
-        img.src = sources[step++];
-      }
-
-      img.addEventListener("load", function () {
-        if (!img.naturalWidth || img.naturalWidth <= 16 || !img.naturalHeight || img.naturalHeight <= 16) {
-          tryNextSource();
-        } else {
-          img.style.display = "block";
-          glyph.style.display = "none";
-        }
-      });
-
-      img.addEventListener("error", function () {
-        tryNextSource();
-      });
-
-      wrap.appendChild(img);
-      wrap.appendChild(glyph);
-      tryNextSource();
-      return wrap;
+      return `<div class="app-thumb"><span class="badge-glyph" style="background:${app.bg};color:${app.fg};">${app.badge}</span></div>`;
     }
 
-    function buildGridCard(game) {
-      const card = document.createElement("div");
-      card.className = "app-tile fade-card";
-
-      const imgLink = document.createElement("a");
-      imgLink.href = game.url;
-      imgLink.target = "_blank";
-      imgLink.rel = "noopener noreferrer";
-      imgLink.appendChild(buildThumb(game));
-
-      const nameDiv = document.createElement("div");
-      nameDiv.className = "app-label";
-      nameDiv.title = game.name;
-      nameDiv.textContent = game.name;
-
-      const bonusDiv = document.createElement("div");
-      bonusDiv.className = "app-offer";
-      bonusDiv.textContent = game.bonus;
-
-      const dlBtn = document.createElement("a");
-      dlBtn.href = game.url;
-      dlBtn.target = "_blank";
-      dlBtn.rel = "noopener noreferrer";
-      dlBtn.className = "btn-dl-mini";
-      dlBtn.textContent = "DOWNLOAD";
-
-      card.appendChild(imgLink);
-      card.appendChild(nameDiv);
-      card.appendChild(bonusDiv);
-      card.appendChild(dlBtn);
-      return card;
+    function createTileCard(app) {
+      return `
+        <a href="${app.url}" target="_blank" rel="noopener noreferrer" class="app-tile">
+          ${createThumbHTML(app)}
+          <div class="app-label">${app.name}</div>
+          <div class="app-offer">${app.bonus}</div>
+          <span class="btn-dl-mini">Download</span>
+        </a>
+      `;
     }
 
-    function buildSingleCard(game, idx) {
-      const card = document.createElement("div");
-      card.className = "line-card fade-card";
-
-      const left = document.createElement("div");
-      left.className = "line-left";
-
-      const noDiv = document.createElement("div");
-      noDiv.className = "line-no";
-      noDiv.textContent = String(idx + 1);
-
-      const imgLink = document.createElement("a");
-      imgLink.href = game.url;
-      imgLink.target = "_blank";
-      imgLink.rel = "noopener noreferrer";
-      imgLink.appendChild(buildThumb(game));
-
-      const info = document.createElement("div");
-      info.className = "line-info";
-
-      const titleDiv = document.createElement("div");
-      titleDiv.className = "line-name";
-      titleDiv.textContent = game.name;
-
-      const offerDiv = document.createElement("div");
-      offerDiv.className = "line-bonus";
-      offerDiv.textContent = game.bonus;
-
-      info.appendChild(titleDiv);
-      info.appendChild(offerDiv);
-
-      left.appendChild(noDiv);
-      left.appendChild(imgLink);
-      left.appendChild(info);
-
-      const dlBtn = document.createElement("a");
-      dlBtn.href = game.url;
-      dlBtn.target = "_blank";
-      dlBtn.rel = "noopener noreferrer";
-      dlBtn.className = "btn-dl-line";
-      dlBtn.textContent = "DOWNLOAD";
-
-      card.appendChild(left);
-      card.appendChild(dlBtn);
-      return card;
+    function createLineCard(app, index) {
+      return `
+        <a href="${app.url}" target="_blank" rel="noopener noreferrer" class="line-card">
+          <div class="line-left">
+            <span class="line-no">${index + 1}</span>
+            ${createThumbHTML(app)}
+            <div class="line-info">
+              <div class="line-name">${app.name}</div>
+              <div class="line-bonus">${app.bonus}</div>
+            </div>
+          </div>
+          <span class="btn-dl-line">Download</span>
+        </a>
+      `;
     }
 
-    function populateList(targetId, items, factory, emptyMsg, spanAllCols) {
-      const host = document.getElementById(targetId);
-      host.innerHTML = "";
-      if (!items.length) {
-        const div = document.createElement("div");
-        div.className = "no-results";
-        if (spanAllCols) div.style.gridColumn = "1 / -1";
-        div.textContent = emptyMsg;
-        host.appendChild(div);
-        return;
-      }
-      items.forEach(function (item, idx) {
-        host.appendChild(factory(item, idx));
+    function renderDirectory(query = "") {
+      const q = query.trim().toLowerCase();
+      const filtered = q
+        ? APPS.filter(a => a.name.toLowerCase().includes(q) || a.bonus.toLowerCase().includes(q))
+        : APPS;
+
+      const top4 = filtered.filter(a => a.isNew);
+      const rest = filtered.filter(a => !a.isNew);
+
+      document.getElementById("homeTop4Count").textContent = top4.length;
+      document.getElementById("homeSingleCount").textContent = rest.length;
+      document.getElementById("allGridCount").textContent = filtered.length;
+      document.getElementById("newOnlyCount").textContent = top4.length;
+
+      document.getElementById("homeTop4Row").innerHTML = top4.length
+        ? top4.map(createTileCard).join("")
+        : `<div class="no-results" style="grid-column:1/-1;">No matching new apps found.</div>`;
+
+      document.getElementById("homeSingleCol").innerHTML = rest.length
+        ? rest.map((app, idx) => createLineCard(app, idx)).join("")
+        : `<div class="no-results">No matching apps found.</div>`;
+
+      document.getElementById("allAppsRow4").innerHTML = filtered.length
+        ? filtered.map(createTileCard).join("")
+        : `<div class="no-results" style="grid-column:1/-1;">No matching apps found.</div>`;
+
+      document.getElementById("newOnlyRow4").innerHTML = top4.length
+        ? top4.map(createTileCard).join("")
+        : `<div class="no-results" style="grid-column:1/-1;">No matching new apps found.</div>`;
+    }
+
+    // Navigation Tabs
+    const viewHome = document.getElementById("viewHome");
+    const viewAllApps = document.getElementById("viewAllApps");
+    const viewNewYono = document.getElementById("viewNewYono");
+    const dockButtons = document.querySelectorAll(".dock-item[data-tab]");
+
+    function switchTab(tab) {
+      viewHome.style.display = tab === "home" ? "block" : "none";
+      viewAllApps.style.display = tab === "all" ? "block" : "none";
+      viewNewYono.style.display = tab === "new" ? "block" : "none";
+
+      dockButtons.forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tab);
       });
     }
 
-    function renderDirectory() {
-      const q = document.getElementById("searchInp").value.toLowerCase().trim();
-      document.getElementById("clearInpBtn").style.display = q ? "block" : "none";
-
-      const isMatch = function (g) {
-        return g.name.toLowerCase().includes(q) || g.bonus.toLowerCase().includes(q);
-      };
-
-      const top4Raw = GAMES.filter(function (g) {
-        return TOP4_NAMES.includes(g.name);
+    dockButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        switchTab(btn.dataset.tab);
+        window.scrollTo({ top: 0, behavior: "smooth" });
       });
-      const restRaw = GAMES.filter(function (g) {
-        return !TOP4_NAMES.includes(g.name);
-      });
-
-      const top4List = q ? top4Raw.filter(isMatch) : top4Raw;
-      const restList = q ? restRaw.filter(isMatch) : restRaw;
-      const allList = q ? GAMES.filter(isMatch) : GAMES;
-
-      document.getElementById("homeTop4Count").textContent = String(top4List.length);
-      document.getElementById("homeSingleCount").textContent = String(restList.length);
-      document.getElementById("allGridCount").textContent = String(allList.length);
-      document.getElementById("newOnlyCount").textContent = String(top4List.length);
-
-      populateList("homeTop4Row", top4List, buildGridCard, "No matching New Yono game found.", true);
-      populateList("homeSingleCol", restList, buildSingleCard, 'No matching game found for "' + q + '".', false);
-      populateList("allAppsRow4", allList, buildGridCard, 'No matching app found for "' + q + '".', true);
-      populateList("newOnlyRow4", top4List, buildGridCard, "No matching game in New Yono Games.", true);
-    }
-
-    function setTab(tab) {
-      activeTab = tab;
-      document.getElementById("viewHome").style.display = tab === "home" ? "block" : "none";
-      document.getElementById("viewAllApps").style.display = tab === "all" ? "block" : "none";
-      document.getElementById("viewNewYono").style.display = tab === "new" ? "block" : "none";
-
-      document.querySelectorAll(".dock-item").forEach(function (el) {
-        el.classList.remove("active");
-      });
-      const currentDock = document.getElementById("tab-" + tab);
-      if (currentDock) currentDock.classList.add("active");
-
-      renderDirectory();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function toggleBrightDark() {
-      const brightOn = document.body.classList.toggle("bright-theme");
-      syncThemeIcon();
-      try {
-        localStorage.setItem("earnoy_theme_mode", brightOn ? "bright" : "dark");
-      } catch (e) {}
-    }
-
-    document.getElementById("themeSwitch").addEventListener("click", toggleBrightDark);
-    document.getElementById("tab-home").addEventListener("click", function () { setTab("home"); });
-    document.getElementById("tab-all").addEventListener("click", function () { setTab("all"); });
-    document.getElementById("tab-new").addEventListener("click", function () { setTab("new"); });
-
-    document.getElementById("searchInp").addEventListener("input", renderDirectory);
-
-    document.getElementById("clearInpBtn").addEventListener("click", function () {
-      const box = document.getElementById("searchInp");
-      box.value = "";
-      renderDirectory();
-      box.focus();
     });
 
-    document.getElementById("topBrandBtn").addEventListener("click", function (e) {
-      e.preventDefault();
-      setTab("home");
-    });
-    document.getElementById("footLinkHome").addEventListener("click", function (e) {
-      e.preventDefault();
-      setTab("home");
-    });
-    document.getElementById("footLinkAll").addEventListener("click", function (e) {
-      e.preventDefault();
-      setTab("all");
-    });
-    document.getElementById("footLinkNew").addEventListener("click", function (e) {
-      e.preventDefault();
-      setTab("new");
+    document.getElementById("topBrandBtn").addEventListener("click", () => switchTab("home"));
+    document.getElementById("footLinkHome").addEventListener("click", () => switchTab("home"));
+    document.getElementById("footLinkAll").addEventListener("click", () => switchTab("all"));
+    document.getElementById("footLinkNew").addEventListener("click", () => switchTab("new"));
+
+    // Search
+    const searchInp = document.getElementById("searchInp");
+    const clearInpBtn = document.getElementById("clearInpBtn");
+
+    searchInp.addEventListener("input", () => {
+      clearInpBtn.style.display = searchInp.value ? "block" : "none";
+      renderDirectory(searchInp.value);
     });
 
-    (function boot() {
-      wireBrandImg("headerLogo", "headerLogoFallback");
-      wireBrandImg("footLogo", "footLogoFallback");
+    clearInpBtn.addEventListener("click", () => {
+      searchInp.value = "";
+      clearInpBtn.style.display = "none";
+      renderDirectory("");
+      searchInp.focus();
+    });
 
-      try {
-        if (localStorage.getItem("earnoy_theme_mode") === "bright") {
-          document.body.classList.add("bright-theme");
-        }
-      } catch (e) {}
+    // Theme Switcher
+    const themeSwitch = document.getElementById("themeSwitch");
+    const themeIconWrap = document.getElementById("themeIconWrap");
+    const sunSvg = `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>`;
+    const moonSvg = `<svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`;
 
-      syncThemeIcon();
-      renderDirectory();
-    })();
+    themeSwitch.addEventListener("click", () => {
+      document.body.classList.toggle("bright-theme");
+      const isBright = document.body.classList.contains("bright-theme");
+      themeIconWrap.innerHTML = isBright ? moonSvg : sunSvg;
+    });
+
+    renderDirectory();
   </script>
 </body>
 </html>
