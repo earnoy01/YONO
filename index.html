@@ -440,7 +440,7 @@
       border-color: #e11d48 !important;
     }
 
-    /* Highest Bonus Picks Block: Crisp contrast in BOTH Dark and White Screen */
+    /* Highest Bonus Picks Block */
     .box-card.mega-bonus-box,
     html.white-screen .box-card.mega-bonus-box,
     body.white-screen .box-card.mega-bonus-box {
@@ -1504,7 +1504,7 @@
       <!-- Search Input -->
       <div class="search-bar" id="searchSection">
         <span class="search-loupe">&#128269;</span>
-        <input type="text" id="searchInp" class="search-box-inp" placeholder="Search Diwa Rich, Diwa 777, Diwa Rummy, Yono..." />
+        <input type="text" id="searchInp" class="search-box-inp" placeholder="Search Diwa Rich, Diwax, Diwa Play, Yono..." />
         <button type="button" class="search-clear-btn" id="clearInpBtn">Clear</button>
       </div>
 
@@ -1526,7 +1526,7 @@
           <div class="row-of-2" id="homeNewRow2"></div>
         </section>
 
-        <!-- 2. Highest Bonus Picks (3 Per Line, High-Contrast Dark+Gold in All Modes) -->
+        <!-- 2. Highest Bonus Picks (3 Per Line) -->
         <section class="box-card mega-bonus-box fade-card">
           <div class="box-head">
             <div class="box-title">Highest Bonus Picks <span class="mega-vip-badge">Bonus ₹50-999+</span></div>
@@ -1593,7 +1593,7 @@
 
         <section class="box-card new-yono-box fade-card">
           <div class="box-head">
-            <div class="box-title">More Diwa Games (3 Per Line) <span class="num-pill" id="diwaMoreCount">11</span></div>
+            <div class="box-title">More Diwa Games (3 Per Line) <span class="num-pill" id="diwaMoreCount">13</span></div>
           </div>
           <div class="row-of-3" id="diwaMoreRow3"></div>
         </section>
@@ -1818,7 +1818,7 @@
         desc: "Diwa Lucky ek smooth animation aur fast-loading game app hai jahan Jili Games, Slot Games, Rummy aur Casino modes ek saath milte hain. Ismein quick entry, aasan navigation aur regular bonus events milte hain jo session ko engaging banaye rakhte hain. High Winning action, Instant Withdrawal facility, Minimum Withdrawal ₹100 aur Minimum Deposit ₹10 iski main highlights mein shaamil hain."
       },
 
-      // Remaining 11 Diwa Games (Shown 3 Per Line Below Top 4)
+      // Remaining Diwa Games (Shown 3 Per Line Below Top 4, matching GitHub filenames)
       {
         name: "DIWA FUN",
         series: "diwa",
@@ -1950,6 +1950,30 @@
         url: "https://diwabonusshare.co?pid=455810688&channel=2010002&pkg=com.diwabonus002.com",
         logo: "diwa-bonus.jpg",
         desc: "Diwa Bonus ek bonus-rich mobile game app hai jismein Jili Games, Slot Games, Rummy aur Casino modes ke saath regular offer updates milte hain. Iske smooth screen transitions, clean UI aur fast loading se khelna kaafi aasan rehta hai. High Winning feel, Instant Withdrawal, Minimum Withdrawal ₹100 aur Minimum Deposit ₹10 isko ek complete option banate hain."
+      },
+      {
+        name: "DIWAX",
+        series: "diwa",
+        diwaTop: false,
+        bonus: "Sign Up Bonus ₹25-260",
+        minWd: "Min. Withdrawal ₹100",
+        downloads: "940K+",
+        rating: "4.7★",
+        url: "https://diwaxshare.games?pid=502070063&channel=2010002&pkg=com.diwax002.app",
+        logo: "diwax.jpg",
+        desc: "Diwax ek modern aur fast-loading gaming app hai jismein Jili Games, Slot Games, Rummy aur Casino modes ek hi jagah milte hain. Iske sharp graphics, quick room entry aur smooth touch controls har round ko effortless banate hain. High Winning thrill, Instant Withdrawal, Minimum Withdrawal ₹100 aur Minimum Deposit ₹10 ke saath yeh kaafi smooth experience deta hai."
+      },
+      {
+        name: "DIWA PLAY",
+        series: "diwa",
+        diwaTop: false,
+        bonus: "Sign Up Bonus ₹20-235",
+        minWd: "Min. Withdrawal ₹100",
+        downloads: "810K+",
+        rating: "4.6★",
+        url: "https://diwaplayshare.net?pid=368012929&channel=2010002&pkg=com.diwaplaywhl.app",
+        logo: "diwa-play.jpg",
+        desc: "Diwa Play ek clean aur instant-play mobile game app hai jahan Jili Games, Slot Games, Rummy aur Casino options ka smooth collection milta hai. Ismein fast navigation, light size aur clear menus diye gaye hain jisse game khelna aur switch karna kaafi aasaan rehta hai. High Winning action, Instant Withdrawal, Minimum Withdrawal ₹100 aur Minimum Deposit ₹10 iski khaas baatein hain."
       },
 
       // 4 New Yono Games (Home)
@@ -2199,6 +2223,7 @@
     }
 
     function makeGlyphText(name) {
+      if (name === "DIWAX") return "DWX";
       if (name === "JAIHO ARCADE") return "JA";
       if (name === "SPIN CRUSH") return "SC";
       if (name === "567 SLOTS") return "567";
