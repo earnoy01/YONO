@@ -125,6 +125,229 @@
     .brand-frame img {
       width: 100%;
       height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-code {
+      font-size: 13px;
+      font-weight: 900;
+      color: #a3e635;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-meta h1 {
+      font-size: 16.5px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      background: var(--brand-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-meta span {
+      display: block;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--ink-sub);
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      margin-top: 1px;
+    }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .theme-switch {
+      width: 34px;
+      height: 34px;
+      background-color: var(--bg-tile);
+      border: 1px solid var(--line);
+      color: var(--ink-main);
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .theme-switch svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .tg-top-link {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: #ffffff;
+      border-radius: 9px;
+      padding: 8px 11px;
+      font-size: 11.5px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    /* Main Container */
+    .page-wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 12px;
+    }
+
+    /* Hero Card */
+    .hero-panel {
+      background: linear-gradient(155deg, var(--bg-panel), var(--bg-tile));
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 14px;
+      margin-bottom: 12px;
+      text-align: center;
+      box-shadow: var(--card-shadow);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background-<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ALL YONO GAMES - EARNOY VIP Hub</title>
+  <style>
+    :root {
+      --bg-app: #05070c;
+      --bg-panel: #0d121d;
+      --bg-tile: #141b2c;
+      --line: #1f293d;
+      --ink-main: #f8fafc;
+      --ink-sub: #94a3b8;
+      --ink-dim: #64748b;
+      --lime: #8ce600;
+      --lime-bg: rgba(140, 230, 0, 0.14);
+      --brand-grad: linear-gradient(90deg, #1e293b 0%, #3f6212 42%, #a3e635 92%);
+      --emerald: #16a34a;
+      --emerald-dark: #15803d;
+      --card-shadow: 0 12px 26px rgba(0, 0, 0, 0.48);
+    }
+
+    body.bright-theme {
+      --bg-app: #ffffff;
+      --bg-panel: #f8fafc;
+      --bg-tile: #ffffff;
+      --line: #cbd5e1;
+      --ink-main: #0f172a;
+      --ink-sub: #334155;
+      --ink-dim: #64748b;
+      --lime: #15803d;
+      --lime-bg: rgba(21, 128, 61, 0.12);
+      --brand-grad: linear-gradient(90deg, #1e293b 0%, #15803d 92%);
+      --emerald: #16a34a;
+      --emerald-dark: #15803d;
+      --card-shadow: 0 6px 18px rgba(15, 23, 42, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-app);
+      color: var(--ink-main);
+      padding-bottom: 146px;
+      line-height: 1.45;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    @keyframes enterCard {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes spinYellowNeon {
+      0% {
+        transform: translate(-50%, -50%) rotate(0deg);
+      }
+      100% {
+        transform: translate(-50%, -50%) rotate(360deg);
+      }
+    }
+
+    .fade-card {
+      animation: enterCard 0.28s ease both;
+    }
+
+    /* Header */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--bg-panel);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-frame {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #042414;
+      border: 1.5px solid #4d7c0f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand-frame img {
+      width: 100%;
+      height: 100%;
       object-fit: contain;
       display: block;
     }
@@ -1039,6 +1262,1019 @@
     });
 
     renderDirectory();
+  </script>
+</body>
+</html>
+color: var(--lime-bg);
+      color: var(--lime);
+      border: 1px solid var(--lime);
+      font-size: 10.5px;
+      font-weight: 900;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .hero-panel h2 {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      margin-bottom: 5px;
+    }
+
+    .hero-panel p {
+      font-size: 12px;
+      color: var(--ink-sub);
+      margin-bottom: 12px;
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .tg-banner-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 11px;
+      background: linear-gradient(90deg, #0284c7, #0ea5e9);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 800;
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.3);
+    }
+
+    /* Search */
+    .search-bar {
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .search-loupe {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 14px;
+      pointer-events: none;
+    }
+
+    .search-box-inp {
+      width: 100%;
+      background-color: var(--bg-panel);
+      border: 1px solid var(--line);
+      color: var(--ink-main);
+      padding: 10px 48px 10px 35px;
+      border-radius: 12px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .search-box-inp:focus {
+      border-color: var(--lime);
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: var(--bg-tile);
+      border: 1px solid var(--line);
+      color: var(--ink-sub);
+      padding: 3px 8px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+    }
+
+    /* Section Panels */
+    .box-card {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 12px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .box-card.all-apps-style {
+      border-top: 3px solid #8b5cf6;
+    }
+
+    .box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .box-title {
+      font-size: 15px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .num-pill {
+      background-color: var(--lime-bg);
+      color: var(--lime);
+      border: 1px solid var(--lime);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 8px;
+      border-radius: 999px;
+    }
+
+    /* 4-Column Grid */
+    .row-of-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .app-tile {
+      background-color: var(--bg-tile);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 8px 5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: transform 0.18s ease, border-color 0.2s ease;
+    }
+
+    .app-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--lime);
+    }
+
+    .app-thumb {
+      width: 46px;
+      height: 46px;
+      border-radius: 11px;
+      background: #0f172a;
+      border: 1px solid rgba(140, 230, 0, 0.35);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 5px;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .app-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .badge-glyph {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+    }
+
+    .app-label {
+      font-size: 10px;
+      font-weight: 800;
+      width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 2px;
+    }
+
+    .app-offer {
+      font-size: 8.8px;
+      font-weight: 800;
+      color: var(--lime);
+      min-height: 21px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.15;
+      margin-bottom: 5px;
+    }
+
+    .btn-dl-mini {
+      width: 100%;
+      background-color: var(--emerald);
+      color: #ffffff;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 5px 2px;
+      border-radius: 6px;
+      text-align: center;
+    }
+
+    .btn-dl-mini:hover {
+      background-color: var(--emerald-dark);
+    }
+
+    /* 1-Column List */
+    .one-per-line {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .line-card {
+      background-color: var(--bg-tile);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 9px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform 0.16s ease, border-color 0.2s ease;
+    }
+
+    .line-card:hover {
+      transform: translateX(2px);
+      border-color: var(--lime);
+    }
+
+    .line-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .line-no {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ink-dim);
+      min-width: 18px;
+      text-align: center;
+    }
+
+    .line-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .line-name {
+      font-size: 13px;
+      font-weight: 900;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .line-bonus {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--lime);
+      margin-top: 2px;
+    }
+
+    .btn-dl-line {
+      background-color: var(--emerald);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 8px 13px;
+      border-radius: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .btn-dl-line:hover {
+      background-color: var(--emerald-dark);
+    }
+
+    /* Footer */
+    .site-foot {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .foot-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .foot-brand strong {
+      font-size: 14px;
+      font-weight: 900;
+      display: block;
+    }
+
+    .foot-brand span {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--lime);
+    }
+
+    .foot-summary {
+      font-size: 11.5px;
+      color: var(--ink-sub);
+      margin-bottom: 10px;
+    }
+
+    .foot-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 10px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 10px;
+    }
+
+    .foot-links a {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-main);
+    }
+
+    .copyright-box {
+      font-size: 10.5px;
+      color: var(--ink-dim);
+      line-height: 1.48;
+    }
+
+    /* Floating Promo CTA: Dark Red BG + Rotating Yellow Neon Border */
+    .sticky-promo-wrap {
+      position: fixed;
+      bottom: 68px;
+      left: 0;
+      right: 0;
+      z-index: 95;
+      padding: 0 14px;
+      pointer-events: none;
+    }
+
+    .sticky-promo-ring {
+      pointer-events: auto;
+      position: relative;
+      max-width: 460px;
+      margin: 0 auto;
+      border-radius: 999px;
+      padding: 3px;
+      overflow: hidden;
+      background: #2b0606;
+      box-shadow: 0 0 16px rgba(250, 204, 21, 0.55), 0 0 28px rgba(234, 179, 8, 0.35);
+    }
+
+    .sticky-promo-ring::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 520px;
+      height: 520px;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        rgba(250, 204, 21, 0.15) 140deg,
+        #facc15 220deg,
+        #fef08a 275deg,
+        #fde047 325deg,
+        transparent 360deg
+      );
+      animation: spinYellowNeon 2.2s linear infinite;
+      z-index: 0;
+    }
+
+    .sticky-promo-btn {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      background: linear-gradient(90deg, #450a0a 0%, #6b0f0f 50%, #450a0a 100%);
+      color: #fef08a;
+      font-size: 12.2px;
+      font-weight: 900;
+      letter-spacing: 0.45px;
+      padding: 10px 15px;
+      border-radius: 999px;
+      text-shadow: 0 0 8px rgba(250, 204, 21, 0.75);
+    }
+
+    /* Clean 4-Item Bottom Dock */
+    .nav-dock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      background-color: var(--bg-panel);
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      z-index: 100;
+      box-shadow: var(--card-shadow);
+    }
+
+    .dock-item {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--ink-sub);
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 4px;
+      transition: all 0.18s ease;
+    }
+
+    .dock-item.active {
+      color: var(--lime);
+      background-color: var(--lime-bg);
+      border-color: var(--lime);
+    }
+
+    .dock-ico {
+      width: 22px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dock-ico svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .no-results {
+      text-align: center;
+      padding: 18px;
+      font-size: 12.5px;
+      color: var(--ink-sub);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="top-bar">
+    <a href="#top" class="brand-link" id="topBrandBtn">
+      <div class="brand-frame">
+        <img id="headerLogo" src="all-yono.jpg" alt="ALL YONO APP" />
+        <span class="brand-code" id="headerLogoFallback" style="display:none;">YONO</span>
+      </div>
+      <div class="brand-meta">
+        <h1>ALL YONO GAMES</h1>
+        <span>BY EARNOY • EARN &amp; GROW</span>
+      </div>
+    </a>
+    <div class="top-right">
+      <button type="button" class="theme-switch" id="themeSwitch" aria-label="Toggle Theme" title="Toggle Theme">
+        <span id="themeIconWrap">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </span>
+      </button>
+      <a href="https://t.me/earnoy" target="_blank" rel="noopener noreferrer" class="tg-top-link">Telegram</a>
+    </div>
+  </header>
+
+  <main class="page-wrap" id="top">
+
+    <!-- Hero Card -->
+    <section class="hero-panel fade-card">
+      <div class="hero-tag">VERIFIED 2026 LIST • INSTANT ACCESS</div>
+      <h2>ALL YONO GAMES</h2>
+      <p id="heroDesc">Official directory of Yono, Rummy &amp; Slots apps with signup bonus details and direct download links.</p>
+      <a href="https://t.me/earnoy" target="_blank" rel="noopener noreferrer" class="tg-banner-btn">
+        Join Official EARNOY Telegram Channel
+      </a>
+    </section>
+
+    <!-- Search -->
+    <div class="search-bar">
+      <span class="search-loupe">&#128269;</span>
+      <input type="text" id="searchInp" class="search-box-inp" placeholder="Search Rush Gala, Spin Rummy, 123 Rummy, VIP Rummy..." />
+      <button type="button" class="search-clear-btn" id="clearInpBtn">Clear</button>
+    </div>
+
+    <!-- HOME VIEW: Top 4 New Yono Games (1 line = 4) + Remaining Games (1 line = 1) -->
+    <div id="viewHome">
+      <section class="box-card fade-card">
+        <div class="box-head">
+          <div class="box-title">New Yono Games <span class="num-pill" id="homeTop4Count">4</span></div>
+        </div>
+        <div class="row-of-4" id="homeTop4Row"></div>
+      </section>
+
+      <section class="box-card fade-card">
+        <div class="box-head">
+          <div class="box-title">More Yono &amp; Rummy Apps <span class="num-pill" id="homeSingleCount">24</span></div>
+        </div>
+        <div class="one-per-line" id="homeSingleCol"></div>
+      </section>
+    </div>
+
+    <!-- ALL APPS VIEW: All 28 Games in 4-Column Grid -->
+    <div id="viewAllApps" style="display:none;">
+      <section class="box-card all-apps-style fade-card">
+        <div class="box-head">
+          <div class="box-title">All Apps Directory <span class="num-pill" id="allGridCount">28</span></div>
+        </div>
+        <div class="row-of-4" id="allAppsRow4"></div>
+      </section>
+    </div>
+
+    <!-- NEW YONO VIEW: Only Top 4 New Games -->
+    <div id="viewNewYono" style="display:none;">
+      <section class="box-card fade-card">
+        <div class="box-head">
+          <div class="box-title">New Yono Games <span class="num-pill" id="newOnlyCount">4</span></div>
+        </div>
+        <div class="row-of-4" id="newOnlyRow4"></div>
+      </section>
+    </div>
+
+    <!-- Footer with Copyright Disclaimer -->
+    <footer class="site-foot">
+      <div class="foot-brand">
+        <div class="brand-frame" style="width:38px;height:38px;">
+          <img id="footLogo" src="all-yono.jpg" alt="ALL YONO APP" />
+          <span class="brand-code" id="footLogoFallback" style="display:none;font-size:11px;">YONO</span>
+        </div>
+        <div>
+          <strong>EARNOY • ALL YONO GAMES</strong>
+          <span>EARN • GROW • VIP DIRECTORY</span>
+        </div>
+      </div>
+      <p class="foot-summary">
+        Independent app &amp; bonus range directory by EARNOY with quick navigation across Home, All Apps, New Yono, and Telegram.
+      </p>
+      <div class="foot-links">
+        <a href="#top" id="footLinkHome">Home</a>
+        <a href="#top" id="footLinkAll">All Apps</a>
+        <a href="#top" id="footLinkNew">New Yono</a>
+        <a href="https://t.me/earnoy" target="_blank" rel="noopener noreferrer">Telegram</a>
+      </div>
+      <div class="copyright-box">
+        <strong>Copyright Disclaimer:</strong> © 2026 EARNOY. All rights reserved. Original layout, directory structure, and editorial text belong to EARNOY. Third-party app names, logos, trademarks, and promotional offers belong to their respective owners and are shown strictly for informational directory purposes. 18+ Only. Play responsibly and verify applicable local laws.
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Floating Promo CTA -->
+  <div class="sticky-promo-wrap">
+    <div class="sticky-promo-ring">
+      <a href="https://t.me/earnoy" target="_blank" rel="noopener noreferrer" class="sticky-promo-btn">
+        FREE PROMO CODE &amp; VOUCHER
+      </a>
+    </div>
+  </div>
+
+  <!-- Bottom Dock: Home, All Apps, New Yono, Telegram -->
+  <nav class="nav-dock">
+    <button type="button" class="dock-item active" id="tab-home">
+      <span class="dock-ico">
+        <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+      </span>
+      <span>Home</span>
+    </button>
+    <button type="button" class="dock-item" id="tab-all">
+      <span class="dock-ico">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      </span>
+      <span>All Apps</span>
+    </button>
+    <button type="button" class="dock-item" id="tab-new">
+      <span class="dock-ico">
+        <svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+      </span>
+      <span>New Yono</span>
+    </button>
+    <a href="https://t.me/earnoy" target="_blank" rel="noopener noreferrer" class="dock-item">
+      <span class="dock-ico">
+        <svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+      </span>
+      <span>Telegram</span>
+    </a>
+  </nav>
+
+  <script>
+    const GAMES = [
+      { name: "RUSH GALA", bonus: "Bonus Up To ₹10 - ₹150", url: "https://rushgala.club/?code=E74NNSHCL2W&t=1795713975", logo: "" },
+      { name: "SPIN RUMMY", bonus: "Bonus Up To ₹20 - ₹199", url: "https://spinrummy.vip/?code=7K9KAZ2GJXA&t=1795751695", logo: "" },
+      { name: "123 RUMMY", bonus: "Bonus Up To ₹10 - ₹100", url: "https://www.123rummy13.com/?code=HT997JCKU2R&t=1795775785", logo: "" },
+      { name: "VIP RUMMY", bonus: "Bonus Up To ₹50 - ₹300", url: "https://viprummy1.com/?code=XSDPKE9GB3N&t=1795715526", logo: "" },
+
+      { name: "SPIN 777", bonus: "Bonus Up To ₹10 - ₹199", url: "https://spin777ff.com/?code=7V9BLFF7ZT6&t=1795713500", logo: "" },
+      { name: "RUMMY 888", bonus: "Bonus Up To ₹50 - ₹200", url: "https://rummy888vip50.com/?code=7WTB45Y48G4&t=1795713798", logo: "" },
+      { name: "YONO 777", bonus: "Bonus Up To ₹20 - ₹250", url: "https://yono777spins.net/?code=F9MFU9C9BYZ&t=1795714120", logo: "" },
+      { name: "SPIN GOLD", bonus: "Bonus Up To ₹15 - ₹180", url: "https://spingoldv.com/?code=HLT46KS8X1P&t=1795714301", logo: "" },
+      { name: "101Z", bonus: "Bonus Up To ₹10 - ₹100", url: "https://101z11.com/?code=398CK5TX75E&t=1795714387", logo: "" },
+      { name: "YONO VIP", bonus: "Bonus Up To ₹51 - ₹500", url: "https://yonovipga.me/?code=3CRS7EVCQ9Q&t=1795714623", logo: "" },
+      { name: "RUMBLE RUMMY", bonus: "Bonus Up To ₹25 - ₹199", url: "https://www.rumblerummy444.net/?code=UC043EQVT97&t=1795714804", logo: "" },
+      { name: "RUMMY ZIP", bonus: "Bonus Up To ₹10 - ₹120", url: "https://rummyzip9.com/?code=AMJK6WRE&t=1795714920", logo: "" },
+      { name: "WIN RUMMT", bonus: "Bonus Up To ₹15 - ₹175", url: "https://www.winrummy39.com/?code=8JT35X58VL9&t=1795715707", logo: "" },
+      { name: "JEET SPIN", bonus: "Bonus Up To ₹20 - ₹210", url: "https://www.jeetspin17.com/?code=SYHQ1BC5J45&t=1795715873", logo: "" },
+      { name: "SAGA SLOT", bonus: "Bonus Up To ₹10 - ₹149", url: "https://www.sagaslots22.com/?code=41LRC82D1NN&t=1795744759", logo: "" },
+      { name: "ABC RUMMY", bonus: "Bonus Up To ₹30 - ₹220", url: "https://www.abcrummy4.com/?code=75CG49U9G8C&t=1795774853", logo: "" },
+      { name: "SPIN CRUSH", bonus: "Bonus Up To ₹10 - ₹199", url: "https://bsiusagakaao.2sosbfgsnaosle02.com/?code=PYSJDX956FP&t=1795818974", logo: "spin-crush.webp" },
+      { name: "567 SLOTS", bonus: "Bonus Up To ₹25 - ₹250", url: "https://join567slots.cc/?code=4NY9XBL6P2Z&t=1795775070", logo: "567-slots.png" },
+      { name: "MAHA GAMES", bonus: "Bonus Up To ₹50 - ₹350", url: "https://mahagames-52.com/?code=J24ZXG52D6H&t=1795775281", logo: "" },
+      { name: "SPIN 101", bonus: "Bonus Up To ₹10 - ₹101", url: "https://101-spin.com/?code=P4CHVSJRF4E&t=1795752945", logo: "" },
+      { name: "MONEY RUMMY", bonus: "Bonus Up To ₹35 - ₹280", url: "https://moneyrummyk.com/?code=T1XHHJZXMB5&t=1795775385", logo: "" },
+      { name: "BINGO 101", bonus: "Bonus Up To ₹10 - ₹160", url: "https://bingoo101.help/?code=3WFPGCG5UQT&t=1795775543", logo: "" },
+      { name: "JOY RUMMY", bonus: "Bonus Up To ₹40 - ₹240", url: "https://www.joyrummy9.com/?code=J5KPYT1WWTP&t=1795775731", logo: "" },
+      { name: "YN 777", bonus: "Bonus Up To ₹50 - ₹299", url: "https://www.yn077.com/?code=4SWBKP728KQ&t=1795775979", logo: "" },
+      { name: "MBM BET", bonus: "Bonus Up To ₹25 - ₹200", url: "https://www.mbmbet9.com/?code=g9hQUFMWWYP&t=1795776321", logo: "" },
+      { name: "SHARE SLOTS", bonus: "Bonus Up To ₹10 - ₹185", url: "https://share0044.com/?code=YAZBA4CLL9G&t=1795776496", logo: "" },
+      { name: "NETA VIP", bonus: "Bonus Up To ₹51 - ₹400", url: "https://neta7.vip/?code=DR0HU9LSKHP&t=1795776650", logo: "" },
+      { name: "RUMMY LUDO", bonus: "Bonus Up To ₹20 - ₹150", url: "https://rummyludo6.download/?code=UWPAPKN791A&t=1795777114", logo: "" }
+    ];
+
+    const TOP4_NAMES = ["RUSH GALA", "SPIN RUMMY", "123 RUMMY", "VIP RUMMY"];
+    const PALETTES = [
+      { bg: "linear-gradient(135deg, #16a34a, #064e3b)", fg: "#ecfdf5" },
+      { bg: "linear-gradient(135deg, #0284c7, #1e1b4b)", fg: "#e0f2fe" },
+      { bg: "linear-gradient(135deg, #d97706, #7c2d12)", fg: "#fef9c3" },
+      { bg: "linear-gradient(135deg, #9333ea, #312e81)", fg: "#f3e8ff" },
+      { bg: "linear-gradient(135deg, #e11d48, #4c0519)", fg: "#ffe4e6" },
+      { bg: "linear-gradient(135deg, #0d9488, #134e4a)", fg: "#ccfbf1" }
+    ];
+
+    const SUN_SVG = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
+    const MOON_SVG = '<svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+
+    let activeTab = "home";
+
+    function syncThemeIcon() {
+      const wrap = document.getElementById("themeIconWrap");
+      if (!wrap) return;
+      const isBright = document.body.classList.contains("bright-theme");
+      wrap.innerHTML = isBright ? MOON_SVG : SUN_SVG;
+    }
+
+    function wireBrandImg(imgId, fbId) {
+      const img = document.getElementById(imgId);
+      const fb = document.getElementById(fbId);
+      if (!img || !fb) return;
+
+      const fallbacks = ["all-yono.png", "all-yono.webp", "logo.jpg", "logo.png"];
+      let idx = 0;
+
+      img.addEventListener("load", function () {
+        if (img.naturalWidth <= 16) {
+          if (idx < fallbacks.length) {
+            img.src = fallbacks[idx++];
+          } else {
+            img.style.display = "none";
+            fb.style.display = "flex";
+          }
+        }
+      });
+
+      img.addEventListener("error", function () {
+        if (idx < fallbacks.length) {
+          img.src = fallbacks[idx++];
+        } else {
+          img.style.display = "none";
+          fb.style.display = "flex";
+        }
+      });
+    }
+
+    function getHost(url) {
+      try {
+        return new URL(url).hostname;
+      } catch (e) {
+        return "";
+      }
+    }
+
+    function makeGlyphText(name) {
+      if (name === "SPIN CRUSH") return "SC";
+      if (name === "567 SLOTS") return "567";
+      const parts = name.trim().split(/\s+/);
+      if (parts.length >= 2) {
+        return (parts[0][0] + parts[1].slice(0, 2)).toUpperCase();
+      }
+      return name.slice(0, 3).toUpperCase();
+    }
+
+    function pickPalette(name) {
+      if (name === "SPIN CRUSH") {
+        return { bg: "linear-gradient(135deg, #ca8a04, #7c2d12)", fg: "#fef08a" };
+      }
+      if (name === "567 SLOTS") {
+        return { bg: "linear-gradient(135deg, #15803d, #052e16)", fg: "#fde047" };
+      }
+      let sum = 0;
+      for (let i = 0; i < name.length; i++) {
+        sum += name.charCodeAt(i);
+      }
+      return PALETTES[sum % PALETTES.length];
+    }
+
+    function buildThumb(game) {
+      const wrap = document.createElement("div");
+      wrap.className = "app-thumb";
+
+      const pal = pickPalette(game.name);
+      const glyph = document.createElement("div");
+      glyph.className = "badge-glyph";
+      glyph.style.background = pal.bg;
+      glyph.style.color = pal.fg;
+      glyph.textContent = makeGlyphText(game.name);
+
+      const custom = game.logo && game.logo.trim() !== "" ? game.logo.trim() : "";
+      const host = getHost(game.url);
+
+      const sources = [];
+      if (custom) {
+        sources.push(custom);
+        if (game.name === "SPIN CRUSH") {
+          sources.push("spin-crush.png", "spin-crush.jpg");
+        } else if (game.name === "567 SLOTS") {
+          sources.push("567-slots.jpg", "567-slots.webp");
+        }
+      }
+      if (host && game.name !== "SPIN CRUSH" && game.name !== "567 SLOTS") {
+        sources.push("https://www.google.com/s2/favicons?domain=" + encodeURIComponent(host) + "&sz=128");
+        sources.push("https://icons.duckduckgo.com/ip3/" + encodeURIComponent(host) + ".ico");
+      }
+
+      if (!sources.length) {
+        wrap.appendChild(glyph);
+        return wrap;
+      }
+
+      glyph.style.display = "none";
+      const img = document.createElement("img");
+      img.alt = game.name;
+      img.loading = "lazy";
+
+      let step = 0;
+      function showFallbackBadge() {
+        img.style.display = "none";
+        glyph.style.display = "flex";
+      }
+
+      function tryNextSource() {
+        if (step >= sources.length) {
+          showFallbackBadge();
+          return;
+        }
+        img.src = sources[step++];
+      }
+
+      img.addEventListener("load", function () {
+        if (!img.naturalWidth || img.naturalWidth <= 16 || !img.naturalHeight || img.naturalHeight <= 16) {
+          tryNextSource();
+        } else {
+          img.style.display = "block";
+          glyph.style.display = "none";
+        }
+      });
+
+      img.addEventListener("error", function () {
+        tryNextSource();
+      });
+
+      wrap.appendChild(img);
+      wrap.appendChild(glyph);
+      tryNextSource();
+      return wrap;
+    }
+
+    function buildGridCard(game) {
+      const card = document.createElement("div");
+      card.className = "app-tile fade-card";
+
+      const imgLink = document.createElement("a");
+      imgLink.href = game.url;
+      imgLink.target = "_blank";
+      imgLink.rel = "noopener noreferrer";
+      imgLink.appendChild(buildThumb(game));
+
+      const nameDiv = document.createElement("div");
+      nameDiv.className = "app-label";
+      nameDiv.title = game.name;
+      nameDiv.textContent = game.name;
+
+      const bonusDiv = document.createElement("div");
+      bonusDiv.className = "app-offer";
+      bonusDiv.textContent = game.bonus;
+
+      const dlBtn = document.createElement("a");
+      dlBtn.href = game.url;
+      dlBtn.target = "_blank";
+      dlBtn.rel = "noopener noreferrer";
+      dlBtn.className = "btn-dl-mini";
+      dlBtn.textContent = "DOWNLOAD";
+
+      card.appendChild(imgLink);
+      card.appendChild(nameDiv);
+      card.appendChild(bonusDiv);
+      card.appendChild(dlBtn);
+      return card;
+    }
+
+    function buildSingleCard(game, idx) {
+      const card = document.createElement("div");
+      card.className = "line-card fade-card";
+
+      const left = document.createElement("div");
+      left.className = "line-left";
+
+      const noDiv = document.createElement("div");
+      noDiv.className = "line-no";
+      noDiv.textContent = String(idx + 1);
+
+      const imgLink = document.createElement("a");
+      imgLink.href = game.url;
+      imgLink.target = "_blank";
+      imgLink.rel = "noopener noreferrer";
+      imgLink.appendChild(buildThumb(game));
+
+      const info = document.createElement("div");
+      info.className = "line-info";
+
+      const titleDiv = document.createElement("div");
+      titleDiv.className = "line-name";
+      titleDiv.textContent = game.name;
+
+      const offerDiv = document.createElement("div");
+      offerDiv.className = "line-bonus";
+      offerDiv.textContent = game.bonus;
+
+      info.appendChild(titleDiv);
+      info.appendChild(offerDiv);
+
+      left.appendChild(noDiv);
+      left.appendChild(imgLink);
+      left.appendChild(info);
+
+      const dlBtn = document.createElement("a");
+      dlBtn.href = game.url;
+      dlBtn.target = "_blank";
+      dlBtn.rel = "noopener noreferrer";
+      dlBtn.className = "btn-dl-line";
+      dlBtn.textContent = "DOWNLOAD";
+
+      card.appendChild(left);
+      card.appendChild(dlBtn);
+      return card;
+    }
+
+    function populateList(targetId, items, factory, emptyMsg, spanAllCols) {
+      const host = document.getElementById(targetId);
+      host.innerHTML = "";
+      if (!items.length) {
+        const div = document.createElement("div");
+        div.className = "no-results";
+        if (spanAllCols) div.style.gridColumn = "1 / -1";
+        div.textContent = emptyMsg;
+        host.appendChild(div);
+        return;
+      }
+      items.forEach(function (item, idx) {
+        host.appendChild(factory(item, idx));
+      });
+    }
+
+    function renderDirectory() {
+      const q = document.getElementById("searchInp").value.toLowerCase().trim();
+      document.getElementById("clearInpBtn").style.display = q ? "block" : "none";
+
+      const isMatch = function (g) {
+        return g.name.toLowerCase().includes(q) || g.bonus.toLowerCase().includes(q);
+      };
+
+      const top4Raw = GAMES.filter(function (g) {
+        return TOP4_NAMES.includes(g.name);
+      });
+      const restRaw = GAMES.filter(function (g) {
+        return !TOP4_NAMES.includes(g.name);
+      });
+
+      const top4List = q ? top4Raw.filter(isMatch) : top4Raw;
+      const restList = q ? restRaw.filter(isMatch) : restRaw;
+      const allList = q ? GAMES.filter(isMatch) : GAMES;
+
+      document.getElementById("homeTop4Count").textContent = String(top4List.length);
+      document.getElementById("homeSingleCount").textContent = String(restList.length);
+      document.getElementById("allGridCount").textContent = String(allList.length);
+      document.getElementById("newOnlyCount").textContent = String(top4List.length);
+
+      populateList("homeTop4Row", top4List, buildGridCard, "No matching New Yono game found.", true);
+      populateList("homeSingleCol", restList, buildSingleCard, 'No matching game found for "' + q + '".', false);
+      populateList("allAppsRow4", allList, buildGridCard, 'No matching app found for "' + q + '".', true);
+      populateList("newOnlyRow4", top4List, buildGridCard, "No matching game in New Yono Games.", true);
+    }
+
+    function setTab(tab) {
+      activeTab = tab;
+      document.getElementById("viewHome").style.display = tab === "home" ? "block" : "none";
+      document.getElementById("viewAllApps").style.display = tab === "all" ? "block" : "none";
+      document.getElementById("viewNewYono").style.display = tab === "new" ? "block" : "none";
+
+      document.querySelectorAll(".dock-item").forEach(function (el) {
+        el.classList.remove("active");
+      });
+      const currentDock = document.getElementById("tab-" + tab);
+      if (currentDock) currentDock.classList.add("active");
+
+      renderDirectory();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleBrightDark() {
+      const brightOn = document.body.classList.toggle("bright-theme");
+      syncThemeIcon();
+      try {
+        localStorage.setItem("earnoy_theme_mode", brightOn ? "bright" : "dark");
+      } catch (e) {}
+    }
+
+    document.getElementById("themeSwitch").addEventListener("click", toggleBrightDark);
+    document.getElementById("tab-home").addEventListener("click", function () { setTab("home"); });
+    document.getElementById("tab-all").addEventListener("click", function () { setTab("all"); });
+    document.getElementById("tab-new").addEventListener("click", function () { setTab("new"); });
+
+    document.getElementById("searchInp").addEventListener("input", renderDirectory);
+
+    document.getElementById("clearInpBtn").addEventListener("click", function () {
+      const box = document.getElementById("searchInp");
+      box.value = "";
+      renderDirectory();
+      box.focus();
+    });
+
+    document.getElementById("topBrandBtn").addEventListener("click", function (e) {
+      e.preventDefault();
+      setTab("home");
+    });
+    document.getElementById("footLinkHome").addEventListener("click", function (e) {
+      e.preventDefault();
+      setTab("home");
+    });
+    document.getElementById("footLinkAll").addEventListener("click", function (e) {
+      e.preventDefault();
+      setTab("all");
+    });
+    document.getElementById("footLinkNew").addEventListener("click", function (e) {
+      e.preventDefault();
+      setTab("new");
+    });
+
+    (function boot() {
+      wireBrandImg("headerLogo", "headerLogoFallback");
+      wireBrandImg("footLogo", "footLogoFallback");
+
+      try {
+        if (localStorage.getItem("earnoy_theme_mode") === "bright") {
+          document.body.classList.add("bright-theme");
+        }
+      } catch (e) {}
+
+      syncThemeIcon();
+      renderDirectory();
+    })();
   </script>
 </body>
 </html>
