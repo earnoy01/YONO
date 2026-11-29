@@ -24,7 +24,6 @@
       --tile-shadow: 0 7px 18px rgba(0, 0, 0, 0.58);
     }
 
-    /* High-Contrast Black + Red + Black Shadow on Light/White Toggle */
     html.white-screen,
     body.white-screen,
     body.bright-theme {
@@ -109,7 +108,6 @@
       box-shadow: 0 0 0 2px var(--crimson-accent), 0 12px 24px rgba(0, 0, 0, 0.52) !important;
     }
 
-    /* Premium Download Button */
     .btn-premium-dl {
       position: relative;
       display: inline-flex;
@@ -252,7 +250,7 @@
       stroke-linejoin: round;
     }
 
-    .tg-top-link {
+    .tg-top-btn {
       background: linear-gradient(135deg, #9f1239, #e11d48);
       color: #ffffff;
       border: 1px solid rgba(254, 205, 211, 0.35);
@@ -262,6 +260,7 @@
       font-size: 11.5px;
       font-weight: 800;
       white-space: nowrap;
+      cursor: pointer;
     }
 
     .page-wrap {
@@ -324,6 +323,7 @@
       font-size: 12.5px;
       font-weight: 800;
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.42);
+      cursor: pointer;
     }
 
     /* Search */
@@ -401,6 +401,70 @@
       border-color: #e11d48 !important;
     }
 
+    /* Premium Highest Bonus Block (Right Below New Games) */
+    .box-card.mega-bonus-box {
+      background: linear-gradient(145deg, #270610 0%, #0b070c 55%, #1c070e 100%) !important;
+      color: #ffffff !important;
+      border: 1.5px solid #facc15 !important;
+      border-left: 5px solid #facc15 !important;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.42), 0 0 16px rgba(250, 204, 21, 0.16) !important;
+    }
+
+    .box-card.mega-bonus-box .box-head {
+      border-bottom-color: rgba(250, 204, 21, 0.28) !important;
+    }
+
+    .box-card.mega-bonus-box .box-title {
+      color: #fef08a !important;
+    }
+
+    .mega-vip-badge {
+      background: linear-gradient(90deg, #facc15, #f59e0b);
+      color: #09090d;
+      font-size: 9.8px;
+      font-weight: 900;
+      padding: 2px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+    }
+
+    .mega-bonus-card {
+      background: linear-gradient(160deg, #1a060d 0%, #08080c 100%) !important;
+      color: #ffffff !important;
+      border: 1.5px solid rgba(250, 204, 21, 0.65) !important;
+      border-radius: 15px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.52);
+      transition: transform 0.16s ease, border-color 0.2s ease;
+    }
+
+    .mega-bonus-card:hover {
+      transform: translateY(-2px);
+      border-color: #facc15 !important;
+    }
+
+    .mega-bonus-pill {
+      display: inline-block;
+      margin-top: 2px;
+      background: rgba(250, 204, 21, 0.16);
+      color: #fde047 !important;
+      border: 1px solid rgba(250, 204, 21, 0.55);
+      font-size: 9.5px;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
     .box-card.all-apps-style {
       border-top: 3px solid var(--crimson-accent);
     }
@@ -449,7 +513,6 @@
       color: #9f1239 !important;
     }
 
-    /* Mixed Row Layouts: 2, 3, 4, and 1 per line */
     .row-of-2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -777,7 +840,120 @@
       font-weight: 900;
     }
 
-    /* Upgraded Game Detail / Download Page View */
+    /* Telegram Hub View (No direct redirect on click; Join option + Free Code / Voucher / Cash details + Free Play Warning) */
+    .tg-hub-card {
+      background: linear-gradient(155deg, #210710 0%, var(--bg-panel) 60%, #10060a 100%);
+      border: 1.5px solid #be123c;
+      border-left: 5px solid #e11d48;
+      border-radius: 18px;
+      padding: 15px;
+      margin-bottom: 12px;
+      box-shadow: var(--card-shadow);
+    }
+
+    html.white-screen .tg-hub-card,
+    body.white-screen .tg-hub-card {
+      background: linear-gradient(160deg, #fff1f2 0%, #ffffff 65%) !important;
+      border-color: #be123c !important;
+    }
+
+    .tg-hub-head h2 {
+      font-size: 19px;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .tg-hub-head p {
+      font-size: 12px;
+      color: var(--ink-sub);
+      margin-bottom: 12px;
+    }
+
+    .tg-perks-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tg-perk-box {
+      background-color: var(--bg-app);
+      border: 1px solid var(--line);
+      border-top: 2px solid #e11d48;
+      border-radius: 12px;
+      padding: 10px;
+      box-shadow: var(--tile-shadow);
+    }
+
+    .tg-perk-title {
+      font-size: 12px;
+      font-weight: 900;
+      color: #fda4af;
+      margin-bottom: 3px;
+    }
+
+    html.white-screen .tg-perk-title,
+    body.white-screen .tg-perk-title {
+      color: #9f1239 !important;
+    }
+
+    .tg-perk-desc {
+      font-size: 10.8px;
+      color: var(--ink-sub);
+      line-height: 1.38;
+    }
+
+    .tg-join-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #9f1239, #e11d48);
+      border: 1.5px solid #facc15;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 900;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+      margin-bottom: 10px;
+    }
+
+    .free-play-banner {
+      background: rgba(127, 29, 29, 0.28);
+      border: 1.5px solid #f43f5e;
+      border-radius: 13px;
+      padding: 11px 12px;
+      box-shadow: var(--tile-shadow);
+    }
+
+    html.white-screen .free-play-banner,
+    body.white-screen .free-play-banner {
+      background: #fef2f2 !important;
+      border-color: #dc2626 !important;
+    }
+
+    .free-play-banner strong {
+      display: block;
+      font-size: 12px;
+      font-weight: 900;
+      color: #fda4af;
+      margin-bottom: 3px;
+    }
+
+    html.white-screen .free-play-banner strong,
+    body.white-screen .free-play-banner strong {
+      color: #b91c1c !important;
+    }
+
+    .free-play-banner span {
+      font-size: 11px;
+      color: var(--ink-sub);
+      line-height: 1.42;
+      display: block;
+    }
+
+    /* Game Detail View */
     .detail-back-bar {
       display: flex;
       align-items: center;
@@ -812,7 +988,6 @@
     body.white-screen .detail-hero-card {
       background: linear-gradient(160deg, #fff1f2 0%, #ffffff 65%) !important;
       border-color: #be123c !important;
-      border-left-color: #be123c !important;
     }
 
     .detail-app-head {
@@ -900,6 +1075,7 @@
       padding: 9px 14px;
       border-radius: 999px;
       box-shadow: var(--tile-shadow);
+      cursor: pointer;
     }
 
     .detail-info-card {
@@ -1086,15 +1262,16 @@
       width: 100%;
       background: linear-gradient(90deg, #450a0a 0%, #6b0f0f 50%, #450a0a 100%);
       color: #fef08a;
-      font-size: 12.2px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 0.45px;
       padding: 10px 15px;
       border-radius: 999px;
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
+      cursor: pointer;
     }
 
-    /* Bottom Dock */
+    /* 4-Item Bottom Dock (Search removed) */
     .nav-dock {
       position: fixed;
       bottom: 0;
@@ -1104,10 +1281,10 @@
       background: linear-gradient(90deg, #070709 0%, #16060b 50%, #070709 100%) !important;
       border-top: 2px solid #be123c !important;
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       align-items: center;
-      gap: 4px;
-      padding: 4px 6px;
+      gap: 5px;
+      padding: 4px 8px;
       z-index: 100;
       box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.45) !important;
     }
@@ -1122,7 +1299,7 @@
       justify-content: center;
       gap: 2px;
       color: #cbd5e1 !important;
-      font-size: 9.8px;
+      font-size: 10px;
       font-weight: 800;
       cursor: pointer;
       padding: 4px 2px;
@@ -1182,7 +1359,7 @@
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
         </span>
       </button>
-      <a href="https://t.me/earnoy" target="_blank" rel="noopener noreferrer" class="tg-top-link">Telegram</a>
+      <button type="button" class="tg-top-btn" id="openTgHubTop">Telegram</button>
     </div>
   </header>
 
@@ -1193,59 +1370,80 @@
 
       <!-- Hero Card -->
       <section class="hero-panel fade-card">
-        <div class="hero-tag">VERIFIED 2026 LIST • INSTANT ACCESS</div>
+        <div class="hero-tag">VERIFIED 2026 LIST • SERIES WISE HUB</div>
         <h2>ALL YONO GAMES</h2>
-        <p id="heroDesc">Rummy &amp; Jaiho/Arcade apps separated cleanly on Home with mixed 4, 3, 2 &amp; 1 per-line layouts and direct All Apps downloads.</p>
-        <a href="https://t.me/earnoy" target="_blank" rel="noopener noreferrer" class="tg-banner-btn">
-          Join Official EARNOY Telegram Channel
-        </a>
+        <p id="heroDesc">Series-wise Rummy, Yono &amp; Jaiho apps with highest bonus picks (₹50-999+) right below New Games and direct All Apps downloads.</p>
+        <button type="button" class="tg-banner-btn" id="openTgHubBanner">
+          Explore EARNOY Telegram • Daily Free Code, Voucher &amp; Free Cash
+        </button>
       </section>
 
-      <!-- Search -->
+      <!-- Search Input -->
       <div class="search-bar" id="searchSection">
         <span class="search-loupe">&#128269;</span>
-        <input type="text" id="searchInp" class="search-box-inp" placeholder="Search Rush Gala, Spin Rummy, 123 Rummy, Jaiho Arcade..." />
+        <input type="text" id="searchInp" class="search-box-inp" placeholder="Search Yono Rummy, Yono Games, Jaiho, 123 Rummy..." />
         <button type="button" class="search-clear-btn" id="clearInpBtn">Clear</button>
       </div>
 
-      <!-- HOME VIEW: Separated Rummy & Jaiho/Arcade with Mixed 4 / 3 / 2 / 1 Per-Line Rows -->
+      <!-- HOME VIEW -->
       <div id="viewHome">
+        <!-- 1. 4 New Games -->
         <section class="box-card new-yono-box fade-card">
           <div class="box-head">
-            <div class="box-title">New Yono Starters <span class="num-pill" id="homeNewCount">4</span></div>
+            <div class="box-title">New Yono Games <span class="num-pill" id="homeNewCount">4</span></div>
           </div>
-          <div class="sub-band-label">2 Per Line • Top Picks</div>
           <div class="row-of-2" id="homeNewRow2"></div>
         </section>
 
+        <!-- 2. Premium Highest Bonus Block (Right Below 4 New Games): YONO RUMMY & YONO GAMES (50-999+) -->
+        <section class="box-card mega-bonus-box fade-card">
+          <div class="box-head">
+            <div class="box-title">Highest Bonus Picks <span class="mega-vip-badge">Bonus ₹50-999+</span></div>
+          </div>
+          <div class="row-of-2" id="homeMegaBonusRow2"></div>
+        </section>
+
         <div class="mid-note-card">
-          <strong>EARNOY Directory Tip:</strong> Home groups <strong>Rummy</strong> and <strong>Jaiho/Arcade</strong> apps separately across 4, 3, 2, and 1 per-line rows. In <strong>All Apps</strong>, tapping <strong>Download</strong> jumps straight to the game download link.
+          <strong>EARNOY Series Hub:</strong> Games are grouped series-wise below. In <strong>All Apps</strong>, tapping <strong>Download</strong> takes you straight to the game download link.
         </div>
 
+        <!-- 3. Rummy Series (4 per line, 3 per line, 1 per line) -->
         <section class="box-card fade-card">
           <div class="box-head">
-            <div class="box-title">Rummy &amp; Card Apps <span class="num-pill" id="homeRummyCount">0</span></div>
+            <div class="box-title">Rummy Series <span class="num-pill" id="homeRummyCount">0</span></div>
           </div>
-          <div class="sub-band-label">4 Per Line • Quick Rummy Grid</div>
+          <div class="sub-band-label">4 Per Line • Rummy Lineup</div>
           <div class="row-of-4" id="homeRummyRow4"></div>
-          <div class="sub-band-label">3 Per Line • Featured Tables</div>
+          <div class="sub-band-label">3 Per Line • Classic &amp; VIP Rummy</div>
           <div class="row-of-3" id="homeRummyRow3"></div>
-          <div class="sub-band-label">1 Per Line • Full Rummy List</div>
+          <div class="sub-band-label">1 Per Line • More Rummy Apps</div>
           <div class="one-per-line" id="homeRummyRow1"></div>
         </section>
 
+        <!-- 4. Jaiho Series (All Jaiho games kept together in one series) -->
         <section class="box-card new-yono-box fade-card">
           <div class="box-head">
-            <div class="box-title">Jaiho, Slots &amp; Arcade Apps <span class="num-pill" id="homeJaihoCount">0</span></div>
+            <div class="box-title">Jaiho Series (All Together) <span class="num-pill" id="homeJaihoCount">0</span></div>
           </div>
-          <div class="sub-band-label">2 Per Line • Jaiho &amp; Spin Editions</div>
+          <div class="sub-band-label">3 Per Line • Jaiho Collection</div>
+          <div class="row-of-3" id="homeJaihoRow3"></div>
+          <div class="sub-band-label">2 Per Line • Jaiho Editions</div>
           <div class="row-of-2" id="homeJaihoRow2"></div>
-          <div class="sub-band-label">1 Per Line • Spotlight Jaiho Arcade</div>
-          <div class="one-per-line" id="homeJaihoRow1"></div>
+        </section>
+
+        <!-- 5. Yono, Spin & Slots Series -->
+        <section class="box-card fade-card">
+          <div class="box-head">
+            <div class="box-title">Yono, Spin &amp; Slots Series <span class="num-pill" id="homeOtherCount">0</span></div>
+          </div>
+          <div class="sub-band-label">4 Per Line • Quick Grid</div>
+          <div class="row-of-4" id="homeOtherRow4"></div>
+          <div class="sub-band-label">1 Per Line • More Yono &amp; Slots Apps</div>
+          <div class="one-per-line" id="homeOtherRow1"></div>
         </section>
       </div>
 
-      <!-- ALL APPS VIEW: Direct Download on Download Click -->
+      <!-- ALL APPS VIEW (Direct Download on Download button click) -->
       <div id="viewAllApps" style="display:none;">
         <section class="box-card all-apps-style fade-card">
           <div class="box-head">
@@ -1267,11 +1465,54 @@
 
     </div>
 
-    <!-- GAME DETAIL / DOWNLOAD PAGE VIEW (Home / New Yono / Search) -->
+    <!-- TELEGRAM HUB VIEW (No direct redirect on click; Join option + Daily Free Code / Voucher / Cash details) -->
+    <section id="viewTelegramHub" style="display:none;" class="fade-card">
+      <div class="detail-back-bar">
+        <button type="button" class="btn-back-dir" id="backFromTgBtn">&larr; Back to Games</button>
+        <span class="num-pill">EARNOY TELEGRAM HUB</span>
+      </div>
+
+      <div class="tg-hub-card">
+        <div class="tg-hub-head">
+          <h2>EARNOY Official Telegram</h2>
+          <p>Tap Join below when you are ready to open EARNOY on Telegram for community updates, free code drops, vouchers, and free cash alerts.</p>
+        </div>
+
+        <div class="tg-perks-grid">
+          <div class="tg-perk-box">
+            <div class="tg-perk-title">Daily Free Code</div>
+            <div class="tg-perk-desc">Fresh redeem &amp; promo codes shared regularly for active members.</div>
+          </div>
+          <div class="tg-perk-box">
+            <div class="tg-perk-title">Free Voucher</div>
+            <div class="tg-perk-desc">Special voucher alerts, gift drops, and event passes announced in channel.</div>
+          </div>
+          <div class="tg-perk-box">
+            <div class="tg-perk-title">Free Cash Updates</div>
+            <div class="tg-perk-desc">Instant updates on free bonus events, sign-up perks, and new app drops.</div>
+          </div>
+          <div class="tg-perk-box">
+            <div class="tg-perk-title">New Yono Alerts</div>
+            <div class="tg-perk-desc">Early heads-up whenever a new Rummy, Yono, or Jaiho app is added.</div>
+          </div>
+        </div>
+
+        <a href="https://t.me/earnoy" target="_blank" rel="noopener noreferrer" class="tg-join-cta">
+          Join EARNOY Telegram Channel
+        </a>
+
+        <div class="free-play-banner">
+          <strong>Warning • Play Free Only:</strong>
+          <span>Don't deposit any game, just play free and enjoy. Never add money or chase losses—stick to free bonuses, free codes, and casual fun.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAME DETAIL VIEW -->
     <section id="viewGameDetail" style="display:none;" class="fade-card">
       <div class="detail-back-bar">
         <button type="button" class="btn-back-dir" id="backToListBtn">&larr; Back to Directory</button>
-        <span class="num-pill" id="detailCategoryBadge">RUMMY APP</span>
+        <span class="num-pill" id="detailCategoryBadge">RUMMY SERIES</span>
       </div>
 
       <div class="detail-hero-card">
@@ -1289,8 +1530,8 @@
             <div class="detail-stat-lbl" id="detailRatingLbl">Downloads (4.6★)</div>
           </div>
           <div class="detail-stat-box">
-            <div class="detail-stat-val" id="detailBonusShortVal">₹15-199</div>
-            <div class="detail-stat-lbl">Bonus Offer</div>
+            <div class="detail-stat-val" id="detailBonusShortVal">₹50-999+</div>
+            <div class="detail-stat-lbl">Bonus Range</div>
           </div>
           <div class="detail-stat-box">
             <div class="detail-stat-val" id="detailMinWdVal">₹100</div>
@@ -1301,9 +1542,9 @@
         <a href="https://t.me/earnoy" target="_blank" rel="noopener noreferrer" class="detail-dl-btn btn-premium-dl" id="detailDownloadLink">
           DOWNLOAD APP NOW
         </a>
-        <a href="https://t.me/earnoy" target="_blank" rel="noopener noreferrer" class="detail-tg-btn">
-          Join EARNOY Telegram for Promo &amp; Updates
-        </a>
+        <button type="button" class="detail-tg-btn" id="detailOpenTgHubBtn">
+          View Daily Free Code, Voucher &amp; Free Cash Info
+        </button>
       </div>
 
       <div class="detail-info-card">
@@ -1312,9 +1553,9 @@
       </div>
 
       <div class="detail-warn-card">
-        <h4>Warning &amp; Responsible Play Notice</h4>
+        <h4>Warning • Free Play Reminder</h4>
         <p id="detailWarningText">
-          18+ Only. Rummy, slots, and arcade apps may involve financial risk or skill/chance mechanics depending on the platform. Check in-app rules and local guidelines before playing, and play responsibly.
+          Don't deposit any game, just play free and enjoy. 18+ Only. Always enjoy free modes/bonuses responsibly and check local guidelines before playing.
         </p>
       </div>
     </section>
@@ -1328,20 +1569,20 @@
         </div>
         <div>
           <strong>EARNOY • ALL YONO GAMES</strong>
-          <span>EARN • GROW • VIP DIRECTORY</span>
+          <span>EARN • GROW • SERIES DIRECTORY</span>
         </div>
       </div>
       <p class="foot-summary">
-        Independent Rummy &amp; Jaiho/Arcade directory by EARNOY with separated categories, varied row layouts, and direct download support in All Apps.
+        Series-wise Rummy, Yono &amp; Jaiho directory by EARNOY with highest bonus picks, direct All Apps downloads, and Telegram free code/voucher info.
       </p>
       <div class="foot-links">
         <a href="#top" id="footLinkHome">Home</a>
         <a href="#top" id="footLinkAll">All Apps</a>
         <a href="#top" id="footLinkNew">New Yono</a>
-        <a href="https://t.me/earnoy" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a href="#top" id="footLinkTg">Telegram Hub</a>
       </div>
       <div class="foot-warning-box">
-        <strong>Warning:</strong> Intended for users 18+ only. Offers, bonus ranges, download counts, ratings, and withdrawal limits vary by app and are subject to change.
+        <strong>Warning:</strong> Don't deposit any game, just play free and enjoy. 18+ Only. Offers, bonus ranges, and stats vary by app and are subject to change.
       </div>
       <div class="copyright-box">
         <strong>Copyright Disclaimer:</strong> © 2026 EARNOY. All rights reserved. Original layout, directory structure, and editorial text belong to EARNOY. Third-party app names, logos, trademarks, and promotional offers belong to their respective owners and are shown for informational directory purposes.
@@ -1350,16 +1591,16 @@
 
   </main>
 
-  <!-- Floating Promo CTA -->
+  <!-- Floating Promo CTA (Opens Telegram Hub view without instant redirect) -->
   <div class="sticky-promo-wrap">
     <div class="sticky-promo-ring">
-      <a href="https://t.me/earnoy" target="_blank" rel="noopener noreferrer" class="sticky-promo-btn">
+      <button type="button" class="sticky-promo-btn" id="openTgHubSticky">
         FREE PROMO CODE &amp; VOUCHER
-      </a>
+      </button>
     </div>
   </div>
 
-  <!-- Bottom Dock -->
+  <!-- 4-Item Bottom Dock (Search removed) -->
   <nav class="nav-dock">
     <button type="button" class="dock-item active" id="tab-home">
       <span class="dock-ico">
@@ -1379,85 +1620,85 @@
       </span>
       <span>New Yono</span>
     </button>
-    <button type="button" class="dock-item" id="tab-search">
-      <span class="dock-ico">
-        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
-      </span>
-      <span>Search</span>
-    </button>
-    <a href="https://t.me/earnoy" target="_blank" rel="noopener noreferrer" class="dock-item">
+    <button type="button" class="dock-item" id="tab-telegram">
       <span class="dock-ico">
         <svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2L15 22l-4-9-9-4 20-7z"/></svg>
       </span>
       <span>Telegram</span>
-    </a>
+    </button>
   </nav>
 
   <script>
     const GAMES = [
-      { name: "RUSH GALA", group: "new", bonus: "Sign Up Bonus ₹10-100", minWd: "Min. Withdrawal ₹100", downloads: "640K+", rating: "4.6★", url: "https://rushgala.club/?code=E74NNSHCL2W&t=1795713975", logo: "rush-gala.jpg", desc: "Fast-paced Rummy & card lobby with quick table switching, daily rewards, and responsive mobile controls." },
-      { name: "SPIN RUMMY", group: "new", bonus: "Sign Up Bonus ₹15-199", minWd: "Min. Withdrawal ₹100", downloads: "1.4 Lakh+", rating: "4.7★", url: "https://spinrummy.vip/?code=7K9KAZ2GJXA&t=1795751695", logo: "spin-rummy.jpg", desc: "Blends classic rummy rooms with spin mini modes and clean touch navigation on Android." },
-      { name: "123 RUMMY", group: "new", bonus: "Sign Up Bonus ₹20-200", minWd: "Min. Withdrawal ₹100", downloads: "85 Million+", rating: "4.8★", url: "https://www.123rummy13.com/?code=HT997JCKU2R&t=1795775785", logo: "123-rummy.jpg", desc: "Easy-to-use rummy tables with fast matchmaking, clear wallet layout, and regular bonus events." },
-      { name: "VIP RUMMY", group: "new", bonus: "Sign Up Bonus ₹30-260", minWd: "Min. Withdrawal ₹100", downloads: "320K+", rating: "4.5★", url: "https://viprummy1.com/?code=XSDPKE9GB3N&t=1795715526", logo: "vip-rummy.jpg", desc: "VIP-themed rummy tables offering structured lobby tiers and quick round transitions." },
+      // 4 New Games
+      { name: "RUSH GALA", series: "new", bonus: "Sign Up Bonus ₹10-100", minWd: "Min. Withdrawal ₹100", downloads: "640K+", rating: "4.6★", url: "https://rushgala.club/?code=E74NNSHCL2W&t=1795713975", logo: "rush-gala.jpg", desc: "Fast-paced card & rummy lobby with quick table switching, daily rewards, and smooth mobile controls." },
+      { name: "SPIN RUMMY", series: "new", bonus: "Sign Up Bonus ₹15-199", minWd: "Min. Withdrawal ₹100", downloads: "1.4 Lakh+", rating: "4.7★", url: "https://spinrummy.vip/?code=7K9KAZ2GJXA&t=1795751695", logo: "spin-rummy.jpg", desc: "Blends classic rummy rooms with spin mini modes and clean touch navigation on Android." },
+      { name: "123 RUMMY", series: "new", bonus: "Sign Up Bonus ₹20-200", minWd: "Min. Withdrawal ₹100", downloads: "85 Million+", rating: "4.8★", url: "https://www.123rummy13.com/?code=HT997JCKU2R&t=1795775785", logo: "123-rummy.jpg", desc: "Easy-to-use rummy tables with fast matchmaking, clear wallet layout, and regular bonus events." },
+      { name: "VIP RUMMY", series: "new", bonus: "Sign Up Bonus ₹30-260", minWd: "Min. Withdrawal ₹100", downloads: "320K+", rating: "4.5★", url: "https://viprummy1.com/?code=XSDPKE9GB3N&t=1795715526", logo: "vip-rummy.jpg", desc: "VIP-themed rummy tables offering structured lobby tiers and quick round transitions." },
 
-      { name: "RUMMY 888", group: "rummy", bonus: "Sign Up Bonus ₹25-220", minWd: "Min. Withdrawal ₹100", downloads: "42 Lakh+", rating: "4.7★", url: "https://rummy888vip50.com/?code=7WTB45Y48G4&t=1795713798", logo: "rummy-888.jpg" },
-      { name: "RUMBLE RUMMY", group: "rummy", bonus: "Sign Up Bonus ₹20-190", minWd: "Min. Withdrawal ₹100", downloads: "920K+", rating: "4.6★", url: "https://www.rumblerummy444.net/?code=UC043EQVT97&t=1795714804", logo: "rumble-rummy.jpg" },
-      { name: "RUMMY ZIP", group: "rummy", bonus: "Sign Up Bonus ₹10-140", minWd: "Min. Withdrawal ₹100", downloads: "185K+", rating: "4.4★", url: "https://rummyzip9.com/?code=AMJK6WRE&t=1795714920", logo: "rummy-zip.jpg" },
-      { name: "WIN RUMMT", group: "rummy", bonus: "Sign Up Bonus ₹15-191", minWd: "Min. Withdrawal ₹100", downloads: "110 Million+", rating: "4.9★", url: "https://www.winrummy39.com/?code=8JT35X58VL9&t=1795715707", logo: "win-rummy.jpg" },
-      { name: "ABC RUMMY", group: "rummy", bonus: "Sign Up Bonus ₹30-220", minWd: "Min. Withdrawal ₹100", downloads: "540K+", rating: "4.5★", url: "https://www.abcrummy4.com/?code=75CG49U9G8C&t=1795774853", logo: "abc-rummy.jpg" },
-      { name: "MONEY RUMMY", group: "rummy", bonus: "Sign Up Bonus ₹35-280", minWd: "Min. Withdrawal ₹100", downloads: "68 Lakh+", rating: "4.8★", url: "https://moneyrummyk.com/?code=T1XHHJZXMB5&t=1795775385", logo: "money-rummy.jpg" },
-      { name: "JOY RUMMY", group: "rummy", bonus: "Sign Up Bonus ₹30-240", minWd: "Min. Withdrawal ₹100", downloads: "390K+", rating: "4.6★", url: "https://www.joyrummy9.com/?code=J5KPYT1WWTP&t=1795775731", logo: "joy-rummy.jpg" },
-      { name: "RUMMY LUDO", group: "rummy", bonus: "Sign Up Bonus ₹20-150", minWd: "Min. Withdrawal ₹100", downloads: "2.3 Lakh+", rating: "4.5★", url: "https://rummyludo6.download/?code=UWPAPKN791A&t=1795777114", logo: "rummy-ludo.jpg" },
-      { name: "YONO RUMMY", group: "rummy", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", downloads: "140 Million+", rating: "4.9★", url: "https://yonorummy070.com/?code=VIP4ELJ3NT9&t=1795866014", logo: "yono-rummy.jpg" },
-      { name: "BOSS RUMMY", group: "rummy", bonus: "Sign Up Bonus ₹25-220", minWd: "Min. Withdrawal ₹100", downloads: "770K+", rating: "4.7★", url: "https://www.bossrummyll.com/?code=9HFRJEQJVRW&t=1795902781", logo: "boss-rummy.jpg" },
-      { name: "HI RUMMY", group: "rummy", bonus: "Sign Up Bonus ₹15-190", minWd: "Min. Withdrawal ₹100", downloads: "19 Lakh+", rating: "4.6★", url: "https://joinhirummy.cc/?code=RX38SEXW5F9&t=1795903229", logo: "hi-rummy.jpg" },
-      { name: "LOVE RUMMY", group: "rummy", bonus: "Sign Up Bonus ₹20-200", minWd: "Min. Withdrawal ₹100", downloads: "260K+", rating: "4.4★", url: "https://www.loverummy1.com/?code=AFCJ4EA8WYN&t=1795903276", logo: "love-rummy.jpg" },
-      { name: "RUMMY 91", group: "rummy", bonus: "Sign Up Bonus ₹20-200", minWd: "Min. Withdrawal ₹100", downloads: "55 Lakh+", rating: "4.7★", url: "https://www.crummy91.com/?code=4KT9W1FTL2R&t=1795904909", logo: "rummy-91.jpg" },
-      { name: "IND RUMMY", group: "rummy", bonus: "Sign Up Bonus ₹15-180", minWd: "Min. Withdrawal ₹100", downloads: "880K+", rating: "4.6★", url: "https://p-pg.com/?code=2BAWWLRFQZW&t=1795905259", logo: "ind-rummy.jpg" },
-      { name: "INR RUMMY", group: "rummy", bonus: "Sign Up Bonus ₹20-200", minWd: "Min. Withdrawal ₹100", downloads: "340K+", rating: "4.5★", url: "https://inrrummy.id/?code=JMQFMX95KTV&t=1795905556", logo: "inr-rummy.jpg" },
-      { name: "OK RUMMY", group: "rummy", bonus: "Sign Up Bonus ₹20-210", minWd: "Min. Withdrawal ₹100", downloads: "1.8 Lakh+", rating: "4.6★", url: "https://www.okrummy46.com/?code=H2GJ7LBC4Z5&t=1795905679", logo: "ok-rummy.jpg" },
-      { name: "CASH RUMMY", group: "rummy", bonus: "Sign Up Bonus ₹15-199", minWd: "Min. Withdrawal ₹100", downloads: "95 Million+", rating: "4.8★", url: "https://www.cashrummy77.com/?code=M3JJLC9S&t=1795907182", logo: "cash-rummy.jpg" },
-      { name: "MAX RUMMY", group: "rummy", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", downloads: "490K+", rating: "4.7★", url: "https://www.maxrummy88.com/?code=QUMTK2Q7RVH&t=1795908237", logo: "max-rummy.jpg" },
-      { name: "GAME RUMMY", group: "rummy", bonus: "Sign Up Bonus ₹15-170", minWd: "Min. Withdrawal ₹100", downloads: "125K+", rating: "4.4★", url: "https://t.me/earnoy", logo: "game-rummy.jpg" },
-      { name: "GOGO RUMMY", group: "rummy", bonus: "Sign Up Bonus ₹20-200", minWd: "Min. Withdrawal ₹100", downloads: "610K+", rating: "4.6★", url: "https://t.me/earnoy", logo: "gogo-rummy.jpg" },
-      { name: "GOLD RUMMY", group: "rummy", bonus: "Sign Up Bonus ₹30-250", minWd: "Min. Withdrawal ₹100", downloads: "37 Lakh+", rating: "4.8★", url: "https://t.me/earnoy", logo: "gold-rummy.jpg" },
+      // Highest Bonus Picks (₹50-999+) right below New Games
+      { name: "YONO RUMMY", series: "mega", bonus: "Sign Up Bonus ₹50-999+", minWd: "Min. Withdrawal ₹100", downloads: "140 Million+", rating: "4.9★", url: "https://yonorummy070.com/?code=VIP4ELJ3NT9&t=1795866014", logo: "yono-rummy.jpg", desc: "Top-listed Yono Rummy edition featured in EARNOY's highest bonus showcase (₹50-999+) with quick tables and smooth UI." },
+      { name: "YONO GAMES", series: "mega", bonus: "Sign Up Bonus ₹50-999+", minWd: "Min. Withdrawal ₹100", downloads: "150 Million+", rating: "4.9★", url: "https://www.youonogameearn.com/?code=GK1N3SE4LU1&t=1795866548", logo: "yono-games.jpg", desc: "Top-listed Yono Games hub featured in EARNOY's highest bonus showcase (₹50-999+) with multi-mode game access." },
 
-      { name: "JAIHO WIN", group: "jaiho", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", downloads: "75 Lakh+", rating: "4.8★", url: "https://www.jaihowin12.com/?code=1XNMA3RTXLW&t=1795903068", logo: "jaiho-win.jpg", desc: "Jaiho Win edition with quick arcade/card rooms, daily check-ins, and smooth mobile speed." },
-      { name: "JAIHO 777", group: "jaiho", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", downloads: "920K+", rating: "4.7★", url: "https://t.me/earnoy", logo: "jaiho-777.jpg", desc: "Jaiho 777 lobby featuring fast rounds, simple controls, and regular event bonuses." },
-      { name: "JAIHO RUMMY", group: "jaiho", bonus: "Sign Up Bonus ₹20-220", minWd: "Min. Withdrawal ₹100", downloads: "4.5 Lakh+", rating: "4.6★", url: "https://t.me/earnoy", logo: "jaiho-rummy.jpg", desc: "Combines Jaiho branding with classic card tables and quick game switching." },
-      { name: "JAIHO SLOTS", group: "jaiho", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", downloads: "630K+", rating: "4.7★", url: "https://t.me/earnoy", logo: "jaiho-slots.jpg", desc: "Jaiho Slots collection built for lightweight mobile play with clear bonus milestones." },
-      { name: "JAIHO SPIN", group: "jaiho", bonus: "Sign Up Bonus ₹15-190", minWd: "Min. Withdrawal ₹100", downloads: "280K+", rating: "4.5★", url: "https://t.me/earnoy", logo: "jaiho-spin.jpg", desc: "Quick spin-style Jaiho mode with clean menus and instant lobby access." },
-      { name: "JAIHO ARCADE", group: "jaiho", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", downloads: "120 Million+", rating: "4.9★", url: "https://jaihoreferral10.com/?code=AZDHH786EPP&t=1795903750", logo: "jaiho-arcade.jpg", desc: "Spotlight Jaiho Arcade edition with vibrant arcade-style rooms, smooth animations, and quick wallet controls." },
+      // Rummy Series
+      { name: "RUMMY 888", series: "rummy", bonus: "Sign Up Bonus ₹25-220", minWd: "Min. Withdrawal ₹100", downloads: "42 Lakh+", rating: "4.7★", url: "https://rummy888vip50.com/?code=7WTB45Y48G4&t=1795713798", logo: "rummy-888.jpg" },
+      { name: "RUMBLE RUMMY", series: "rummy", bonus: "Sign Up Bonus ₹20-190", minWd: "Min. Withdrawal ₹100", downloads: "920K+", rating: "4.6★", url: "https://www.rumblerummy444.net/?code=UC043EQVT97&t=1795714804", logo: "rumble-rummy.jpg" },
+      { name: "RUMMY ZIP", series: "rummy", bonus: "Sign Up Bonus ₹10-140", minWd: "Min. Withdrawal ₹100", downloads: "185K+", rating: "4.4★", url: "https://rummyzip9.com/?code=AMJK6WRE&t=1795714920", logo: "rummy-zip.jpg" },
+      { name: "WIN RUMMT", series: "rummy", bonus: "Sign Up Bonus ₹15-191", minWd: "Min. Withdrawal ₹100", downloads: "110 Million+", rating: "4.9★", url: "https://www.winrummy39.com/?code=8JT35X58VL9&t=1795715707", logo: "win-rummy.jpg" },
+      { name: "ABC RUMMY", series: "rummy", bonus: "Sign Up Bonus ₹30-220", minWd: "Min. Withdrawal ₹100", downloads: "540K+", rating: "4.5★", url: "https://www.abcrummy4.com/?code=75CG49U9G8C&t=1795774853", logo: "abc-rummy.jpg" },
+      { name: "MONEY RUMMY", series: "rummy", bonus: "Sign Up Bonus ₹35-280", minWd: "Min. Withdrawal ₹100", downloads: "68 Lakh+", rating: "4.8★", url: "https://moneyrummyk.com/?code=T1XHHJZXMB5&t=1795775385", logo: "money-rummy.jpg" },
+      { name: "JOY RUMMY", series: "rummy", bonus: "Sign Up Bonus ₹30-240", minWd: "Min. Withdrawal ₹100", downloads: "390K+", rating: "4.6★", url: "https://www.joyrummy9.com/?code=J5KPYT1WWTP&t=1795775731", logo: "joy-rummy.jpg" },
+      { name: "RUMMY LUDO", series: "rummy", bonus: "Sign Up Bonus ₹20-150", minWd: "Min. Withdrawal ₹100", downloads: "2.3 Lakh+", rating: "4.5★", url: "https://rummyludo6.download/?code=UWPAPKN791A&t=1795777114", logo: "rummy-ludo.jpg" },
+      { name: "BOSS RUMMY", series: "rummy", bonus: "Sign Up Bonus ₹25-220", minWd: "Min. Withdrawal ₹100", downloads: "770K+", rating: "4.7★", url: "https://www.bossrummyll.com/?code=9HFRJEQJVRW&t=1795902781", logo: "boss-rummy.jpg" },
+      { name: "HI RUMMY", series: "rummy", bonus: "Sign Up Bonus ₹15-190", minWd: "Min. Withdrawal ₹100", downloads: "19 Lakh+", rating: "4.6★", url: "https://joinhirummy.cc/?code=RX38SEXW5F9&t=1795903229", logo: "hi-rummy.jpg" },
+      { name: "LOVE RUMMY", series: "rummy", bonus: "Sign Up Bonus ₹20-200", minWd: "Min. Withdrawal ₹100", downloads: "260K+", rating: "4.4★", url: "https://www.loverummy1.com/?code=AFCJ4EA8WYN&t=1795903276", logo: "love-rummy.jpg" },
+      { name: "RUMMY 91", series: "rummy", bonus: "Sign Up Bonus ₹20-200", minWd: "Min. Withdrawal ₹100", downloads: "55 Lakh+", rating: "4.7★", url: "https://www.crummy91.com/?code=4KT9W1FTL2R&t=1795904909", logo: "rummy-91.jpg" },
+      { name: "IND RUMMY", series: "rummy", bonus: "Sign Up Bonus ₹15-180", minWd: "Min. Withdrawal ₹100", downloads: "880K+", rating: "4.6★", url: "https://p-pg.com/?code=2BAWWLRFQZW&t=1795905259", logo: "ind-rummy.jpg" },
+      { name: "INR RUMMY", series: "rummy", bonus: "Sign Up Bonus ₹20-200", minWd: "Min. Withdrawal ₹100", downloads: "340K+", rating: "4.5★", url: "https://inrrummy.id/?code=JMQFMX95KTV&t=1795905556", logo: "inr-rummy.jpg" },
+      { name: "OK RUMMY", series: "rummy", bonus: "Sign Up Bonus ₹20-210", minWd: "Min. Withdrawal ₹100", downloads: "1.8 Lakh+", rating: "4.6★", url: "https://www.okrummy46.com/?code=H2GJ7LBC4Z5&t=1795905679", logo: "ok-rummy.jpg" },
+      { name: "CASH RUMMY", series: "rummy", bonus: "Sign Up Bonus ₹15-199", minWd: "Min. Withdrawal ₹100", downloads: "95 Million+", rating: "4.8★", url: "https://www.cashrummy77.com/?code=M3JJLC9S&t=1795907182", logo: "cash-rummy.jpg" },
+      { name: "MAX RUMMY", series: "rummy", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", downloads: "490K+", rating: "4.7★", url: "https://www.maxrummy88.com/?code=QUMTK2Q7RVH&t=1795908237", logo: "max-rummy.jpg" },
+      { name: "GAME RUMMY", series: "rummy", bonus: "Sign Up Bonus ₹15-170", minWd: "Min. Withdrawal ₹100", downloads: "125K+", rating: "4.4★", url: "https://t.me/earnoy", logo: "game-rummy.jpg" },
+      { name: "GOGO RUMMY", series: "rummy", bonus: "Sign Up Bonus ₹20-200", minWd: "Min. Withdrawal ₹100", downloads: "610K+", rating: "4.6★", url: "https://t.me/earnoy", logo: "gogo-rummy.jpg" },
+      { name: "GOLD RUMMY", series: "rummy", bonus: "Sign Up Bonus ₹30-250", minWd: "Min. Withdrawal ₹100", downloads: "37 Lakh+", rating: "4.8★", url: "https://t.me/earnoy", logo: "gold-rummy.jpg" },
 
-      { name: "SPIN 777", group: "rummy", bonus: "Sign Up Bonus ₹10-150", minWd: "Min. Withdrawal ₹100", downloads: "2.8 Lakh+", rating: "4.6★", url: "https://spin777ff.com/?code=7V9BLFF7ZT6&t=1795713500", logo: "spin-777.jpg" },
-      { name: "YONO 777", group: "rummy", bonus: "Sign Up Bonus ₹20-250", minWd: "Min. Withdrawal ₹100", downloads: "130 Million+", rating: "4.9★", url: "https://yono777spins.net/?code=F9MFU9C9BYZ&t=1795714120", logo: "yono-777.jpg" },
-      { name: "SPIN GOLD", group: "rummy", bonus: "Sign Up Bonus ₹15-180", minWd: "Min. Withdrawal ₹100", downloads: "510K+", rating: "4.5★", url: "https://spingoldv.com/?code=HLT46KS8X1P&t=1795714301", logo: "spin-gold.jpg" },
-      { name: "101Z", group: "rummy", bonus: "Sign Up Bonus ₹10-120", minWd: "Min. Withdrawal ₹100", downloads: "215K+", rating: "4.4★", url: "https://101z11.com/?code=398CK5TX75E&t=1795714387", logo: "101z.jpg" },
-      { name: "YONO VIP", group: "rummy", bonus: "Sign Up Bonus ₹50-350", minWd: "Min. Withdrawal ₹100", downloads: "64 Lakh+", rating: "4.8★", url: "https://yonovipga.me/?code=3CRS7EVCQ9Q&t=1795714623", logo: "yono-vip.jpg" },
-      { name: "JEET SPIN", group: "rummy", bonus: "Sign Up Bonus ₹20-210", minWd: "Min. Withdrawal ₹100", downloads: "440K+", rating: "4.6★", url: "https://www.jeetspin17.com/?code=SYHQ1BC5J45&t=1795715873", logo: "jeet-spin.jpg" },
-      { name: "SAGA SLOTS", group: "rummy", bonus: "Sign Up Bonus ₹10-149", minWd: "Min. Withdrawal ₹100", downloads: "160K+", rating: "4.4★", url: "https://www.sagaslots22.com/?code=41LRC82D1NN&t=1795744759", logo: "saga-slots.jpg" },
-      { name: "SPIN CRUSH", group: "rummy", bonus: "Sign Up Bonus ₹10-199", minWd: "Min. Withdrawal ₹100", downloads: "730K+", rating: "4.7★", url: "https://bsiusagakaao.2sosbfgsnaosle02.com/?code=PYSJDX956FP&t=1795818974", logo: "spin-crush.jpg" },
-      { name: "567 SLOTS", group: "rummy", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", downloads: "48 Lakh+", rating: "4.8★", url: "https://join567slots.cc/?code=4NY9XBL6P2Z&t=1795775070", logo: "567-slots.jpg" },
-      { name: "MAHA GAMES", group: "rummy", bonus: "Sign Up Bonus ₹40-300", minWd: "Min. Withdrawal ₹100", downloads: "950K+", rating: "4.7★", url: "https://mahagames-52.com/?code=J24ZXG52D6H&t=1795775281", logo: "maha-games.jpg" },
-      { name: "SPIN 101", group: "rummy", bonus: "Sign Up Bonus ₹10-101", minWd: "Min. Withdrawal ₹100", downloads: "1.9 Lakh+", rating: "4.5★", url: "https://101-spin.com/?code=P4CHVSJRF4E&t=1795752945", logo: "spin-101.jpg" },
-      { name: "BINGO 101", group: "rummy", bonus: "Sign Up Bonus ₹10-160", minWd: "Min. Withdrawal ₹100", downloads: "310K+", rating: "4.6★", url: "https://bingoo101.help/?code=3WFPGCG5UQT&t=1795775543", logo: "bingo-101.jpg" },
-      { name: "YN 777", group: "rummy", bonus: "Sign Up Bonus ₹45-299", minWd: "Min. Withdrawal ₹100", downloads: "115 Million+", rating: "4.9★", url: "https://www.yn077.com/?code=4SWBKP728KQ&t=1795775979", logo: "yn777.jpg" },
-      { name: "MBM BET", group: "rummy", bonus: "Sign Up Bonus ₹25-200", minWd: "Min. Withdrawal ₹100", downloads: "820K+", rating: "4.7★", url: "https://www.mbmbet9.com/?code=g9hQUFMWWYP&t=1795776321", logo: "mbm-bet.jpg" },
-      { name: "SHARE SLOTS", group: "rummy", bonus: "Sign Up Bonus ₹15-185", minWd: "Min. Withdrawal ₹100", downloads: "245K+", rating: "4.5★", url: "https://share0044.com/?code=YAZBA4CLL9G&t=1795776496", logo: "share-slots.jpg" },
-      { name: "NETA VIP", group: "rummy", bonus: "Sign Up Bonus ₹50-320", minWd: "Min. Withdrawal ₹100", downloads: "52 Lakh+", rating: "4.8★", url: "https://neta7.vip/?code=DR0HU9LSKHP&t=1795776650", logo: "neta-vip.jpg" },
-      { name: "YONO GAMES", group: "rummy", bonus: "Sign Up Bonus ₹20-240", minWd: "Min. Withdrawal ₹100", downloads: "150 Million+", rating: "4.9★", url: "https://www.youonogameearn.com/?code=GK1N3SE4LU1&t=1795866548", logo: "yono-games.jpg" },
-      { name: "CLUB INR", group: "rummy", bonus: "Sign Up Bonus ₹20-230", minWd: "Min. Withdrawal ₹100", downloads: "380K+", rating: "4.6★", url: "https://clubinrvip1.vip/?code=9VC5TDHHWXG&t=1795902117", logo: "club-inr.jpg" },
-      { name: "HINDI 777", group: "rummy", bonus: "Sign Up Bonus ₹20-250", minWd: "Min. Withdrawal ₹100", downloads: "670K+", rating: "4.7★", url: "https://www.hindi777agent4.com/?code=7LFULFZU53W&t=1795903018", logo: "hindi-777.jpg" },
-      { name: "DHAN GAME", group: "rummy", bonus: "Sign Up Bonus ₹30-260", minWd: "Min. Withdrawal ₹100", downloads: "29 Lakh+", rating: "4.8★", url: "https://www.dhangameaccount.com/?code=L2VJT9CV1T6&t=1795903420", logo: "dhan-game.jpg" },
-      { name: "789 JACKPOT", group: "rummy", bonus: "Sign Up Bonus ₹35-290", minWd: "Min. Withdrawal ₹100", downloads: "890K+", rating: "4.7★", url: "https://join789jackpots.cc/?code=S3M7WPLCMBA&t=1795904747", logo: "789-jackpot.jpg" },
-      { name: "SLOT WINNER", group: "rummy", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", downloads: "410K+", rating: "4.6★", url: "https://slotswinnerv.com/?code=K4EVZB2NYLZ&t=1795905769", logo: "slots-winner.jpg" },
-      { name: "SPIN WINNER", group: "rummy", bonus: "Sign Up Bonus ₹25-240", minWd: "Min. Withdrawal ₹100", downloads: "1.6 Lakh+", rating: "4.5★", url: "https://asspinwinner.com/?code=SDNDA1J4RJ6&t=1795906781", logo: "spin-winner.jpg" },
-      { name: "YONO ARCADE", group: "rummy", bonus: "Sign Up Bonus ₹20-250", minWd: "Min. Withdrawal ₹100", downloads: "78 Lakh+", rating: "4.8★", url: "https://uonoreferral5.com/?code=96LCHE4KUHA&t=1795906922", logo: "yono-arcade.jpg" },
-      { name: "SLOTS SPIN", group: "rummy", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", downloads: "530K+", rating: "4.6★", url: "https://slotsspinp.com/?code=XJBMKBHGLLX&t=1795907506", logo: "slots-spin.jpg" },
-      { name: "IND CLUB", group: "rummy", bonus: "Sign Up Bonus ₹30-260", minWd: "Min. Withdrawal ₹100", downloads: "980K+", rating: "4.7★", url: "https://indclubhhh.com/?code=W23FHMKEC5G&t=1795907937", logo: "ind-club.jpg" },
-      { name: "IND SLOTS", group: "rummy", bonus: "Sign Up Bonus ₹20-230", minWd: "Min. Withdrawal ₹100", downloads: "350K+", rating: "4.5★", url: "https://t.me/earnoy", logo: "ind-slots.jpg" },
-      { name: "YES SPIN", group: "rummy", bonus: "Sign Up Bonus ₹10-160", minWd: "Min. Withdrawal ₹100", downloads: "145K+", rating: "4.4★", url: "https://t.me/earnoy", logo: "yes-spin.jpg" },
-      { name: "YONO SLOTS", group: "rummy", bonus: "Sign Up Bonus ₹20-250", minWd: "Min. Withdrawal ₹100", downloads: "105 Million+", rating: "4.9★", url: "https://t.me/earnoy", logo: "yono-slots.jpg" }
+      // Jaiho Series (All together in one series)
+      { name: "JAIHO WIN", series: "jaiho", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", downloads: "75 Lakh+", rating: "4.8★", url: "https://www.jaihowin12.com/?code=1XNMA3RTXLW&t=1795903068", logo: "jaiho-win.jpg" },
+      { name: "JAIHO 777", series: "jaiho", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", downloads: "920K+", rating: "4.7★", url: "https://t.me/earnoy", logo: "jaiho-777.jpg" },
+      { name: "JAIHO RUMMY", series: "jaiho", bonus: "Sign Up Bonus ₹20-220", minWd: "Min. Withdrawal ₹100", downloads: "4.5 Lakh+", rating: "4.6★", url: "https://t.me/earnoy", logo: "jaiho-rummy.jpg" },
+      { name: "JAIHO SLOTS", series: "jaiho", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", downloads: "630K+", rating: "4.7★", url: "https://t.me/earnoy", logo: "jaiho-slots.jpg" },
+      { name: "JAIHO SPIN", series: "jaiho", bonus: "Sign Up Bonus ₹15-190", minWd: "Min. Withdrawal ₹100", downloads: "280K+", rating: "4.5★", url: "https://t.me/earnoy", logo: "jaiho-spin.jpg" },
+      { name: "JAIHO ARCADE", series: "jaiho", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", downloads: "120 Million+", rating: "4.9★", url: "https://jaihoreferral10.com/?code=AZDHH786EPP&t=1795903750", logo: "jaiho-arcade.jpg" },
+
+      // Yono, Spin & Slots Series
+      { name: "YONO 777", series: "other", bonus: "Sign Up Bonus ₹20-250", minWd: "Min. Withdrawal ₹100", downloads: "130 Million+", rating: "4.9★", url: "https://yono777spins.net/?code=F9MFU9C9BYZ&t=1795714120", logo: "yono-777.jpg" },
+      { name: "YONO VIP", series: "other", bonus: "Sign Up Bonus ₹50-350", minWd: "Min. Withdrawal ₹100", downloads: "64 Lakh+", rating: "4.8★", url: "https://yonovipga.me/?code=3CRS7EVCQ9Q&t=1795714623", logo: "yono-vip.jpg" },
+      { name: "YONO ARCADE", series: "other", bonus: "Sign Up Bonus ₹20-250", minWd: "Min. Withdrawal ₹100", downloads: "78 Lakh+", rating: "4.8★", url: "https://uonoreferral5.com/?code=96LCHE4KUHA&t=1795906922", logo: "yono-arcade.jpg" },
+      { name: "YONO SLOTS", series: "other", bonus: "Sign Up Bonus ₹20-250", minWd: "Min. Withdrawal ₹100", downloads: "105 Million+", rating: "4.9★", url: "https://t.me/earnoy", logo: "yono-slots.jpg" },
+      { name: "SPIN 777", series: "other", bonus: "Sign Up Bonus ₹10-150", minWd: "Min. Withdrawal ₹100", downloads: "2.8 Lakh+", rating: "4.6★", url: "https://spin777ff.com/?code=7V9BLFF7ZT6&t=1795713500", logo: "spin-777.jpg" },
+      { name: "SPIN GOLD", series: "other", bonus: "Sign Up Bonus ₹15-180", minWd: "Min. Withdrawal ₹100", downloads: "510K+", rating: "4.5★", url: "https://spingoldv.com/?code=HLT46KS8X1P&t=1795714301", logo: "spin-gold.jpg" },
+      { name: "JEET SPIN", series: "other", bonus: "Sign Up Bonus ₹20-210", minWd: "Min. Withdrawal ₹100", downloads: "440K+", rating: "4.6★", url: "https://www.jeetspin17.com/?code=SYHQ1BC5J45&t=1795715873", logo: "jeet-spin.jpg" },
+      { name: "SPIN CRUSH", series: "other", bonus: "Sign Up Bonus ₹10-199", minWd: "Min. Withdrawal ₹100", downloads: "730K+", rating: "4.7★", url: "https://bsiusagakaao.2sosbfgsnaosle02.com/?code=PYSJDX956FP&t=1795818974", logo: "spin-crush.jpg" },
+      { name: "SPIN 101", series: "other", bonus: "Sign Up Bonus ₹10-101", minWd: "Min. Withdrawal ₹100", downloads: "1.9 Lakh+", rating: "4.5★", url: "https://101-spin.com/?code=P4CHVSJRF4E&t=1795752945", logo: "spin-101.jpg" },
+      { name: "SPIN WINNER", series: "other", bonus: "Sign Up Bonus ₹25-240", minWd: "Min. Withdrawal ₹100", downloads: "1.6 Lakh+", rating: "4.5★", url: "https://asspinwinner.com/?code=SDNDA1J4RJ6&t=1795906781", logo: "spin-winner.jpg" },
+      { name: "YES SPIN", series: "other", bonus: "Sign Up Bonus ₹10-160", minWd: "Min. Withdrawal ₹100", downloads: "145K+", rating: "4.4★", url: "https://t.me/earnoy", logo: "yes-spin.jpg" },
+      { name: "567 SLOTS", series: "other", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", downloads: "48 Lakh+", rating: "4.8★", url: "https://join567slots.cc/?code=4NY9XBL6P2Z&t=1795775070", logo: "567-slots.jpg" },
+      { name: "SAGA SLOTS", series: "other", bonus: "Sign Up Bonus ₹10-149", minWd: "Min. Withdrawal ₹100", downloads: "160K+", rating: "4.4★", url: "https://www.sagaslots22.com/?code=41LRC82D1NN&t=1795744759", logo: "saga-slots.jpg" },
+      { name: "SHARE SLOTS", series: "other", bonus: "Sign Up Bonus ₹15-185", minWd: "Min. Withdrawal ₹100", downloads: "245K+", rating: "4.5★", url: "https://share0044.com/?code=YAZBA4CLL9G&t=1795776496", logo: "share-slots.jpg" },
+      { name: "SLOTS SPIN", series: "other", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", downloads: "530K+", rating: "4.6★", url: "https://slotsspinp.com/?code=XJBMKBHGLLX&t=1795907506", logo: "slots-spin.jpg" },
+      { name: "SLOT WINNER", series: "other", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", downloads: "410K+", rating: "4.6★", url: "https://slotswinnerv.com/?code=K4EVZB2NYLZ&t=1795905769", logo: "slots-winner.jpg" },
+      { name: "IND SLOTS", series: "other", bonus: "Sign Up Bonus ₹20-230", minWd: "Min. Withdrawal ₹100", downloads: "350K+", rating: "4.5★", url: "https://t.me/earnoy", logo: "ind-slots.jpg" },
+      { name: "101Z", series: "other", bonus: "Sign Up Bonus ₹10-120", minWd: "Min. Withdrawal ₹100", downloads: "215K+", rating: "4.4★", url: "https://101z11.com/?code=398CK5TX75E&t=1795714387", logo: "101z.jpg" },
+      { name: "MAHA GAMES", series: "other", bonus: "Sign Up Bonus ₹40-300", minWd: "Min. Withdrawal ₹100", downloads: "950K+", rating: "4.7★", url: "https://mahagames-52.com/?code=J24ZXG52D6H&t=1795775281", logo: "maha-games.jpg" },
+      { name: "BINGO 101", series: "other", bonus: "Sign Up Bonus ₹10-160", minWd: "Min. Withdrawal ₹100", downloads: "310K+", rating: "4.6★", url: "https://bingoo101.help/?code=3WFPGCG5UQT&t=1795775543", logo: "bingo-101.jpg" },
+      { name: "YN 777", series: "other", bonus: "Sign Up Bonus ₹45-299", minWd: "Min. Withdrawal ₹100", downloads: "115 Million+", rating: "4.9★", url: "https://www.yn077.com/?code=4SWBKP728KQ&t=1795775979", logo: "yn777.jpg" },
+      { name: "MBM BET", series: "other", bonus: "Sign Up Bonus ₹25-200", minWd: "Min. Withdrawal ₹100", downloads: "820K+", rating: "4.7★", url: "https://www.mbmbet9.com/?code=g9hQUFMWWYP&t=1795776321", logo: "mbm-bet.jpg" },
+      { name: "NETA VIP", series: "other", bonus: "Sign Up Bonus ₹50-320", minWd: "Min. Withdrawal ₹100", downloads: "52 Lakh+", rating: "4.8★", url: "https://neta7.vip/?code=DR0HU9LSKHP&t=1795776650", logo: "neta-vip.jpg" },
+      { name: "CLUB INR", series: "other", bonus: "Sign Up Bonus ₹20-230", minWd: "Min. Withdrawal ₹100", downloads: "380K+", rating: "4.6★", url: "https://clubinrvip1.vip/?code=9VC5TDHHWXG&t=1795902117", logo: "club-inr.jpg" },
+      { name: "HINDI 777", series: "other", bonus: "Sign Up Bonus ₹20-250", minWd: "Min. Withdrawal ₹100", downloads: "670K+", rating: "4.7★", url: "https://www.hindi777agent4.com/?code=7LFULFZU53W&t=1795903018", logo: "hindi-777.jpg" },
+      { name: "DHAN GAME", series: "other", bonus: "Sign Up Bonus ₹30-260", minWd: "Min. Withdrawal ₹100", downloads: "29 Lakh+", rating: "4.8★", url: "https://www.dhangameaccount.com/?code=L2VJT9CV1T6&t=1795903420", logo: "dhan-game.jpg" },
+      { name: "789 JACKPOT", series: "other", bonus: "Sign Up Bonus ₹35-290", minWd: "Min. Withdrawal ₹100", downloads: "890K+", rating: "4.7★", url: "https://join789jackpots.cc/?code=S3M7WPLCMBA&t=1795904747", logo: "789-jackpot.jpg" },
+      { name: "IND CLUB", series: "other", bonus: "Sign Up Bonus ₹30-260", minWd: "Min. Withdrawal ₹100", downloads: "980K+", rating: "4.7★", url: "https://indclubhhh.com/?code=W23FHMKEC5G&t=1795907937", logo: "ind-club.jpg" }
     ];
 
     const PALETTES = [
@@ -1474,7 +1715,7 @@
 
     let activeTab = "home";
     let selectedGameName = "";
-    let isDetailOpen = false;
+    let subViewMode = "none"; // "none" | "detail" | "telegram"
 
     function isWhiteActive() {
       return document.documentElement.classList.contains("white-screen") ||
@@ -1546,8 +1787,11 @@
     }
 
     function pickPalette(name) {
-      if (name === "JAIHO ARCADE") {
+      if (name.startsWith("JAIHO")) {
         return { bg: "linear-gradient(135deg, #e11d48, #78350f)", fg: "#fef08a" };
+      }
+      if (name.startsWith("YONO")) {
+        return { bg: "linear-gradient(135deg, #ca8a04, #881337)", fg: "#fef08a" };
       }
       let sum = 0;
       for (let i = 0; i < name.length; i++) {
@@ -1614,15 +1858,38 @@
       }
     }
 
+    function openTelegramHubView() {
+      subViewMode = "telegram";
+      document.getElementById("directoryContainer").style.display = "none";
+      document.getElementById("viewGameDetail").style.display = "none";
+      document.getElementById("viewTelegramHub").style.display = "block";
+
+      document.querySelectorAll(".dock-item").forEach(function (el) {
+        el.classList.remove("active");
+      });
+      const tgDock = document.getElementById("tab-telegram");
+      if (tgDock) tgDock.classList.add("active");
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
     function openGameDetailPage(game, cardEl) {
       applyGlowSelection(cardEl, game.name);
-      isDetailOpen = true;
+      subViewMode = "detail";
 
       document.getElementById("directoryContainer").style.display = "none";
+      document.getElementById("viewTelegramHub").style.display = "none";
       document.getElementById("viewGameDetail").style.display = "block";
 
       document.getElementById("detailGameName").textContent = game.name;
-      document.getElementById("detailCategoryBadge").textContent = game.group === "jaiho" ? "JAIHO / ARCADE" : "RUMMY & CARD APP";
+      const badgeMap = {
+        new: "NEW YONO SERIES",
+        mega: "HIGHEST BONUS (₹50-999+)",
+        rummy: "RUMMY SERIES",
+        jaiho: "JAIHO SERIES",
+        other: "YONO / SPIN / SLOTS SERIES"
+      };
+      document.getElementById("detailCategoryBadge").textContent = badgeMap[game.series] || "SERIES APP";
       document.getElementById("detailBonusPill").textContent = game.bonus;
       document.getElementById("detailDownloadsVal").textContent = game.downloads || "500K+";
       document.getElementById("detailRatingLbl").textContent = "Downloads (" + (game.rating || "4.6★") + ")";
@@ -1633,7 +1900,7 @@
       dlLink.href = game.url || "https://t.me/earnoy";
       dlLink.textContent = "DOWNLOAD " + game.name;
 
-      const defaultDesc = game.name + " is featured in EARNOY's " + (game.group === "jaiho" ? "Jaiho & Arcade" : "Rummy & Card") + " section with " + (game.downloads || "active") + " downloads, " + (game.rating || "4.6★") + " rating, and " + game.bonus + ". Review in-app rules and terms before playing.";
+      const defaultDesc = game.name + " is part of EARNOY's series-wise directory with " + (game.downloads || "active") + " downloads, " + (game.rating || "4.6★") + " rating, and " + game.bonus + ". Don't deposit any game, just play free and enjoy.";
       document.getElementById("detailGameDesc").textContent = game.desc || defaultDesc;
 
       const iconHost = document.getElementById("detailIconHost");
@@ -1643,9 +1910,10 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function closeGameDetailPage() {
-      isDetailOpen = false;
+    function closeSubView() {
+      subViewMode = "none";
       document.getElementById("viewGameDetail").style.display = "none";
+      document.getElementById("viewTelegramHub").style.display = "none";
       document.getElementById("directoryContainer").style.display = "block";
       setTab(activeTab, true);
     }
@@ -1658,6 +1926,58 @@
         return;
       }
       openGameDetailPage(game, cardEl);
+    }
+
+    function buildMegaBonusCard(game) {
+      const card = document.createElement("div");
+      card.className = "mega-bonus-card fade-card";
+      if (selectedGameName === game.name) card.classList.add("game-glow");
+
+      card.addEventListener("click", function () {
+        applyGlowSelection(card, game.name);
+      });
+
+      const topRow = document.createElement("div");
+      topRow.className = "new-card-top";
+      topRow.appendChild(buildThumb(game));
+
+      const meta = document.createElement("div");
+      meta.className = "new-card-meta";
+
+      const titleDiv = document.createElement("div");
+      titleDiv.className = "new-card-title";
+      titleDiv.textContent = game.name;
+
+      const bonusPill = document.createElement("div");
+      bonusPill.className = "mega-bonus-pill";
+      bonusPill.textContent = "Bonus ₹50-999+";
+
+      const statDiv = document.createElement("div");
+      statDiv.className = "new-card-wd";
+      statDiv.textContent = (game.downloads || "140 Million+") + " • " + (game.rating || "4.9★");
+
+      meta.appendChild(titleDiv);
+      meta.appendChild(bonusPill);
+      meta.appendChild(statDiv);
+      topRow.appendChild(meta);
+
+      const descDiv = document.createElement("div");
+      descDiv.className = "new-card-desc";
+      descDiv.textContent = game.desc || (game.name + " highest bonus VIP pick (₹50-999+).");
+
+      const dlBtn = document.createElement("button");
+      dlBtn.type = "button";
+      dlBtn.className = "btn-dl-compact btn-premium-dl";
+      dlBtn.textContent = "Download";
+      dlBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        handleDownloadAction(game, card, false);
+      });
+
+      card.appendChild(topRow);
+      card.appendChild(descDiv);
+      card.appendChild(dlBtn);
+      return card;
     }
 
     function buildCompactNewCard(game, directDownload) {
@@ -1834,45 +2154,44 @@
           (g.downloads || "").toLowerCase().includes(q);
       };
 
-      const newRaw = GAMES.filter(function (g) { return g.group === "new"; });
-      const rummyRaw = GAMES.filter(function (g) { return g.group === "rummy"; });
-      const jaihoRaw = GAMES.filter(function (g) { return g.group === "jaiho"; });
+      const newRaw = GAMES.filter(function (g) { return g.series === "new"; });
+      const megaRaw = GAMES.filter(function (g) { return g.series === "mega"; });
+      const rummyRaw = GAMES.filter(function (g) { return g.series === "rummy"; });
+      const jaihoRaw = GAMES.filter(function (g) { return g.series === "jaiho"; });
+      const otherRaw = GAMES.filter(function (g) { return g.series === "other"; });
 
       const newList = q ? newRaw.filter(isMatch) : newRaw;
+      const megaList = q ? megaRaw.filter(isMatch) : megaRaw;
       const rummyList = q ? rummyRaw.filter(isMatch) : rummyRaw;
       const jaihoList = q ? jaihoRaw.filter(isMatch) : jaihoRaw;
+      const otherList = q ? otherRaw.filter(isMatch) : otherRaw;
       const allList = q ? GAMES.filter(isMatch) : GAMES;
 
       document.getElementById("homeNewCount").textContent = String(newList.length);
       document.getElementById("homeRummyCount").textContent = String(rummyList.length);
       document.getElementById("homeJaihoCount").textContent = String(jaihoList.length);
+      document.getElementById("homeOtherCount").textContent = String(otherList.length);
       document.getElementById("allGridCount").textContent = String(allList.length);
       document.getElementById("newOnlyCount").textContent = String(newList.length);
 
-      // Home: 2 per line for New
+      // New Games
       populateList("homeNewRow2", newList, function (g) { return buildCompactNewCard(g, false); }, "No matching New Yono game found.", true);
 
-      // Home Rummy: 4 per line (first 8), 3 per line (next 6), 1 per line (remaining)
-      const rummy4 = rummyList.slice(0, 8);
-      const rummy3 = rummyList.slice(8, 14);
-      const rummy1 = rummyList.slice(14);
-      populateList("homeRummyRow4", rummy4, function (g) { return buildGridCard(g, false); }, "No rummy apps in 4-per-line block.", true);
-      populateList("homeRummyRow3", rummy3, function (g) { return buildGridCard(g, false); }, "No rummy apps in 3-per-line block.", true);
-      populateList("homeRummyRow1", rummy1, function (g, i) { return buildSingleCard(g, i, false); }, q ? 'No matching rummy app for "' + q + '".' : "No extra rummy rows.", false);
+      // Highest Bonus Picks (YONO RUMMY & YONO GAMES - ₹50-999+) right below New Games
+      populateList("homeMegaBonusRow2", megaList, function (g) { return buildMegaBonusCard(g); }, "No matching highest bonus app.", true);
 
-      // Home Jaiho/Arcade: 2 per line (all except spotlight), 1 per line (JAIHO ARCADE / last item)
-      const spotlightIndex = jaihoList.findIndex(function (g) { return g.name === "JAIHO ARCADE"; });
-      let jaiho2 = jaihoList.slice();
-      let jaiho1 = [];
-      if (spotlightIndex !== -1) {
-        jaiho1 = [jaihoList[spotlightIndex]];
-        jaiho2 = jaihoList.filter(function (_, idx) { return idx !== spotlightIndex; });
-      } else if (jaihoList.length > 0) {
-        jaiho1 = [jaihoList[jaihoList.length - 1]];
-        jaiho2 = jaihoList.slice(0, -1);
-      }
-      populateList("homeJaihoRow2", jaiho2, function (g) { return buildCompactNewCard(g, false); }, "No matching Jaiho/Arcade pair.", true);
-      populateList("homeJaihoRow1", jaiho1, function (g, i) { return buildSingleCard(g, i, false); }, "No spotlight Jaiho Arcade app.", false);
+      // Rummy Series: 4 per line, 3 per line, 1 per line
+      populateList("homeRummyRow4", rummyList.slice(0, 8), function (g) { return buildGridCard(g, false); }, "No rummy apps in 4-per-line block.", true);
+      populateList("homeRummyRow3", rummyList.slice(8, 14), function (g) { return buildGridCard(g, false); }, "No rummy apps in 3-per-line block.", true);
+      populateList("homeRummyRow1", rummyList.slice(14), function (g, i) { return buildSingleCard(g, i, false); }, q ? 'No matching rummy app for "' + q + '".' : "No extra rummy rows.", false);
+
+      // Jaiho Series: All Jaiho apps together (3 per line + 2 per line)
+      populateList("homeJaihoRow3", jaihoList.slice(0, 3), function (g) { return buildGridCard(g, false); }, "No matching Jaiho app.", true);
+      populateList("homeJaihoRow2", jaihoList.slice(3), function (g) { return buildCompactNewCard(g, false); }, "", true);
+
+      // Yono, Spin & Slots Series: 4 per line + 1 per line
+      populateList("homeOtherRow4", otherList.slice(0, 8), function (g) { return buildGridCard(g, false); }, "No matching Yono/Spin/Slots app.", true);
+      populateList("homeOtherRow1", otherList.slice(8), function (g, i) { return buildSingleCard(g, i, false); }, "", false);
 
       // All Apps: Direct download when tapping Download
       populateList("allAppsRow4", allList, function (g) { return buildGridCard(g, true); }, 'No matching app found for "' + q + '".', true);
@@ -1883,11 +2202,10 @@
 
     function setTab(tab, scrollTop) {
       activeTab = tab;
-      if (isDetailOpen) {
-        isDetailOpen = false;
-        document.getElementById("viewGameDetail").style.display = "none";
-        document.getElementById("directoryContainer").style.display = "block";
-      }
+      subViewMode = "none";
+      document.getElementById("viewGameDetail").style.display = "none";
+      document.getElementById("viewTelegramHub").style.display = "none";
+      document.getElementById("directoryContainer").style.display = "block";
 
       document.getElementById("viewHome").style.display = tab === "home" ? "block" : "none";
       document.getElementById("viewAllApps").style.display = tab === "all" ? "block" : "none";
@@ -1905,33 +2223,18 @@
       }
     }
 
-    function focusSearchDock() {
-      if (isDetailOpen) {
-        isDetailOpen = false;
-        document.getElementById("viewGameDetail").style.display = "none";
-        document.getElementById("directoryContainer").style.display = "block";
-      }
-      const searchInp = document.getElementById("searchInp");
-      const searchSec = document.getElementById("searchSection");
-      document.querySelectorAll(".dock-item").forEach(function (el) {
-        el.classList.remove("active");
-      });
-      const sTab = document.getElementById("tab-search");
-      if (sTab) sTab.classList.add("active");
-      if (searchSec) {
-        searchSec.scrollIntoView({ behavior: "smooth", block: "center" });
-      }
-      setTimeout(function () {
-        if (searchInp) searchInp.focus();
-      }, 220);
-    }
-
     document.getElementById("themeSwitch").addEventListener("click", toggleWhiteDark);
     document.getElementById("tab-home").addEventListener("click", function () { setTab("home", true); });
     document.getElementById("tab-all").addEventListener("click", function () { setTab("all", true); });
     document.getElementById("tab-new").addEventListener("click", function () { setTab("new", true); });
-    document.getElementById("tab-search").addEventListener("click", focusSearchDock);
-    document.getElementById("backToListBtn").addEventListener("click", closeGameDetailPage);
+    document.getElementById("tab-telegram").addEventListener("click", openTelegramHubView);
+
+    document.getElementById("openTgHubTop").addEventListener("click", openTelegramHubView);
+    document.getElementById("openTgHubBanner").addEventListener("click", openTelegramHubView);
+    document.getElementById("openTgHubSticky").addEventListener("click", openTelegramHubView);
+    document.getElementById("detailOpenTgHubBtn").addEventListener("click", openTelegramHubView);
+    document.getElementById("backFromTgBtn").addEventListener("click", closeSubView);
+    document.getElementById("backToListBtn").addEventListener("click", closeSubView);
 
     document.getElementById("searchInp").addEventListener("input", renderDirectory);
 
@@ -1957,6 +2260,10 @@
     document.getElementById("footLinkNew").addEventListener("click", function (e) {
       e.preventDefault();
       setTab("new", true);
+    });
+    document.getElementById("footLinkTg").addEventListener("click", function (e) {
+      e.preventDefault();
+      openTelegramHubView();
     });
 
     (function boot() {
