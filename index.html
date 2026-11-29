@@ -377,8 +377,8 @@
     }
 
     .home-big-card .app-thumb {
-      width: 66px;
-      height: 66px;
+      width: 68px;
+      height: 68px;
       border-radius: 14px;
       margin-bottom: 8px;
     }
@@ -438,8 +438,8 @@
     }
 
     .app-thumb {
-      width: 52px;
-      height: 52px;
+      width: 54px;
+      height: 54px;
       border-radius: 12px;
       background: #0f172a;
       border: 1px solid rgba(140, 230, 0, 0.35);
@@ -839,9 +839,32 @@
   </nav>
 
   <script>
+    const SPIN_RUMMY_LOGO = "data:image/svg+xml;utf8," + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">' +
+      '<defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0ea5e9"/><stop offset="55%" stop-color="#2563eb"/><stop offset="100%" stop-color="#1e1b4b"/></linearGradient><linearGradient id="gold1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient></defs>' +
+      '<rect width="256" height="256" rx="52" fill="url(#g1)"/>' +
+      '<circle cx="128" cy="112" r="64" fill="none" stroke="url(#gold1)" stroke-width="10"/>' +
+      '<circle cx="128" cy="112" r="46" fill="#0f172a" stroke="#38bdf8" stroke-width="4"/>' +
+      '<path d="M128 70l10 26 28 2-22 17 8 27-24-15-24 15 8-27-22-17 28-2z" fill="url(#gold1)"/>' +
+      '<text x="128" y="212" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-weight="900" font-size="30" letter-spacing="2">SPIN RUMMY</text>' +
+      '</svg>'
+    );
+
+    const BINGO_101_LOGO = "data:image/svg+xml;utf8," + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">' +
+      '<defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#16a34a"/><stop offset="60%" stop-color="#047857"/><stop offset="100%" stop-color="#062e16"/></linearGradient><linearGradient id="gold2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="100%" stop-color="#eab308"/></linearGradient></defs>' +
+      '<rect width="256" height="256" rx="52" fill="url(#g2)"/>' +
+      '<rect x="64" y="44" width="128" height="114" rx="20" fill="#052e16" stroke="url(#gold2)" stroke-width="8"/>' +
+      '<circle cx="96" cy="76" r="11" fill="#fde047"/><circle cx="128" cy="76" r="11" fill="#38bdf8"/><circle cx="160" cy="76" r="11" fill="#f43f5e"/>' +
+      '<circle cx="96" cy="104" r="11" fill="#38bdf8"/><circle cx="128" cy="104" r="13" fill="#fef08a"/><circle cx="160" cy="104" r="11" fill="#a855f7"/>' +
+      '<circle cx="96" cy="132" r="11" fill="#f43f5e"/><circle cx="128" cy="132" r="11" fill="#4ade80"/><circle cx="160" cy="132" r="11" fill="#fde047"/>' +
+      '<text x="128" y="212" text-anchor="middle" fill="#fef08a" font-family="Arial,sans-serif" font-weight="900" font-size="32" letter-spacing="2">BINGO 101</text>' +
+      '</svg>'
+    );
+
     const GAMES = [
       { name: "RUSH GALA", bonus: "Bonus Up To ₹10 - ₹150", url: "https://rushgala.club/?code=E74NNSHCL2W&t=1795713975", logo: "" },
-      { name: "SPIN RUMMY", bonus: "Bonus Up To ₹20 - ₹199", url: "https://spinrummy.vip/?code=7K9KAZ2GJXA&t=1795751695", logo: "" },
+      { name: "SPIN RUMMY", bonus: "Bonus Up To ₹20 - ₹199", url: "https://spinrummy.vip/?code=7K9KAZ2GJXA&t=1795751695", logo: SPIN_RUMMY_LOGO },
       { name: "123 RUMMY", bonus: "Bonus Up To ₹10 - ₹100", url: "https://www.123rummy13.com/?code=HT997JCKU2R&t=1795775785", logo: "" },
       { name: "VIP RUMMY", bonus: "Bonus Up To ₹50 - ₹300", url: "https://viprummy1.com/?code=XSDPKE9GB3N&t=1795715526", logo: "" },
 
@@ -862,7 +885,7 @@
       { name: "MAHA GAMES", bonus: "Bonus Up To ₹50 - ₹350", url: "https://mahagames-52.com/?code=J24ZXG52D6H&t=1795775281", logo: "" },
       { name: "SPIN 101", bonus: "Bonus Up To ₹10 - ₹101", url: "https://101-spin.com/?code=P4CHVSJRF4E&t=1795752945", logo: "" },
       { name: "MONEY RUMMY", bonus: "Bonus Up To ₹35 - ₹280", url: "https://moneyrummyk.com/?code=T1XHHJZXMB5&t=1795775385", logo: "" },
-      { name: "BINGO 101", bonus: "Bonus Up To ₹10 - ₹160", url: "https://bingoo101.help/?code=3WFPGCG5UQT&t=1795775543", logo: "" },
+      { name: "BINGO 101", bonus: "Bonus Up To ₹10 - ₹160", url: "https://bingoo101.help/?code=3WFPGCG5UQT&t=1795775543", logo: BINGO_101_LOGO },
       { name: "JOY RUMMY", bonus: "Bonus Up To ₹40 - ₹240", url: "https://www.joyrummy9.com/?code=J5KPYT1WWTP&t=1795775731", logo: "" },
       { name: "YN 777", bonus: "Bonus Up To ₹50 - ₹299", url: "https://www.yn077.com/?code=4SWBKP728KQ&t=1795775979", logo: "" },
       { name: "MBM BET", bonus: "Bonus Up To ₹25 - ₹200", url: "https://www.mbmbet9.com/?code=g9hQUFMWWYP&t=1795776321", logo: "" },
@@ -1013,7 +1036,8 @@
       glyph.style.display = "none";
       const img = document.createElement("img");
       img.alt = game.name;
-      img.loading = "lazy";
+      img.loading = "eager";
+      img.decoding = "sync";
 
       let step = 0;
       function showFallbackBadge() {
