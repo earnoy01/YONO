@@ -109,8 +109,8 @@
     }
 
     .brand-frame {
-      width: 44px;
-      height: 44px;
+      width: 46px;
+      height: 46px;
       border-radius: 12px;
       background: #042414;
       border: 1.5px solid #4d7c0f;
@@ -125,7 +125,8 @@
     .brand-frame img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+      image-rendering: -webkit-optimize-contrast;
       display: block;
     }
 
@@ -351,7 +352,68 @@
       border-radius: 999px;
     }
 
-    /* 4-Column Grid */
+    /* Home Screen: 2 Large Cards Per Line */
+    .row-of-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .home-big-card {
+      background-color: var(--bg-tile);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: transform 0.18s ease, border-color 0.2s ease;
+    }
+
+    .home-big-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--lime);
+    }
+
+    .home-big-card .app-thumb {
+      width: 68px;
+      height: 68px;
+      border-radius: 14px;
+      margin-bottom: 8px;
+    }
+
+    .home-big-card .app-label {
+      font-size: 13px;
+      font-weight: 900;
+      margin-bottom: 3px;
+    }
+
+    .home-big-card .app-offer {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--lime);
+      min-height: 28px;
+      margin-bottom: 8px;
+    }
+
+    .home-big-card .btn-dl-big {
+      width: 100%;
+      background-color: var(--emerald);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      padding: 7px 6px;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .home-big-card .btn-dl-big:hover {
+      background-color: var(--emerald-dark);
+    }
+
+    /* 4-Column Grid for All Apps & New Yono Tabs */
     .row-of-4 {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -376,16 +438,16 @@
     }
 
     .app-thumb {
-      width: 46px;
-      height: 46px;
-      border-radius: 11px;
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
       background: #0f172a;
       border: 1px solid rgba(140, 230, 0, 0.35);
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 5px;
+      margin-bottom: 6px;
       flex-shrink: 0;
       position: relative;
     }
@@ -393,7 +455,8 @@
     .app-thumb img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+      image-rendering: -webkit-optimize-contrast;
       display: block;
     }
 
@@ -403,14 +466,14 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 11px;
+      font-size: 13px;
       font-weight: 900;
       letter-spacing: 0.4px;
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
     }
 
     .app-label {
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: 800;
       width: 100%;
       white-space: nowrap;
@@ -420,22 +483,22 @@
     }
 
     .app-offer {
-      font-size: 8.8px;
+      font-size: 9.2px;
       font-weight: 800;
       color: var(--lime);
-      min-height: 21px;
+      min-height: 22px;
       display: flex;
       align-items: center;
       justify-content: center;
-      line-height: 1.15;
-      margin-bottom: 5px;
+      line-height: 1.2;
+      margin-bottom: 6px;
     }
 
     .btn-dl-mini {
       width: 100%;
       background-color: var(--emerald);
       color: #ffffff;
-      font-size: 9px;
+      font-size: 9.5px;
       font-weight: 800;
       padding: 5px 2px;
       border-radius: 6px;
@@ -443,81 +506,6 @@
     }
 
     .btn-dl-mini:hover {
-      background-color: var(--emerald-dark);
-    }
-
-    /* 1-Column List */
-    .one-per-line {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .line-card {
-      background-color: var(--bg-tile);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 9px 11px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      transition: transform 0.16s ease, border-color 0.2s ease;
-    }
-
-    .line-card:hover {
-      transform: translateX(2px);
-      border-color: var(--lime);
-    }
-
-    .line-left {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      min-width: 0;
-      flex: 1;
-    }
-
-    .line-no {
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--ink-dim);
-      min-width: 18px;
-      text-align: center;
-    }
-
-    .line-info {
-      min-width: 0;
-      flex: 1;
-    }
-
-    .line-name {
-      font-size: 13px;
-      font-weight: 900;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .line-bonus {
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--lime);
-      margin-top: 2px;
-    }
-
-    .btn-dl-line {
-      background-color: var(--emerald);
-      color: #ffffff;
-      font-size: 11.5px;
-      font-weight: 800;
-      padding: 8px 13px;
-      border-radius: 8px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .btn-dl-line:hover {
       background-color: var(--emerald-dark);
     }
 
@@ -748,24 +736,24 @@
       <button type="button" class="search-clear-btn" id="clearInpBtn">Clear</button>
     </div>
 
-    <!-- HOME VIEW: Top 4 New Yono Games (1 line = 4) + Remaining Games (1 line = 1) -->
+    <!-- HOME VIEW: 2 Large Cards Per Line -->
     <div id="viewHome">
       <section class="box-card fade-card">
         <div class="box-head">
           <div class="box-title">New Yono Games <span class="num-pill" id="homeTop4Count">4</span></div>
         </div>
-        <div class="row-of-4" id="homeTop4Row"></div>
+        <div class="row-of-2" id="homeTop4Row"></div>
       </section>
 
       <section class="box-card fade-card">
         <div class="box-head">
           <div class="box-title">More Yono &amp; Rummy Apps <span class="num-pill" id="homeSingleCount">45</span></div>
         </div>
-        <div class="one-per-line" id="homeSingleCol"></div>
+        <div class="row-of-2" id="homeSingleCol"></div>
       </section>
     </div>
 
-    <!-- ALL APPS VIEW: All Games in 4-Column Grid -->
+    <!-- ALL APPS VIEW -->
     <div id="viewAllApps" style="display:none;">
       <section class="box-card all-apps-style fade-card">
         <div class="box-head">
@@ -775,7 +763,7 @@
       </section>
     </div>
 
-    <!-- NEW YONO VIEW: Only Top 4 New Games -->
+    <!-- NEW YONO VIEW -->
     <div id="viewNewYono" style="display:none;">
       <section class="box-card fade-card">
         <div class="box-head">
@@ -788,7 +776,7 @@
     <!-- Footer with Copyright Disclaimer -->
     <footer class="site-foot">
       <div class="foot-brand">
-        <div class="brand-frame" style="width:38px;height:38px;">
+        <div class="brand-frame" style="width:40px;height:40px;">
           <img id="footLogo" src="all-yono.jpg" alt="ALL YONO APP" />
           <span class="brand-code" id="footLogoFallback" style="display:none;font-size:11px;">YONO</span>
         </div>
@@ -897,11 +885,11 @@
       { name: "IND RUMMY", bonus: "Bonus Up To ₹20 - ₹200", url: "https://p-pg.com/?code=2BAWWLRFQZW&t=1795905259", logo: "" },
       { name: "INR RUMMY", bonus: "Bonus Up To ₹20 - ₹200", url: "https://inrrummy.id/?code=JMQFMX95KTV&t=1795905556", logo: "" },
       { name: "OK RUMMY", bonus: "Bonus Up To ₹20 - ₹200", url: "https://www.okrummy46.com/?code=H2GJ7LBC4Z5&t=1795905679", logo: "" },
-      { name: "SLOTS WINNER", bonus: "Bonus Up To ₹25 - ₹250", url: "https://slotswinnerv.com/?code=K4EVZB2NYLZ&t=1795905769", logo: "" },
+      { name: "SLOT WINNER", bonus: "Bonus Up To ₹25 - ₹250", url: "https://slotswinnerv.com/?code=K4EVZB2NYLZ&t=1795905769", logo: "" },
       { name: "SPIN WINNER", bonus: "Bonus Up To ₹25 - ₹250", url: "https://asspinwinner.com/?code=SDNDA1J4RJ6&t=1795906781", logo: "" },
       { name: "YONO ARCADE", bonus: "Bonus Up To ₹20 - ₹250", url: "https://uonoreferral5.com/?code=96LCHE4KUHA&t=1795906922", logo: "" },
       { name: "CASH RUMMY", bonus: "Bonus Up To ₹20 - ₹200", url: "https://www.cashrummy77.com/?code=M3JJLC9S&t=1795907182", logo: "" },
-      { name: "SLOTS SPIN", bonus: "Bonus Up To ₹25 - ₹250", url: "https://slotsspinp.com/?code=XJBMKBHGLLX&t=1795907506", logo: "" },
+      { name: "SLOT SPIN", bonus: "Bonus Up To ₹25 - ₹250", url: "https://slotsspinp.com/?code=XJBMKBHGLLX&t=1795907506", logo: "" },
       { name: "IND CLUB", bonus: "Bonus Up To ₹25 - ₹250", url: "https://indclubhhh.com/?code=W23FHMKEC5G&t=1795907937", logo: "" },
       { name: "MAX RUMMY", bonus: "Bonus Up To ₹25 - ₹250", url: "https://www.maxrummy88.com/?code=QUMTK2Q7RVH&t=1795908237", logo: "" }
     ];
@@ -937,7 +925,7 @@
       let idx = 0;
 
       img.addEventListener("load", function () {
-        if (img.naturalWidth <= 16) {
+        if (img.naturalWidth <= 24) {
           if (idx < fallbacks.length) {
             img.src = fallbacks[idx++];
           } else {
@@ -1013,7 +1001,7 @@
         }
       }
       if (host && game.name !== "SPIN CRUSH" && game.name !== "567 SLOTS") {
-        sources.push("https://www.google.com/s2/favicons?domain=" + encodeURIComponent(host) + "&sz=128");
+        sources.push("https://www.google.com/s2/favicons?domain=" + encodeURIComponent(host) + "&sz=256");
         sources.push("https://icons.duckduckgo.com/ip3/" + encodeURIComponent(host) + ".ico");
       }
 
@@ -1025,7 +1013,8 @@
       glyph.style.display = "none";
       const img = document.createElement("img");
       img.alt = game.name;
-      img.loading = "lazy";
+      img.loading = "eager";
+      img.decoding = "sync";
 
       let step = 0;
       function showFallbackBadge() {
@@ -1042,7 +1031,7 @@
       }
 
       img.addEventListener("load", function () {
-        if (!img.naturalWidth || img.naturalWidth <= 16 || !img.naturalHeight || img.naturalHeight <= 16) {
+        if (!img.naturalWidth || img.naturalWidth < 64 || !img.naturalHeight || img.naturalHeight < 64) {
           tryNextSource();
         } else {
           img.style.display = "block";
@@ -1058,6 +1047,39 @@
       wrap.appendChild(glyph);
       tryNextSource();
       return wrap;
+    }
+
+    function buildHomeBigCard(game) {
+      const card = document.createElement("div");
+      card.className = "home-big-card fade-card";
+
+      const imgLink = document.createElement("a");
+      imgLink.href = game.url;
+      imgLink.target = "_blank";
+      imgLink.rel = "noopener noreferrer";
+      imgLink.appendChild(buildThumb(game));
+
+      const nameDiv = document.createElement("div");
+      nameDiv.className = "app-label";
+      nameDiv.title = game.name;
+      nameDiv.textContent = game.name;
+
+      const bonusDiv = document.createElement("div");
+      bonusDiv.className = "app-offer";
+      bonusDiv.textContent = game.bonus;
+
+      const dlBtn = document.createElement("a");
+      dlBtn.href = game.url;
+      dlBtn.target = "_blank";
+      dlBtn.rel = "noopener noreferrer";
+      dlBtn.className = "btn-dl-big";
+      dlBtn.textContent = "DOWNLOAD";
+
+      card.appendChild(imgLink);
+      card.appendChild(nameDiv);
+      card.appendChild(bonusDiv);
+      card.appendChild(dlBtn);
+      return card;
     }
 
     function buildGridCard(game) {
@@ -1089,53 +1111,6 @@
       card.appendChild(imgLink);
       card.appendChild(nameDiv);
       card.appendChild(bonusDiv);
-      card.appendChild(dlBtn);
-      return card;
-    }
-
-    function buildSingleCard(game, idx) {
-      const card = document.createElement("div");
-      card.className = "line-card fade-card";
-
-      const left = document.createElement("div");
-      left.className = "line-left";
-
-      const noDiv = document.createElement("div");
-      noDiv.className = "line-no";
-      noDiv.textContent = String(idx + 1);
-
-      const imgLink = document.createElement("a");
-      imgLink.href = game.url;
-      imgLink.target = "_blank";
-      imgLink.rel = "noopener noreferrer";
-      imgLink.appendChild(buildThumb(game));
-
-      const info = document.createElement("div");
-      info.className = "line-info";
-
-      const titleDiv = document.createElement("div");
-      titleDiv.className = "line-name";
-      titleDiv.textContent = game.name;
-
-      const offerDiv = document.createElement("div");
-      offerDiv.className = "line-bonus";
-      offerDiv.textContent = game.bonus;
-
-      info.appendChild(titleDiv);
-      info.appendChild(offerDiv);
-
-      left.appendChild(noDiv);
-      left.appendChild(imgLink);
-      left.appendChild(info);
-
-      const dlBtn = document.createElement("a");
-      dlBtn.href = game.url;
-      dlBtn.target = "_blank";
-      dlBtn.rel = "noopener noreferrer";
-      dlBtn.className = "btn-dl-line";
-      dlBtn.textContent = "DOWNLOAD";
-
-      card.appendChild(left);
       card.appendChild(dlBtn);
       return card;
     }
@@ -1180,8 +1155,8 @@
       document.getElementById("allGridCount").textContent = String(allList.length);
       document.getElementById("newOnlyCount").textContent = String(top4List.length);
 
-      populateList("homeTop4Row", top4List, buildGridCard, "No matching New Yono game found.", true);
-      populateList("homeSingleCol", restList, buildSingleCard, 'No matching game found for "' + q + '".', false);
+      populateList("homeTop4Row", top4List, buildHomeBigCard, "No matching New Yono game found.", true);
+      populateList("homeSingleCol", restList, buildHomeBigCard, 'No matching game found for "' + q + '".', true);
       populateList("allAppsRow4", allList, buildGridCard, 'No matching app found for "' + q + '".', true);
       populateList("newOnlyRow4", top4List, buildGridCard, "No matching game in New Yono Games.", true);
     }
