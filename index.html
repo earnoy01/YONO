@@ -53,7 +53,7 @@
     }
 
     html {
-      scroll-behavior: smooth;
+      scroll-behavior: auto;
       background-color: var(--bg-app);
     }
 
@@ -100,7 +100,7 @@
     }
 
     .fade-card {
-      animation: enterCard 0.26s ease both;
+      animation: enterCard 0.24s ease both;
     }
 
     .game-glow {
@@ -374,6 +374,29 @@
       display: none;
     }
 
+    /* Top Search Box */
+    .box-card.search-top-box,
+    html.white-screen .box-card.search-top-box,
+    body.white-screen .box-card.search-top-box {
+      background: linear-gradient(150deg, #1b060d 0%, #09090d 62%, #240710 100%) !important;
+      color: #ffffff !important;
+      border: 1.5px solid #f43f5e !important;
+      border-left: 5px solid #facc15 !important;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35) !important;
+    }
+
+    .box-card.search-top-box .box-head,
+    html.white-screen .box-card.search-top-box .box-head,
+    body.white-screen .box-card.search-top-box .box-head {
+      border-bottom-color: rgba(244, 63, 94, 0.35) !important;
+    }
+
+    .box-card.search-top-box .box-title,
+    html.white-screen .box-card.search-top-box .box-title,
+    body.white-screen .box-card.search-top-box .box-title {
+      color: #ffffff !important;
+    }
+
     /* Section Panels */
     .box-card {
       background-color: var(--bg-panel);
@@ -552,17 +575,20 @@
       gap: 8px;
     }
 
-    .new-game-card {
+    /* Jaiho-style Dark Crimson Cards (Used in New, Jaiho & 3-per-line All Apps) */
+    .new-game-card,
+    html.white-screen .new-game-card,
+    body.white-screen .new-game-card {
       position: relative;
       background: linear-gradient(160deg, #1a060d 0%, #09090d 100%) !important;
       color: #ffffff !important;
       border: 1px solid #9f1239 !important;
       clip-path: polygon(12px 0%, calc(100% - 12px) 0%, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0% calc(100% - 12px), 0% 12px);
-      padding: 10px 10px 11px;
+      padding: 9px 8px 10px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 7px;
+      gap: 6px;
       cursor: pointer;
       filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.38));
       transition: transform 0.16s ease, border-color 0.2s ease, filter 0.2s ease;
@@ -586,7 +612,7 @@
     .new-card-top {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       min-width: 0;
     }
 
@@ -596,7 +622,7 @@
     }
 
     .new-card-title {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 900;
       white-space: nowrap;
       overflow: hidden;
@@ -604,7 +630,7 @@
     }
 
     .new-card-bonus {
-      font-size: 9.2px;
+      font-size: 8.8px;
       font-weight: 800;
       color: var(--lime);
       margin-top: 1px;
@@ -614,16 +640,19 @@
     }
 
     .new-card-wd {
-      font-size: 8.6px;
+      font-size: 8.2px;
       font-weight: 700;
       color: var(--ink-sub);
       margin-top: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .new-card-desc {
-      font-size: 9.5px;
+      font-size: 9px;
       color: var(--ink-sub);
-      line-height: 1.32;
+      line-height: 1.3;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
@@ -632,8 +661,8 @@
 
     .btn-dl-compact {
       width: 100%;
-      font-size: 10.5px;
-      padding: 6px 8px;
+      font-size: 10px;
+      padding: 6px 6px;
       border-radius: 999px;
       text-align: center;
     }
@@ -665,8 +694,8 @@
     }
 
     .app-thumb {
-      width: 48px;
-      height: 48px;
+      width: 44px;
+      height: 44px;
       clip-path: polygon(18% 0%, 82% 0%, 100% 18%, 100% 82%, 82% 100%, 18% 100%, 0% 82%, 0% 18%);
       background: linear-gradient(145deg, #f43f5e 0%, #be123c 48%, #09090d 100%);
       padding: 2px;
@@ -675,9 +704,15 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
       flex-shrink: 0;
       position: relative;
+    }
+
+    .new-game-card .app-thumb {
+      width: 40px;
+      height: 40px;
+      margin-bottom: 0;
     }
 
     .app-thumb-inner {
@@ -1347,7 +1382,7 @@
       text-align: center;
       padding: 18px;
       font-size: 12.5px;
-      color: var(--ink-sub);
+      color: #e2e8f0;
     }
   </style>
 </head>
@@ -1396,6 +1431,14 @@
         <input type="text" id="searchInp" class="search-box-inp" placeholder="Search Yono Rummy, Yono Games, Jaiho, 123 Rummy..." />
         <button type="button" class="search-clear-btn" id="clearInpBtn">Clear</button>
       </div>
+
+      <!-- Top Search Results Block (Shows right at the top when searching) -->
+      <section class="box-card search-top-box fade-card" id="searchTopBox" style="display:none;">
+        <div class="box-head">
+          <div class="box-title">Search Results <span class="num-pill" id="searchTopCount">0</span></div>
+        </div>
+        <div class="row-of-3" id="searchTopGrid"></div>
+      </section>
 
       <!-- HOME VIEW -->
       <div id="viewHome">
@@ -1453,13 +1496,13 @@
         </section>
       </div>
 
-      <!-- ALL APPS VIEW (Direct Download on Download button click) -->
+      <!-- ALL APPS VIEW (3 Per Line Jaiho-Style Dark Cards + Direct Download) -->
       <div id="viewAllApps" style="display:none;">
         <section class="box-card all-apps-style fade-card">
           <div class="box-head">
-            <div class="box-title">All Apps (Direct Download) <span class="num-pill" id="allGridCount">0</span></div>
+            <div class="box-title">All Apps (3 Per Line • Direct Download) <span class="num-pill" id="allGridCount">0</span></div>
           </div>
-          <div class="row-of-4" id="allAppsRow4"></div>
+          <div class="row-of-3" id="allAppsRow3"></div>
         </section>
       </div>
 
@@ -1652,26 +1695,26 @@
       { name: "YONO VIP", series: "mega", bonus: "Sign Up Bonus ₹50-999+", minWd: "Min. Withdrawal ₹100", downloads: "64 Lakh+", rating: "4.8★", url: "https://yonovipga.me/?code=3CRS7EVCQ9Q&t=1795714623", logo: "yono-vip.jpg", desc: "Featured VIP Yono pick in EARNOY's top bonus row with fast menus and smooth mobile performance." },
 
       // Rummy Series
-      { name: "RUMMY 888", series: "rummy", bonus: "Sign Up Bonus ₹25-220", minWd: "Min. Withdrawal ₹100", downloads: "42 Lakh+", rating: "4.7★", url: "https://rummy888vip50.com/?code=7WTB45Y48G4&t=1795713798", logo: "rummy-888.jpg" },
-      { name: "RUMBLE RUMMY", series: "rummy", bonus: "Sign Up Bonus ₹20-190", minWd: "Min. Withdrawal ₹100", downloads: "920K+", rating: "4.6★", url: "https://www.rumblerummy444.net/?code=UC043EQVT97&t=1795714804", logo: "rumble-rummy.jpg" },
-      { name: "RUMMY ZIP", series: "rummy", bonus: "Sign Up Bonus ₹10-140", minWd: "Min. Withdrawal ₹100", downloads: "185K+", rating: "4.4★", url: "https://rummyzip9.com/?code=AMJK6WRE&t=1795714920", logo: "rummy-zip.jpg" },
-      { name: "WIN RUMMT", series: "rummy", bonus: "Sign Up Bonus ₹15-191", minWd: "Min. Withdrawal ₹100", downloads: "110 Million+", rating: "4.9★", url: "https://www.winrummy39.com/?code=8JT35X58VL9&t=1795715707", logo: "win-rummy.jpg" },
-      { name: "ABC RUMMY", series: "rummy", bonus: "Sign Up Bonus ₹30-220", minWd: "Min. Withdrawal ₹100", downloads: "540K+", rating: "4.5★", url: "https://www.abcrummy4.com/?code=75CG49U9G8C&t=1795774853", logo: "abc-rummy.jpg" },
-      { name: "MONEY RUMMY", series: "rummy", bonus: "Sign Up Bonus ₹35-280", minWd: "Min. Withdrawal ₹100", downloads: "68 Lakh+", rating: "4.8★", url: "https://moneyrummyk.com/?code=T1XHHJZXMB5&t=1795775385", logo: "money-rummy.jpg" },
-      { name: "JOY RUMMY", series: "rummy", bonus: "Sign Up Bonus ₹30-240", minWd: "Min. Withdrawal ₹100", downloads: "390K+", rating: "4.6★", url: "https://www.joyrummy9.com/?code=J5KPYT1WWTP&t=1795775731", logo: "joy-rummy.jpg" },
-      { name: "RUMMY LUDO", series: "rummy", bonus: "Sign Up Bonus ₹20-150", minWd: "Min. Withdrawal ₹100", downloads: "2.3 Lakh+", rating: "4.5★", url: "https://rummyludo6.download/?code=UWPAPKN791A&t=1795777114", logo: "rummy-ludo.jpg" },
-      { name: "BOSS RUMMY", series: "rummy", bonus: "Sign Up Bonus ₹25-220", minWd: "Min. Withdrawal ₹100", downloads: "770K+", rating: "4.7★", url: "https://www.bossrummyll.com/?code=9HFRJEQJVRW&t=1795902781", logo: "boss-rummy.jpg" },
-      { name: "HI RUMMY", series: "rummy", bonus: "Sign Up Bonus ₹15-190", minWd: "Min. Withdrawal ₹100", downloads: "19 Lakh+", rating: "4.6★", url: "https://joinhirummy.cc/?code=RX38SEXW5F9&t=1795903229", logo: "hi-rummy.jpg" },
-      { name: "LOVE RUMMY", series: "rummy", bonus: "Sign Up Bonus ₹20-200", minWd: "Min. Withdrawal ₹100", downloads: "260K+", rating: "4.4★", url: "https://www.loverummy1.com/?code=AFCJ4EA8WYN&t=1795903276", logo: "love-rummy.jpg" },
-      { name: "RUMMY 91", series: "rummy", bonus: "Sign Up Bonus ₹20-200", minWd: "Min. Withdrawal ₹100", downloads: "55 Lakh+", rating: "4.7★", url: "https://www.crummy91.com/?code=4KT9W1FTL2R&t=1795904909", logo: "rummy-91.jpg" },
-      { name: "IND RUMMY", series: "rummy", bonus: "Sign Up Bonus ₹15-180", minWd: "Min. Withdrawal ₹100", downloads: "880K+", rating: "4.6★", url: "https://p-pg.com/?code=2BAWWLRFQZW&t=1795905259", logo: "ind-rummy.jpg" },
-      { name: "INR RUMMY", series: "rummy", bonus: "Sign Up Bonus ₹20-200", minWd: "Min. Withdrawal ₹100", downloads: "340K+", rating: "4.5★", url: "https://inrrummy.id/?code=JMQFMX95KTV&t=1795905556", logo: "inr-rummy.jpg" },
-      { name: "OK RUMMY", series: "rummy", bonus: "Sign Up Bonus ₹20-210", minWd: "Min. Withdrawal ₹100", downloads: "1.8 Lakh+", rating: "4.6★", url: "https://www.okrummy46.com/?code=H2GJ7LBC4Z5&t=1795905679", logo: "ok-rummy.jpg" },
-      { name: "CASH RUMMY", series: "rummy", bonus: "Sign Up Bonus ₹15-199", minWd: "Min. Withdrawal ₹100", downloads: "95 Million+", rating: "4.8★", url: "https://www.cashrummy77.com/?code=M3JJLC9S&t=1795907182", logo: "cash-rummy.jpg" },
-      { name: "MAX RUMMY", series: "rummy", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", downloads: "490K+", rating: "4.7★", url: "https://www.maxrummy88.com/?code=QUMTK2Q7RVH&t=1795908237", logo: "max-rummy.jpg" },
-      { name: "GAME RUMMY", series: "rummy", bonus: "Sign Up Bonus ₹15-170", minWd: "Min. Withdrawal ₹100", downloads: "125K+", rating: "4.4★", url: "https://t.me/earnoy", logo: "game-rummy.jpg" },
-      { name: "GOGO RUMMY", series: "rummy", bonus: "Sign Up Bonus ₹20-200", minWd: "Min. Withdrawal ₹100", downloads: "610K+", rating: "4.6★", url: "https://t.me/earnoy", logo: "gogo-rummy.jpg" },
-      { name: "GOLD RUMMY", series: "rummy", bonus: "Sign Up Bonus ₹30-250", minWd: "Min. Withdrawal ₹100", downloads: "37 Lakh+", rating: "4.8★", url: "https://t.me/earnoy", logo: "gold-rummy.jpg" },
+      { name: "RUMMY 888", series: "rummy", bonus: "Sign Up Bonus ₹25-220", minWd: "Min. Withdrawal ₹100", downloads: "42 Lakh+", rating: "4.7★", url: "https://rummy888vip50.com/?code=7WTB45Y48G4&t=1795713798", logo: "rummy-888.jpg", desc: "Smooth rummy lineup with fast tables, clear lobby menus, and regular daily events." },
+      { name: "RUMBLE RUMMY", series: "rummy", bonus: "Sign Up Bonus ₹20-190", minWd: "Min. Withdrawal ₹100", downloads: "920K+", rating: "4.6★", url: "https://www.rumblerummy444.net/?code=UC043EQVT97&t=1795714804", logo: "rumble-rummy.jpg", desc: "Responsive rummy rooms designed for quick transitions and clean mobile touch play." },
+      { name: "RUMMY ZIP", series: "rummy", bonus: "Sign Up Bonus ₹10-140", minWd: "Min. Withdrawal ₹100", downloads: "185K+", rating: "4.4★", url: "https://rummyzip9.com/?code=AMJK6WRE&t=1795714920", logo: "rummy-zip.jpg", desc: "Lightweight rummy app with quick table entry and easy wallet navigation." },
+      { name: "WIN RUMMT", series: "rummy", bonus: "Sign Up Bonus ₹15-191", minWd: "Min. Withdrawal ₹100", downloads: "110 Million+", rating: "4.9★", url: "https://www.winrummy39.com/?code=8JT35X58VL9&t=1795715707", logo: "win-rummy.jpg", desc: "Popular rummy edition featuring fast rooms, simple controls, and regular bonus events." },
+      { name: "ABC RUMMY", series: "rummy", bonus: "Sign Up Bonus ₹30-220", minWd: "Min. Withdrawal ₹100", downloads: "540K+", rating: "4.5★", url: "https://www.abcrummy4.com/?code=75CG49U9G8C&t=1795774853", logo: "abc-rummy.jpg", desc: "Beginner-friendly rummy interface with crisp card layout and quick switching." },
+      { name: "MONEY RUMMY", series: "rummy", bonus: "Sign Up Bonus ₹35-280", minWd: "Min. Withdrawal ₹100", downloads: "68 Lakh+", rating: "4.8★", url: "https://moneyrummyk.com/?code=T1XHHJZXMB5&t=1795775385", logo: "money-rummy.jpg", desc: "High-activity rummy tables with smooth UI and fast mobile loading." },
+      { name: "JOY RUMMY", series: "rummy", bonus: "Sign Up Bonus ₹30-240", minWd: "Min. Withdrawal ₹100", downloads: "390K+", rating: "4.6★", url: "https://www.joyrummy9.com/?code=J5KPYT1WWTP&t=1795775731", logo: "joy-rummy.jpg", desc: "Clean rummy lobby with quick game start and everyday bonus alerts." },
+      { name: "RUMMY LUDO", series: "rummy", bonus: "Sign Up Bonus ₹20-150", minWd: "Min. Withdrawal ₹100", downloads: "2.3 Lakh+", rating: "4.5★", url: "https://rummyludo6.download/?code=UWPAPKN791A&t=1795777114", logo: "rummy-ludo.jpg", desc: "Combo rummy & ludo style lobby with easy controls and fast round flow." },
+      { name: "BOSS RUMMY", series: "rummy", bonus: "Sign Up Bonus ₹25-220", minWd: "Min. Withdrawal ₹100", downloads: "770K+", rating: "4.7★", url: "https://www.bossrummyll.com/?code=9HFRJEQJVRW&t=1795902781", logo: "boss-rummy.jpg", desc: "Classic rummy experience with structured tables and responsive controls." },
+      { name: "HI RUMMY", series: "rummy", bonus: "Sign Up Bonus ₹15-190", minWd: "Min. Withdrawal ₹100", downloads: "19 Lakh+", rating: "4.6★", url: "https://joinhirummy.cc/?code=RX38SEXW5F9&t=1795903229", logo: "hi-rummy.jpg", desc: "Quick-loading rummy app with clean menus and regular bonus perks." },
+      { name: "LOVE RUMMY", series: "rummy", bonus: "Sign Up Bonus ₹20-200", minWd: "Min. Withdrawal ₹100", downloads: "260K+", rating: "4.4★", url: "https://www.loverummy1.com/?code=AFCJ4EA8WYN&t=1795903276", logo: "love-rummy.jpg", desc: "Smooth mobile rummy tables with simple layout and quick entry." },
+      { name: "RUMMY 91", series: "rummy", bonus: "Sign Up Bonus ₹20-200", minWd: "Min. Withdrawal ₹100", downloads: "55 Lakh+", rating: "4.7★", url: "https://www.crummy91.com/?code=4KT9W1FTL2R&t=1795904909", logo: "rummy-91.jpg", desc: "Fast rummy tables with steady performance and easy lobby access." },
+      { name: "IND RUMMY", series: "rummy", bonus: "Sign Up Bonus ₹15-180", minWd: "Min. Withdrawal ₹100", downloads: "880K+", rating: "4.6★", url: "https://p-pg.com/?code=2BAWWLRFQZW&t=1795905259", logo: "ind-rummy.jpg", desc: "Indian rummy edition featuring clean visuals and quick table transitions." },
+      { name: "INR RUMMY", series: "rummy", bonus: "Sign Up Bonus ₹20-200", minWd: "Min. Withdrawal ₹100", downloads: "340K+", rating: "4.5★", url: "https://inrrummy.id/?code=JMQFMX95KTV&t=1795905556", logo: "inr-rummy.jpg", desc: "Compact rummy app with straightforward menus and smooth touch response." },
+      { name: "OK RUMMY", series: "rummy", bonus: "Sign Up Bonus ₹20-210", minWd: "Min. Withdrawal ₹100", downloads: "1.8 Lakh+", rating: "4.6★", url: "https://www.okrummy46.com/?code=H2GJ7LBC4Z5&t=1795905679", logo: "ok-rummy.jpg", desc: "Quick rummy tables with neat layout and regular bonus milestones." },
+      { name: "CASH RUMMY", series: "rummy", bonus: "Sign Up Bonus ₹15-199", minWd: "Min. Withdrawal ₹100", downloads: "95 Million+", rating: "4.8★", url: "https://www.cashrummy77.com/?code=M3JJLC9S&t=1795907182", logo: "cash-rummy.jpg", desc: "High-reach rummy platform with smooth gameplay and fast lobby switching." },
+      { name: "MAX RUMMY", series: "rummy", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", downloads: "490K+", rating: "4.7★", url: "https://www.maxrummy88.com/?code=QUMTK2Q7RVH&t=1795908237", logo: "max-rummy.jpg", desc: "Crisp rummy lobby with responsive controls and daily bonus perks." },
+      { name: "GAME RUMMY", series: "rummy", bonus: "Sign Up Bonus ₹15-170", minWd: "Min. Withdrawal ₹100", downloads: "125K+", rating: "4.4★", url: "https://t.me/earnoy", logo: "game-rummy.jpg", desc: "Simple rummy rooms with easy navigation and regular updates." },
+      { name: "GOGO RUMMY", series: "rummy", bonus: "Sign Up Bonus ₹20-200", minWd: "Min. Withdrawal ₹100", downloads: "610K+", rating: "4.6★", url: "https://t.me/earnoy", logo: "gogo-rummy.jpg", desc: "Fast-paced rummy app built for quick rounds and clean mobile play." },
+      { name: "GOLD RUMMY", series: "rummy", bonus: "Sign Up Bonus ₹30-250", minWd: "Min. Withdrawal ₹100", downloads: "37 Lakh+", rating: "4.8★", url: "https://t.me/earnoy", logo: "gold-rummy.jpg", desc: "Gold-themed rummy lobby with smooth menus and frequent bonus events." },
 
       // Jaiho Series (All 6 in Uniform 2 Per Line Cards)
       { name: "JAIHO WIN", series: "jaiho", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", downloads: "75 Lakh+", rating: "4.8★", url: "https://www.jaihowin12.com/?code=1XNMA3RTXLW&t=1795903068", logo: "jaiho-win.jpg", desc: "Jaiho Win edition with quick rooms, daily check-ins, and smooth mobile speed." },
@@ -1682,33 +1725,33 @@
       { name: "JAIHO ARCADE", series: "jaiho", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", downloads: "120 Million+", rating: "4.9★", url: "https://jaihoreferral10.com/?code=AZDHH786EPP&t=1795903750", logo: "jaiho-arcade.jpg", desc: "Jaiho Arcade edition with vibrant rooms, smooth animations, and quick controls." },
 
       // Yono, Spin & Slots Series
-      { name: "YONO 777", series: "other", bonus: "Sign Up Bonus ₹20-250", minWd: "Min. Withdrawal ₹100", downloads: "130 Million+", rating: "4.9★", url: "https://yono777spins.net/?code=F9MFU9C9BYZ&t=1795714120", logo: "yono-777.jpg" },
-      { name: "YONO ARCADE", series: "other", bonus: "Sign Up Bonus ₹20-250", minWd: "Min. Withdrawal ₹100", downloads: "78 Lakh+", rating: "4.8★", url: "https://uonoreferral5.com/?code=96LCHE4KUHA&t=1795906922", logo: "yono-arcade.jpg" },
-      { name: "YONO SLOTS", series: "other", bonus: "Sign Up Bonus ₹20-250", minWd: "Min. Withdrawal ₹100", downloads: "105 Million+", rating: "4.9★", url: "https://t.me/earnoy", logo: "yono-slots.jpg" },
-      { name: "SPIN 777", series: "other", bonus: "Sign Up Bonus ₹10-150", minWd: "Min. Withdrawal ₹100", downloads: "2.8 Lakh+", rating: "4.6★", url: "https://spin777ff.com/?code=7V9BLFF7ZT6&t=1795713500", logo: "spin-777.jpg" },
-      { name: "SPIN GOLD", series: "other", bonus: "Sign Up Bonus ₹15-180", minWd: "Min. Withdrawal ₹100", downloads: "510K+", rating: "4.5★", url: "https://spingoldv.com/?code=HLT46KS8X1P&t=1795714301", logo: "spin-gold.jpg" },
-      { name: "JEET SPIN", series: "other", bonus: "Sign Up Bonus ₹20-210", minWd: "Min. Withdrawal ₹100", downloads: "440K+", rating: "4.6★", url: "https://www.jeetspin17.com/?code=SYHQ1BC5J45&t=1795715873", logo: "jeet-spin.jpg" },
-      { name: "SPIN CRUSH", series: "other", bonus: "Sign Up Bonus ₹10-199", minWd: "Min. Withdrawal ₹100", downloads: "730K+", rating: "4.7★", url: "https://bsiusagakaao.2sosbfgsnaosle02.com/?code=PYSJDX956FP&t=1795818974", logo: "spin-crush.jpg" },
-      { name: "SPIN 101", series: "other", bonus: "Sign Up Bonus ₹10-101", minWd: "Min. Withdrawal ₹100", downloads: "1.9 Lakh+", rating: "4.5★", url: "https://101-spin.com/?code=P4CHVSJRF4E&t=1795752945", logo: "spin-101.jpg" },
-      { name: "SPIN WINNER", series: "other", bonus: "Sign Up Bonus ₹25-240", minWd: "Min. Withdrawal ₹100", downloads: "1.6 Lakh+", rating: "4.5★", url: "https://asspinwinner.com/?code=SDNDA1J4RJ6&t=1795906781", logo: "spin-winner.jpg" },
-      { name: "YES SPIN", series: "other", bonus: "Sign Up Bonus ₹10-160", minWd: "Min. Withdrawal ₹100", downloads: "145K+", rating: "4.4★", url: "https://t.me/earnoy", logo: "yes-spin.jpg" },
-      { name: "567 SLOTS", series: "other", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", downloads: "48 Lakh+", rating: "4.8★", url: "https://join567slots.cc/?code=4NY9XBL6P2Z&t=1795775070", logo: "567-slots.jpg" },
-      { name: "SAGA SLOTS", series: "other", bonus: "Sign Up Bonus ₹10-149", minWd: "Min. Withdrawal ₹100", downloads: "160K+", rating: "4.4★", url: "https://www.sagaslots22.com/?code=41LRC82D1NN&t=1795744759", logo: "saga-slots.jpg" },
-      { name: "SHARE SLOTS", series: "other", bonus: "Sign Up Bonus ₹15-185", minWd: "Min. Withdrawal ₹100", downloads: "245K+", rating: "4.5★", url: "https://share0044.com/?code=YAZBA4CLL9G&t=1795776496", logo: "share-slots.jpg" },
-      { name: "SLOTS SPIN", series: "other", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", downloads: "530K+", rating: "4.6★", url: "https://slotsspinp.com/?code=XJBMKBHGLLX&t=1795907506", logo: "slots-spin.jpg" },
-      { name: "SLOT WINNER", series: "other", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", downloads: "410K+", rating: "4.6★", url: "https://slotswinnerv.com/?code=K4EVZB2NYLZ&t=1795905769", logo: "slots-winner.jpg" },
-      { name: "IND SLOTS", series: "other", bonus: "Sign Up Bonus ₹20-230", minWd: "Min. Withdrawal ₹100", downloads: "350K+", rating: "4.5★", url: "https://t.me/earnoy", logo: "ind-slots.jpg" },
-      { name: "101Z", series: "other", bonus: "Sign Up Bonus ₹10-120", minWd: "Min. Withdrawal ₹100", downloads: "215K+", rating: "4.4★", url: "https://101z11.com/?code=398CK5TX75E&t=1795714387", logo: "101z.jpg" },
-      { name: "MAHA GAMES", series: "other", bonus: "Sign Up Bonus ₹40-300", minWd: "Min. Withdrawal ₹100", downloads: "950K+", rating: "4.7★", url: "https://mahagames-52.com/?code=J24ZXG52D6H&t=1795775281", logo: "maha-games.jpg" },
-      { name: "BINGO 101", series: "other", bonus: "Sign Up Bonus ₹10-160", minWd: "Min. Withdrawal ₹100", downloads: "310K+", rating: "4.6★", url: "https://bingoo101.help/?code=3WFPGCG5UQT&t=1795775543", logo: "bingo-101.jpg" },
-      { name: "YN 777", series: "other", bonus: "Sign Up Bonus ₹45-299", minWd: "Min. Withdrawal ₹100", downloads: "115 Million+", rating: "4.9★", url: "https://www.yn077.com/?code=4SWBKP728KQ&t=1795775979", logo: "yn777.jpg" },
-      { name: "MBM BET", series: "other", bonus: "Sign Up Bonus ₹25-200", minWd: "Min. Withdrawal ₹100", downloads: "820K+", rating: "4.7★", url: "https://www.mbmbet9.com/?code=g9hQUFMWWYP&t=1795776321", logo: "mbm-bet.jpg" },
-      { name: "NETA VIP", series: "other", bonus: "Sign Up Bonus ₹50-320", minWd: "Min. Withdrawal ₹100", downloads: "52 Lakh+", rating: "4.8★", url: "https://neta7.vip/?code=DR0HU9LSKHP&t=1795776650", logo: "neta-vip.jpg" },
-      { name: "CLUB INR", series: "other", bonus: "Sign Up Bonus ₹20-230", minWd: "Min. Withdrawal ₹100", downloads: "380K+", rating: "4.6★", url: "https://clubinrvip1.vip/?code=9VC5TDHHWXG&t=1795902117", logo: "club-inr.jpg" },
-      { name: "HINDI 777", series: "other", bonus: "Sign Up Bonus ₹20-250", minWd: "Min. Withdrawal ₹100", downloads: "670K+", rating: "4.7★", url: "https://www.hindi777agent4.com/?code=7LFULFZU53W&t=1795903018", logo: "hindi-777.jpg" },
-      { name: "DHAN GAME", series: "other", bonus: "Sign Up Bonus ₹30-260", minWd: "Min. Withdrawal ₹100", downloads: "29 Lakh+", rating: "4.8★", url: "https://www.dhangameaccount.com/?code=L2VJT9CV1T6&t=1795903420", logo: "dhan-game.jpg" },
-      { name: "789 JACKPOT", series: "other", bonus: "Sign Up Bonus ₹35-290", minWd: "Min. Withdrawal ₹100", downloads: "890K+", rating: "4.7★", url: "https://join789jackpots.cc/?code=S3M7WPLCMBA&t=1795904747", logo: "789-jackpot.jpg" },
-      { name: "IND CLUB", series: "other", bonus: "Sign Up Bonus ₹30-260", minWd: "Min. Withdrawal ₹100", downloads: "980K+", rating: "4.7★", url: "https://indclubhhh.com/?code=W23FHMKEC5G&t=1795907937", logo: "ind-club.jpg" }
+      { name: "YONO 777", series: "other", bonus: "Sign Up Bonus ₹20-250", minWd: "Min. Withdrawal ₹100", downloads: "130 Million+", rating: "4.9★", url: "https://yono777spins.net/?code=F9MFU9C9BYZ&t=1795714120", logo: "yono-777.jpg", desc: "High-popularity Yono 777 edition with fast menus and smooth mobile play." },
+      { name: "YONO ARCADE", series: "other", bonus: "Sign Up Bonus ₹20-250", minWd: "Min. Withdrawal ₹100", downloads: "78 Lakh+", rating: "4.8★", url: "https://uonoreferral5.com/?code=96LCHE4KUHA&t=1795906922", logo: "yono-arcade.jpg", desc: "Arcade-style Yono lobby with quick switching and responsive touch controls." },
+      { name: "YONO SLOTS", series: "other", bonus: "Sign Up Bonus ₹20-250", minWd: "Min. Withdrawal ₹100", downloads: "105 Million+", rating: "4.9★", url: "https://t.me/earnoy", logo: "yono-slots.jpg", desc: "Yono Slots edition with clean animations and quick-start mobile interface." },
+      { name: "SPIN 777", series: "other", bonus: "Sign Up Bonus ₹10-150", minWd: "Min. Withdrawal ₹100", downloads: "2.8 Lakh+", rating: "4.6★", url: "https://spin777ff.com/?code=7V9BLFF7ZT6&t=1795713500", logo: "spin-777.jpg", desc: "Lightweight spin lobby with easy controls and regular bonus drops." },
+      { name: "SPIN GOLD", series: "other", bonus: "Sign Up Bonus ₹15-180", minWd: "Min. Withdrawal ₹100", downloads: "510K+", rating: "4.5★", url: "https://spingoldv.com/?code=HLT46KS8X1P&t=1795714301", logo: "spin-gold.jpg", desc: "Gold spin edition with crisp buttons and smooth mobile transitions." },
+      { name: "JEET SPIN", series: "other", bonus: "Sign Up Bonus ₹20-210", minWd: "Min. Withdrawal ₹100", downloads: "440K+", rating: "4.6★", url: "https://www.jeetspin17.com/?code=SYHQ1BC5J45&t=1795715873", logo: "jeet-spin.jpg", desc: "Fast spin app with clean layout and quick lobby access." },
+      { name: "SPIN CRUSH", series: "other", bonus: "Sign Up Bonus ₹10-199", minWd: "Min. Withdrawal ₹100", downloads: "730K+", rating: "4.7★", url: "https://bsiusagakaao.2sosbfgsnaosle02.com/?code=PYSJDX956FP&t=1795818974", logo: "spin-crush.jpg", desc: "Responsive spin edition with smooth rounds and simple wallet view." },
+      { name: "SPIN 101", series: "other", bonus: "Sign Up Bonus ₹10-101", minWd: "Min. Withdrawal ₹100", downloads: "1.9 Lakh+", rating: "4.5★", url: "https://101-spin.com/?code=P4CHVSJRF4E&t=1795752945", logo: "spin-101.jpg", desc: "Compact spin lobby built for quick taps and smooth performance." },
+      { name: "SPIN WINNER", series: "other", bonus: "Sign Up Bonus ₹25-240", minWd: "Min. Withdrawal ₹100", downloads: "1.6 Lakh+", rating: "4.5★", url: "https://asspinwinner.com/?code=SDNDA1J4RJ6&t=1795906781", logo: "spin-winner.jpg", desc: "Simple spin layout with quick transitions and clear bonus range." },
+      { name: "YES SPIN", series: "other", bonus: "Sign Up Bonus ₹10-160", minWd: "Min. Withdrawal ₹100", downloads: "145K+", rating: "4.4★", url: "https://t.me/earnoy", logo: "yes-spin.jpg", desc: "Easy spin interface with lightweight loading on mobile devices." },
+      { name: "567 SLOTS", series: "other", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", downloads: "48 Lakh+", rating: "4.8★", url: "https://join567slots.cc/?code=4NY9XBL6P2Z&t=1795775070", logo: "567-slots.jpg", desc: "Popular 567 slots edition featuring smooth reels and quick navigation." },
+      { name: "SAGA SLOTS", series: "other", bonus: "Sign Up Bonus ₹10-149", minWd: "Min. Withdrawal ₹100", downloads: "160K+", rating: "4.4★", url: "https://www.sagaslots22.com/?code=41LRC82D1NN&t=1795744759", logo: "saga-slots.jpg", desc: "Clean slots app with fast start and simple mobile controls." },
+      { name: "SHARE SLOTS", series: "other", bonus: "Sign Up Bonus ₹15-185", minWd: "Min. Withdrawal ₹100", downloads: "245K+", rating: "4.5★", url: "https://share0044.com/?code=YAZBA4CLL9G&t=1795776496", logo: "share-slots.jpg", desc: "Smooth slots lobby with clear menus and everyday bonus updates." },
+      { name: "SLOTS SPIN", series: "other", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", downloads: "530K+", rating: "4.6★", url: "https://slotsspinp.com/?code=XJBMKBHGLLX&t=1795907506", logo: "slots-spin.jpg", desc: "Combined slots & spin lobby with fast response and clean UI." },
+      { name: "SLOT WINNER", series: "other", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", downloads: "410K+", rating: "4.6★", url: "https://slotswinnerv.com/?code=K4EVZB2NYLZ&t=1795905769", logo: "slots-winner.jpg", desc: "Responsive slots lobby with quick switching and clear stats." },
+      { name: "IND SLOTS", series: "other", bonus: "Sign Up Bonus ₹20-230", minWd: "Min. Withdrawal ₹100", downloads: "350K+", rating: "4.5★", url: "https://t.me/earnoy", logo: "ind-slots.jpg", desc: "Lightweight slots app with easy navigation and regular updates." },
+      { name: "101Z", series: "other", bonus: "Sign Up Bonus ₹10-120", minWd: "Min. Withdrawal ₹100", downloads: "215K+", rating: "4.4★", url: "https://101z11.com/?code=398CK5TX75E&t=1795714387", logo: "101z.jpg", desc: "Fast-loading lobby with clean controls and simple layout." },
+      { name: "MAHA GAMES", series: "other", bonus: "Sign Up Bonus ₹40-300", minWd: "Min. Withdrawal ₹100", downloads: "950K+", rating: "4.7★", url: "https://mahagames-52.com/?code=J24ZXG52D6H&t=1795775281", logo: "maha-games.jpg", desc: "Multi-mode game hub with smooth UI and regular bonus events." },
+      { name: "BINGO 101", series: "other", bonus: "Sign Up Bonus ₹10-160", minWd: "Min. Withdrawal ₹100", downloads: "310K+", rating: "4.6★", url: "https://bingoo101.help/?code=3WFPGCG5UQT&t=1795775543", logo: "bingo-101.jpg", desc: "Quick bingo & number lobby with crisp visuals and easy play." },
+      { name: "YN 777", series: "other", bonus: "Sign Up Bonus ₹45-299", minWd: "Min. Withdrawal ₹100", downloads: "115 Million+", rating: "4.9★", url: "https://www.yn077.com/?code=4SWBKP728KQ&t=1795775979", logo: "yn777.jpg", desc: "High-reach YN 777 edition with fast performance and smooth lobby." },
+      { name: "MBM BET", series: "other", bonus: "Sign Up Bonus ₹25-200", minWd: "Min. Withdrawal ₹100", downloads: "820K+", rating: "4.7★", url: "https://www.mbmbet9.com/?code=g9hQUFMWWYP&t=1795776321", logo: "mbm-bet.jpg", desc: "Clean interface with quick lobby access and regular bonus updates." },
+      { name: "NETA VIP", series: "other", bonus: "Sign Up Bonus ₹50-320", minWd: "Min. Withdrawal ₹100", downloads: "52 Lakh+", rating: "4.8★", url: "https://neta7.vip/?code=DR0HU9LSKHP&t=1795776650", logo: "neta-vip.jpg", desc: "VIP-styled lobby with fast menus and smooth mobile response." },
+      { name: "CLUB INR", series: "other", bonus: "Sign Up Bonus ₹20-230", minWd: "Min. Withdrawal ₹100", downloads: "380K+", rating: "4.6★", url: "https://clubinrvip1.vip/?code=9VC5TDHHWXG&t=1795902117", logo: "club-inr.jpg", desc: "Club lobby with clean navigation and steady mobile performance." },
+      { name: "HINDI 777", series: "other", bonus: "Sign Up Bonus ₹20-250", minWd: "Min. Withdrawal ₹100", downloads: "670K+", rating: "4.7★", url: "https://www.hindi777agent4.com/?code=7LFULFZU53W&t=1795903018", logo: "hindi-777.jpg", desc: "Easy-to-follow lobby with quick start and regular bonus perks." },
+      { name: "DHAN GAME", series: "other", bonus: "Sign Up Bonus ₹30-260", minWd: "Min. Withdrawal ₹100", downloads: "29 Lakh+", rating: "4.8★", url: "https://www.dhangameaccount.com/?code=L2VJT9CV1T6&t=1795903420", logo: "dhan-game.jpg", desc: "Smooth mobile game hub with clear menus and fast switching." },
+      { name: "789 JACKPOT", series: "other", bonus: "Sign Up Bonus ₹35-290", minWd: "Min. Withdrawal ₹100", downloads: "890K+", rating: "4.7★", url: "https://join789jackpots.cc/?code=S3M7WPLCMBA&t=1795904747", logo: "789-jackpot.jpg", desc: "Fast-loading lobby with clean controls and regular event alerts." },
+      { name: "IND CLUB", series: "other", bonus: "Sign Up Bonus ₹30-260", minWd: "Min. Withdrawal ₹100", downloads: "980K+", rating: "4.7★", url: "https://indclubhhh.com/?code=W23FHMKEC5G&t=1795907937", logo: "ind-club.jpg", desc: "Responsive mobile club lobby with quick start and clear stats." }
     ];
 
     const PALETTES = [
@@ -1727,6 +1770,17 @@
     let selectedGameName = "";
     let subViewOpen = false;
     let ignoringPopState = false;
+    let savedScrollY = 0;
+
+    function restoreSavedScrollExact() {
+      const targetY = savedScrollY;
+      requestAnimationFrame(function () {
+        window.scrollTo({ top: targetY, left: 0, behavior: "instant" });
+        setTimeout(function () {
+          window.scrollTo({ top: targetY, left: 0, behavior: "instant" });
+        }, 40);
+      });
+    }
 
     function isSubViewVisible() {
       return document.getElementById("viewGameDetail").style.display === "block" ||
@@ -1734,15 +1788,16 @@
     }
 
     function pushSubViewHistory() {
+      savedScrollY = window.scrollY || window.pageYOffset || 0;
       if (!subViewOpen && window.history && typeof window.history.pushState === "function") {
         try {
-          window.history.pushState({ earnoySubView: true, tab: activeTab }, "");
+          window.history.pushState({ earnoySubView: true, tab: activeTab, scrollY: savedScrollY }, "");
           subViewOpen = true;
         } catch (e) {}
       }
     }
 
-    function hideSubViewsOnly(scrollTop) {
+    function hideSubViewsOnly(restorePos) {
       subViewOpen = false;
       document.getElementById("viewGameDetail").style.display = "none";
       document.getElementById("viewTelegramHub").style.display = "none";
@@ -1758,8 +1813,8 @@
       if (currentDock) currentDock.classList.add("active");
 
       renderDirectory();
-      if (scrollTop !== false) {
-        window.scrollTo({ top: 0, behavior: "smooth" });
+      if (restorePos !== false) {
+        restoreSavedScrollExact();
       }
     }
 
@@ -1783,10 +1838,13 @@
       }
     }
 
-    window.addEventListener("popstate", function () {
+    window.addEventListener("popstate", function (event) {
       if (ignoringPopState) {
         ignoringPopState = false;
         return;
+      }
+      if (event && event.state && typeof event.state.scrollY === "number") {
+        savedScrollY = event.state.scrollY;
       }
       if (isSubViewVisible()) {
         hideSubViewsOnly(true);
@@ -1946,7 +2004,7 @@
       const tgDock = document.getElementById("tab-telegram");
       if (tgDock) tgDock.classList.add("active");
 
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     }
 
     function openGameDetailPage(game, cardEl) {
@@ -1983,7 +2041,7 @@
       iconHost.innerHTML = "";
       iconHost.appendChild(buildThumb(game));
 
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     }
 
     function triggerSafeExternalLink(url) {
@@ -2224,6 +2282,22 @@
           (g.downloads || "").toLowerCase().includes(q);
       };
 
+      const matchedAll = q ? GAMES.filter(isMatch) : [];
+      const searchBox = document.getElementById("searchTopBox");
+      if (q) {
+        searchBox.style.display = "block";
+        document.getElementById("searchTopCount").textContent = String(matchedAll.length);
+        populateList(
+          "searchTopGrid",
+          matchedAll,
+          function (g) { return buildCompactNewCard(g, activeTab === "all"); },
+          'No matching game found for "' + q + '".',
+          true
+        );
+      } else {
+        searchBox.style.display = "none";
+      }
+
       const newRaw = GAMES.filter(function (g) { return g.series === "new"; });
       const megaRaw = GAMES.filter(function (g) { return g.series === "mega"; });
       const rummyRaw = GAMES.filter(function (g) { return g.series === "rummy"; });
@@ -2235,7 +2309,7 @@
       const rummyList = q ? rummyRaw.filter(isMatch) : rummyRaw;
       const jaihoList = q ? jaihoRaw.filter(isMatch) : jaihoRaw;
       const otherList = q ? otherRaw.filter(isMatch) : otherRaw;
-      const allList = q ? GAMES.filter(isMatch) : GAMES;
+      const allList = q ? matchedAll : GAMES;
 
       document.getElementById("homeNewCount").textContent = String(newList.length);
       document.getElementById("homeRummyCount").textContent = String(rummyList.length);
@@ -2262,8 +2336,8 @@
       populateList("homeOtherRow4", otherList.slice(0, 8), function (g) { return buildGridCard(g, false); }, "No matching Yono/Spin/Slots app.", true);
       populateList("homeOtherRow1", otherList.slice(8), function (g, i) { return buildSingleCard(g, i, false); }, "", false);
 
-      // All Apps (Direct download on Download button click)
-      populateList("allAppsRow4", allList, function (g) { return buildGridCard(g, true); }, 'No matching app found for "' + q + '".', true);
+      // All Apps (3 per line Jaiho-style dark cards + direct download)
+      populateList("allAppsRow3", allList, function (g) { return buildCompactNewCard(g, true); }, 'No matching app found for "' + q + '".', true);
 
       // New Yono Tab
       populateList("newOnlyRow2", newList, function (g) { return buildCompactNewCard(g, false); }, "No matching game in New Yono Games.", true);
@@ -2287,8 +2361,9 @@
       if (currentDock) currentDock.classList.add("active");
 
       renderDirectory();
-      if (scrollTop !== false) {
-        window.scrollTo({ top: 0, behavior: "smooth" });
+      if (scrollTop === true) {
+        savedScrollY = 0;
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
       }
     }
 
