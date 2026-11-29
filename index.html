@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
-  <title>ALL DIWA GAMES - EARNOY VIP Hub</title>
+  <title>ALL YONO GAMES - EARNOY VIP Hub</title>
   <style>
     :root {
       --bg-app: #050508;
@@ -1220,6 +1220,7 @@
       font-size: 12px;
       color: var(--ink-sub);
       line-height: 1.52;
+      white-space: pre-line;
     }
 
     .detail-warn-card {
@@ -1467,11 +1468,11 @@
   <header class="top-bar">
     <a href="#top" class="brand-link" id="topBrandBtn">
       <div class="brand-frame">
-        <img id="headerLogo" src="all-diwa.jpg" alt="ALL DIWA APP" />
-        <span class="brand-code" id="headerLogoFallback" style="display:none;">DIWA</span>
+        <img id="headerLogo" src="all-yono.jpg" alt="ALL YONO APP" />
+        <span class="brand-code" id="headerLogoFallback" style="display:none;">YONO</span>
       </div>
       <div class="brand-meta">
-        <h1>ALL DIWA GAMES</h1>
+        <h1 id="topBrandHeading">ALL YONO GAMES</h1>
         <span>BY EARNOY • EARN &amp; GROW</span>
       </div>
     </a>
@@ -1492,9 +1493,9 @@
 
       <!-- Hero Card -->
       <section class="hero-panel fade-card">
-        <div class="hero-tag">VERIFIED 2026 LIST • ALL DIWA HUB</div>
-        <h2>ALL DIWA GAMES</h2>
-        <p id="heroDesc">Complete All Diwa games list including Diwa Rich, Diwa Fun, Diwa Game, Diwa Wow, Diwa King, Diwa Rummy, Diwa Spin, Diwa Win, Diwa Top, Diwa Lucky, Diwa Ace, Diwa Slot, Diwa 777, Diwa Ok &amp; Diwa Bonus with full game details.</p>
+        <div class="hero-tag" id="heroTag">VERIFIED 2026 LIST • SERIES WISE HUB</div>
+        <h2 id="heroHeading">ALL YONO GAMES</h2>
+        <p id="heroDesc">Series-wise Rummy, Yono &amp; Jaiho apps with highest bonus picks (₹50-999+) right below New Games and direct All Apps downloads.</p>
         <button type="button" class="tg-banner-btn" id="openTgHubBanner">
           Explore EARNOY Telegram • Daily Free Code, Voucher &amp; Free Cash
         </button>
@@ -1581,13 +1582,20 @@
         </section>
       </div>
 
-      <!-- ALL DIWA VIEW (Replaces New Yono Tab) -->
+      <!-- ALL DIWA VIEW (Top 4 New Diwa Games + 3 Per Line Black Cards Below) -->
       <div id="viewAllDiwa" style="display:none;">
         <section class="box-card new-yono-box fade-card">
           <div class="box-head">
-            <div class="box-title">All Diwa Games <span class="num-pill" id="diwaOnlyCount">15</span></div>
+            <div class="box-title">New Diwa Games <span class="num-pill" id="diwaTopCount">4</span></div>
           </div>
-          <div class="row-of-2" id="diwaOnlyRow2"></div>
+          <div class="row-of-2" id="diwaTopRow2"></div>
+        </section>
+
+        <section class="box-card new-yono-box fade-card">
+          <div class="box-head">
+            <div class="box-title">More Diwa Games (3 Per Line) <span class="num-pill" id="diwaMoreCount">11</span></div>
+          </div>
+          <div class="row-of-3" id="diwaMoreRow3"></div>
         </section>
       </div>
 
@@ -1692,16 +1700,16 @@
     <footer class="site-foot">
       <div class="foot-brand">
         <div class="brand-frame" style="width:38px;height:38px;">
-          <img id="footLogo" src="all-diwa.jpg" alt="ALL DIWA APP" />
-          <span class="brand-code" id="footLogoFallback" style="display:none;font-size:11px;">DIWA</span>
+          <img id="footLogo" src="all-yono.jpg" alt="ALL YONO APP" />
+          <span class="brand-code" id="footLogoFallback" style="display:none;font-size:11px;">YONO</span>
         </div>
         <div>
-          <strong>EARNOY • ALL DIWA GAMES</strong>
+          <strong>EARNOY • ALL YONO GAMES</strong>
           <span>EARN • GROW • SERIES DIRECTORY</span>
         </div>
       </div>
       <p class="foot-summary">
-        Complete All Diwa games directory by EARNOY with full game details, Rummy, Yono &amp; Jaiho series, direct All Apps downloads, and Telegram free code/voucher info.
+        Series-wise Rummy, Yono, Jaiho &amp; All Diwa games directory by EARNOY with full game details, direct All Apps downloads, and Telegram free code/voucher info.
       </p>
       <div class="foot-links">
         <a href="#top" id="footLinkHome">Home</a>
@@ -1757,23 +1765,192 @@
   </nav>
 
   <script>
+    const DIWA_HIGHLIGHTS = "Modes: Jili Games, Slot Games, Rummy, Casino | High Winning | Instant Withdrawal | Minimum Withdrawal ₹100 | Minimum Deposit ₹10.";
+
     const GAMES = [
-      // All Diwa Games (15 Diwa Series Apps)
-      { name: "DIWA RICH", series: "diwa", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", downloads: "1.2 Lakh+", rating: "4.7★", url: "https://diwarichshare.xyz?pid=376437567&channel=2010701&pkg=com.diwarich701.app", logo: "diwa-rich.jpg", desc: "Diwa Rich game featuring smooth lobby controls, quick table switching, and clean mobile performance." },
-      { name: "DIWA FUN", series: "diwa", bonus: "Sign Up Bonus ₹20-220", minWd: "Min. Withdrawal ₹100", downloads: "950K+", rating: "4.6★", url: "https://diwafunshare.cyou?pid=417628049&channel=2010002&pkg=com.diwafunwhl.app", logo: "diwa-fun.jpg", desc: "Diwa Fun game built for fast rounds, lightweight navigation, and responsive touch play." },
-      { name: "DIWA GAME", series: "diwa", bonus: "Sign Up Bonus ₹25-240", minWd: "Min. Withdrawal ₹100", downloads: "1.8 Lakh+", rating: "4.7★", url: "https://diwagameshare.im?pid=377521469&channel=2010003&pkg=com.diwagamedlx.app", logo: "diwa-game.jpg", desc: "Diwa Game edition with clear menus, steady lobby speed, and easy mode selection." },
-      { name: "DIWA WOW", series: "diwa", bonus: "Sign Up Bonus ₹20-210", minWd: "Min. Withdrawal ₹100", downloads: "740K+", rating: "4.6★", url: "https://diwawowshare.info?pid=518238001&channel=2050001&pkg=com.diwawow.h5", logo: "diwa-wow.jpg", desc: "Diwa Wow game offering quick browser/mobile entry, bright visuals, and smooth transitions." },
-      { name: "DIWA KING", series: "diwa", bonus: "Sign Up Bonus ₹30-280", minWd: "Min. Withdrawal ₹100", downloads: "2.4 Lakh+", rating: "4.8★", url: "https://diwakingshare.app?pid=418698644&channel=2010002&pkg=com.diwaking0002.com", logo: "diwa-king.jpg", desc: "Diwa King game with structured lobby rooms, crisp layout, and fast mobile response." },
-      { name: "DIWA RUMMY", series: "diwa", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", downloads: "1.5 Lakh+", rating: "4.7★", url: "https://diwarummyshare.biz?pid=487616719&channel=2050001&pkg=com.diwarummy.h5", logo: "diwa-rummy.jpg", desc: "Diwa Rummy game combining classic rummy layout with quick table flow and simple controls." },
-      { name: "DIWA SPIN", series: "diwa", bonus: "Sign Up Bonus ₹15-199", minWd: "Min. Withdrawal ₹100", downloads: "680K+", rating: "4.6★", url: "https://diwaspinshare.vip?pid=435923749&channel=2050002&pkg=com.diwaspin002.h5", logo: "diwa-spin.jpg", desc: "Diwa Spin game featuring fast spin rounds, compact interface, and smooth mobile touch support." },
-      { name: "DIWA WIN", series: "diwa", bonus: "Sign Up Bonus ₹25-260", minWd: "Min. Withdrawal ₹100", downloads: "1.1 Lakh+", rating: "4.7★", url: "https://diwawinshare.org?pid=463968908&channel=2010002&pkg=com.diwawin002.app", logo: "diwa-win.jpg", desc: "Diwa Win game designed for quick game starts, clear stats, and reliable mobile performance." },
-      { name: "DIWA TOP", series: "diwa", bonus: "Sign Up Bonus ₹20-230", minWd: "Min. Withdrawal ₹100", downloads: "590K+", rating: "4.5★", url: "https://diwatopshare.games?pid=323822895&channel=2010002&pkg=com.diwatopwhl.app", logo: "diwa-top.jpg", desc: "Diwa Top game with clean navigation, quick lobby switching, and everyday bonus highlights." },
-      { name: "DIWA LUCKY", series: "diwa", bonus: "Sign Up Bonus ₹20-240", minWd: "Min. Withdrawal ₹100", downloads: "830K+", rating: "4.6★", url: "https://share1diwaluck.vip?pid=428438662&channel=2010002&pkg=com.diwalucky2.app", logo: "diwa-lucky.jpg", desc: "Diwa Lucky game offering smooth animations, simple menus, and fast mobile loading." },
-      { name: "DIWA ACE", series: "diwa", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", downloads: "610K+", rating: "4.6★", url: "https://diwaaceshare.top?pid=526643154&channel=2010003&pkg=com.diwaace003.app", logo: "diwa-ace.jpg", desc: "Diwa Ace game with crisp UI elements, quick room entry, and responsive controls." },
-      { name: "DIWA SLOT", series: "diwa", bonus: "Sign Up Bonus ₹20-220", minWd: "Min. Withdrawal ₹100", downloads: "770K+", rating: "4.6★", url: "https://sharediwaslots3.vip?pid=347410836&channel=2010002&pkg=com.diwaslotwhl.app", logo: "diwa-slot.jpg", desc: "Diwa Slot game featuring smooth reel visuals, lightweight loading, and easy controls." },
-      { name: "DIWA 777", series: "diwa", bonus: "Sign Up Bonus ₹30-299", minWd: "Min. Withdrawal ₹100", downloads: "2.1 Lakh+", rating: "4.8★", url: "https://sharediwa777.xyz?pid=493174101&channel=2010002&pkg=com.diwa777wh.com", logo: "diwa-777.jpg", desc: "Diwa 777 game with classic 777 theme, fast lobby response, and smooth mobile play." },
-      { name: "DIWA OK", series: "diwa", bonus: "Sign Up Bonus ₹15-190", minWd: "Min. Withdrawal ₹100", downloads: "520K+", rating: "4.5★", url: "https://diwaokshare.biz?pid=359639671&channel=2010001&pkg=com.diwaok.app", logo: "diwa-ok.jpg", desc: "Diwa Ok game built with a simple interface, quick table access, and steady mobile speed." },
-      { name: "DIWA BONUS", series: "diwa", bonus: "Sign Up Bonus ₹25-270", minWd: "Min. Withdrawal ₹100", downloads: "890K+", rating: "4.7★", url: "https://diwabonusshare.co?pid=455810688&channel=2010002&pkg=com.diwabonus002.com", logo: "diwa-bonus.jpg", desc: "Diwa Bonus game highlighting bonus events, smooth lobby transitions, and clean controls." },
+      // Top 4 New Diwa Games (DIWA RICH, DIWA WOW, DIWA ACE, DIWA LUCKY)
+      {
+        name: "DIWA RICH",
+        series: "diwa",
+        diwaTop: true,
+        bonus: "Sign Up Bonus ₹25-250",
+        minWd: "Min. Withdrawal ₹100",
+        downloads: "1.2 Lakh+",
+        rating: "4.7★",
+        url: "https://diwarichshare.xyz?pid=376437567&channel=2010701&pkg=com.diwarich701.app",
+        logo: "diwa-rich.jpg",
+        desc: "Diwa Rich ek fast aur smooth mobile gaming app hai jismein aapko Jili Games, Slot Games, Rummy aur Casino style modes ek hi jagah milte hain. Ismein quick round flow, responsive touch controls aur clean lobby experience diya gaya hai taaki naye aur purane dono users aaram se khel sakein. High Winning feel, Instant Withdrawal support, Minimum Withdrawal ₹100 aur Minimum Deposit ₹10 ke saath yeh ek complete all-in-one entertainment option hai."
+      },
+      {
+        name: "DIWA WOW",
+        series: "diwa",
+        diwaTop: true,
+        bonus: "Sign Up Bonus ₹20-210",
+        minWd: "Min. Withdrawal ₹100",
+        downloads: "740K+",
+        rating: "4.6★",
+        url: "https://diwawowshare.info?pid=518238001&channel=2050001&pkg=com.diwawow.h5",
+        logo: "diwa-wow.jpg",
+        desc: "Diwa Wow ek lightweight aur instant-start gaming app hai jo Jili Games, Slot Games, Rummy aur Casino pasand karne walon ke liye design kiya gaya hai. Iske bright visuals, fast loading aur simple menus ki wajah se kisi bhi game mode mein switch karna kaafi aasaan rehta hai. High Winning thrill, Instant Withdrawal feature, Minimum Withdrawal ₹100 aur Minimum Deposit ₹10 isko daily mobile timepass ke liye kaafi practical banate hain."
+      },
+      {
+        name: "DIWA ACE",
+        series: "diwa",
+        diwaTop: true,
+        bonus: "Sign Up Bonus ₹25-250",
+        minWd: "Min. Withdrawal ₹100",
+        downloads: "610K+",
+        rating: "4.6★",
+        url: "https://diwaaceshare.top?pid=526643154&channel=2010003&pkg=com.diwaace003.app",
+        logo: "diwa-ace.jpg",
+        desc: "Diwa Ace ek crisp aur structured mobile game hai jismein Jili Games, Slot Games, Rummy aur Casino formats ka smooth mix milta hai. Iska interface kaafi clean hai jisse tables, rooms aur wallet options turant samajh aate hain aur low-end phones par bhi lag-free chalta hai. High Winning excitement, Instant Withdrawal, Minimum Withdrawal ₹100 aur Minimum Deposit ₹10 ke saath yeh app smooth performance ke liye jaana jaata hai."
+      },
+      {
+        name: "DIWA LUCKY",
+        series: "diwa",
+        diwaTop: true,
+        bonus: "Sign Up Bonus ₹20-240",
+        minWd: "Min. Withdrawal ₹100",
+        downloads: "830K+",
+        rating: "4.6★",
+        url: "https://share1diwaluck.vip?pid=428438662&channel=2010002&pkg=com.diwalucky2.app",
+        logo: "diwa-lucky.jpg",
+        desc: "Diwa Lucky ek smooth animation aur fast-loading game app hai jahan Jili Games, Slot Games, Rummy aur Casino modes ek saath milte hain. Ismein quick entry, aasan navigation aur regular bonus events milte hain jo session ko engaging banaye rakhte hain. High Winning action, Instant Withdrawal facility, Minimum Withdrawal ₹100 aur Minimum Deposit ₹10 iski main highlights mein shaamil hain."
+      },
+
+      // Remaining 11 Diwa Games (Shown 3 Per Line Below Top 4)
+      {
+        name: "DIWA FUN",
+        series: "diwa",
+        diwaTop: false,
+        bonus: "Sign Up Bonus ₹20-220",
+        minWd: "Min. Withdrawal ₹100",
+        downloads: "950K+",
+        rating: "4.6★",
+        url: "https://diwafunshare.cyou?pid=417628049&channel=2010002&pkg=com.diwafunwhl.app",
+        logo: "diwa-fun.jpg",
+        desc: "Diwa Fun ek tez aur user-friendly app hai jismein Jili Games, Slot Games, Rummy aur Casino modes ka fun pack milta hai. Kam data aur fast speed ke saath ismein quick rounds aur clear menus diye gaye hain. High Winning excitement, Instant Withdrawal, Minimum Withdrawal ₹100 aur Minimum Deposit ₹10 ke saath yeh casual players ke liye kaafi smooth hai."
+      },
+      {
+        name: "DIWA GAME",
+        series: "diwa",
+        diwaTop: false,
+        bonus: "Sign Up Bonus ₹25-240",
+        minWd: "Min. Withdrawal ₹100",
+        downloads: "1.8 Lakh+",
+        rating: "4.7★",
+        url: "https://diwagameshare.im?pid=377521469&channel=2010003&pkg=com.diwagamedlx.app",
+        logo: "diwa-game.jpg",
+        desc: "Diwa Game ek full-featured mobile platform hai jismein Jili Games, Slot Games, Rummy aur Casino options ek hi lobby mein milte hain. Iske clean buttons, steady server speed aur organized categories ki wajah se game choose karna aasan hota hai. High Winning action, Instant Withdrawal, Minimum Withdrawal ₹100 aur Minimum Deposit ₹10 isko ek reliable choice banate hain."
+      },
+      {
+        name: "DIWA KING",
+        series: "diwa",
+        diwaTop: false,
+        bonus: "Sign Up Bonus ₹30-280",
+        minWd: "Min. Withdrawal ₹100",
+        downloads: "2.4 Lakh+",
+        rating: "4.8★",
+        url: "https://diwakingshare.app?pid=418698644&channel=2010002&pkg=com.diwaking0002.com",
+        logo: "diwa-king.jpg",
+        desc: "Diwa King ek high-demand mobile app hai jahan Jili Games, Slot Games, Rummy aur Casino modes ka rich collection milta hai. Ismein smooth animations, fast room entry aur clear dashboard diya gaya hai jo lamba khelne par bhi comfortable lagta hai. High Winning experience, Instant Withdrawal, Minimum Withdrawal ₹100 aur Minimum Deposit ₹10 ke saath yeh kaafi popular hai."
+      },
+      {
+        name: "DIWA RUMMY",
+        series: "diwa",
+        diwaTop: false,
+        bonus: "Sign Up Bonus ₹25-250",
+        minWd: "Min. Withdrawal ₹100",
+        downloads: "1.5 Lakh+",
+        rating: "4.7★",
+        url: "https://diwarummyshare.biz?pid=487616719&channel=2050001&pkg=com.diwarummy.h5",
+        logo: "diwa-rummy.jpg",
+        desc: "Diwa Rummy mein classic rummy ke saath Jili Games, Slot Games aur Casino modes ka combination milta hai. Iske fast card sorting, clean table view aur quick rounds users ko smooth flow dete hain. High Winning thrill, Instant Withdrawal, Minimum Withdrawal ₹100 aur Minimum Deposit ₹10 is app ko aur aasan banate hain."
+      },
+      {
+        name: "DIWA SPIN",
+        series: "diwa",
+        diwaTop: false,
+        bonus: "Sign Up Bonus ₹15-199",
+        minWd: "Min. Withdrawal ₹100",
+        downloads: "680K+",
+        rating: "4.6★",
+        url: "https://diwaspinshare.vip?pid=435923749&channel=2050002&pkg=com.diwaspin002.h5",
+        logo: "diwa-spin.jpg",
+        desc: "Diwa Spin ek spin-focused aur multi-mode game app hai jismein Jili Games, Slot Games, Rummy aur Casino style games milte hain. Ismein fast spin rounds, compact layout aur smooth touch controls diye gaye hain. High Winning excitement, Instant Withdrawal, Minimum Withdrawal ₹100 aur Minimum Deposit ₹10 iski khaas baatein hain."
+      },
+      {
+        name: "DIWA WIN",
+        series: "diwa",
+        diwaTop: false,
+        bonus: "Sign Up Bonus ₹25-260",
+        minWd: "Min. Withdrawal ₹100",
+        downloads: "1.1 Lakh+",
+        rating: "4.7★",
+        url: "https://diwawinshare.org?pid=463968908&channel=2010002&pkg=com.diwawin002.app",
+        logo: "diwa-win.jpg",
+        desc: "Diwa Win ek fast-response gaming app hai jo Jili Games, Slot Games, Rummy aur Casino lovers ke liye banaya gaya hai. Ismein quick round start, clean stats aur responsive UI milta hai jisse har action smooth feel hota hai. High Winning action, Instant Withdrawal, Minimum Withdrawal ₹100 aur Minimum Deposit ₹10 isko kaafi convenient banate hain."
+      },
+      {
+        name: "DIWA TOP",
+        series: "diwa",
+        diwaTop: false,
+        bonus: "Sign Up Bonus ₹20-230",
+        minWd: "Min. Withdrawal ₹100",
+        downloads: "590K+",
+        rating: "4.5★",
+        url: "https://diwatopshare.games?pid=323822895&channel=2010002&pkg=com.diwatopwhl.app",
+        logo: "diwa-top.jpg",
+        desc: "Diwa Top ek clean aur fast-switching game app hai jismein Jili Games, Slot Games, Rummy aur Casino modes aasaani se access kiye ja sakte hain. Iske simple menus aur quick loading se time waste nahi hota. High Winning feel, Instant Withdrawal, Minimum Withdrawal ₹100 aur Minimum Deposit ₹10 ke saath yeh ek steady app hai."
+      },
+      {
+        name: "DIWA SLOT",
+        series: "diwa",
+        diwaTop: false,
+        bonus: "Sign Up Bonus ₹20-220",
+        minWd: "Min. Withdrawal ₹100",
+        downloads: "770K+",
+        rating: "4.6★",
+        url: "https://sharediwaslots3.vip?pid=347410836&channel=2010002&pkg=com.diwaslotwhl.app",
+        logo: "diwa-slot.jpg",
+        desc: "Diwa Slot ek vibrant slots aur multi-game app hai jismein Jili Games, Slot Games, Rummy aur Casino options milte hain. Ismein smooth reel effects, light app size aur easy one-hand controls diye gaye hain. High Winning excitement, Instant Withdrawal, Minimum Withdrawal ₹100 aur Minimum Deposit ₹10 isko mobile par khelne ke liye kaafi smooth banate hain."
+      },
+      {
+        name: "DIWA 777",
+        series: "diwa",
+        diwaTop: false,
+        bonus: "Sign Up Bonus ₹30-299",
+        minWd: "Min. Withdrawal ₹100",
+        downloads: "2.1 Lakh+",
+        rating: "4.8★",
+        url: "https://sharediwa777.xyz?pid=493174101&channel=2010002&pkg=com.diwa777wh.com",
+        logo: "diwa-777.jpg",
+        desc: "Diwa 777 ek classic 777 theme aur multi-game hub hai jahan Jili Games, Slot Games, Rummy aur Casino modes ka zabardast mix milta hai. Iske fast rounds, clear visual cues aur smooth lobby transitions isko kaafi engaging banate hain. High Winning thrill, Instant Withdrawal, Minimum Withdrawal ₹100 aur Minimum Deposit ₹10 iski badi khasiyat hai."
+      },
+      {
+        name: "DIWA OK",
+        series: "diwa",
+        diwaTop: false,
+        bonus: "Sign Up Bonus ₹15-190",
+        minWd: "Min. Withdrawal ₹100",
+        downloads: "520K+",
+        rating: "4.5★",
+        url: "https://diwaokshare.biz?pid=359639671&channel=2010001&pkg=com.diwaok.app",
+        logo: "diwa-ok.jpg",
+        desc: "Diwa Ok ek simple aur seedha game app hai jismein Jili Games, Slot Games, Rummy aur Casino modes bina kisi confusion ke milte hain. Iske light layout aur fast table entry se naye users bhi aaram se start kar sakte hain. High Winning action, Instant Withdrawal, Minimum Withdrawal ₹100 aur Minimum Deposit ₹10 isko kaafi easy-to-use banate hain."
+      },
+      {
+        name: "DIWA BONUS",
+        series: "diwa",
+        diwaTop: false,
+        bonus: "Sign Up Bonus ₹25-270",
+        minWd: "Min. Withdrawal ₹100",
+        downloads: "890K+",
+        rating: "4.7★",
+        url: "https://diwabonusshare.co?pid=455810688&channel=2010002&pkg=com.diwabonus002.com",
+        logo: "diwa-bonus.jpg",
+        desc: "Diwa Bonus ek bonus-rich mobile game app hai jismein Jili Games, Slot Games, Rummy aur Casino modes ke saath regular offer updates milte hain. Iske smooth screen transitions, clean UI aur fast loading se khelna kaafi aasan rehta hai. High Winning feel, Instant Withdrawal, Minimum Withdrawal ₹100 aur Minimum Deposit ₹10 isko ek complete option banate hain."
+      },
 
       // 4 New Yono Games (Home)
       { name: "RUSH GALA", series: "new", bonus: "Sign Up Bonus ₹10-100", minWd: "Min. Withdrawal ₹100", downloads: "640K+", rating: "4.6★", url: "https://rushgala.club/?code=E74NNSHCL2W&t=1795713975", logo: "rush-gala.jpg", desc: "Fast-paced card & rummy lobby with quick table switching, daily rewards, and smooth mobile controls." },
@@ -1864,6 +2041,25 @@
     let ignoringPopState = false;
     let savedScrollY = 0;
 
+    function syncHeaderAndHeroForTab(tab) {
+      const topHeading = document.getElementById("topBrandHeading");
+      const heroTag = document.getElementById("heroTag");
+      const heroHeading = document.getElementById("heroHeading");
+      const heroDesc = document.getElementById("heroDesc");
+
+      if (tab === "diwa") {
+        topHeading.textContent = "ALL DIWA GAMES";
+        heroTag.textContent = "VERIFIED 2026 LIST • ALL DIWA HUB";
+        heroHeading.textContent = "ALL DIWA GAMES";
+        heroDesc.textContent = "Top 4 New Diwa Games followed by 3-per-line Diwa lineup with Jili Games, Slot Games, Rummy, Casino, High Winning, Instant Withdrawal, Min Withdrawal ₹100 & Min Deposit ₹10.";
+      } else {
+        topHeading.textContent = "ALL YONO GAMES";
+        heroTag.textContent = "VERIFIED 2026 LIST • SERIES WISE HUB";
+        heroHeading.textContent = "ALL YONO GAMES";
+        heroDesc.textContent = "Series-wise Rummy, Yono & Jaiho apps with highest bonus picks (₹50-999+) right below New Games and direct All Apps downloads.";
+      }
+    }
+
     function restoreSavedScrollExact() {
       const targetY = savedScrollY;
       requestAnimationFrame(function () {
@@ -1897,6 +2093,7 @@
       document.getElementById("viewHome").style.display = activeTab === "home" ? "block" : "none";
       document.getElementById("viewAllApps").style.display = activeTab === "all" ? "block" : "none";
       document.getElementById("viewAllDiwa").style.display = activeTab === "diwa" ? "block" : "none";
+      syncHeaderAndHeroForTab(activeTab);
 
       document.querySelectorAll(".dock-item").forEach(function (el) {
         el.classList.remove("active");
@@ -1977,7 +2174,7 @@
       const fb = document.getElementById(fbId);
       if (!img || !fb) return;
 
-      const fallbacks = ["all-diwa.png", "all-diwa.webp", "all-yono.jpg", "all-yono.png", "logo.jpg", "logo.png"];
+      const fallbacks = ["all-yono.png", "all-yono.webp", "all-diwa.jpg", "all-diwa.png", "logo.jpg", "logo.png"];
       let idx = 0;
 
       img.addEventListener("load", function () {
@@ -2102,6 +2299,17 @@
       window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     }
 
+    function buildFullDetailDescription(game) {
+      const baseDesc = game.desc || (game.name + " is a mobile game app with smooth tables and quick start.");
+      if (game.series === "diwa") {
+        if (baseDesc.indexOf("Jili Games") !== -1) {
+          return baseDesc;
+        }
+        return baseDesc + " " + DIWA_HIGHLIGHTS;
+      }
+      return baseDesc;
+    }
+
     function openGameDetailPage(game, cardEl) {
       applyGlowSelection(cardEl, game.name);
       pushSubViewHistory();
@@ -2130,8 +2338,7 @@
       dlLink.href = game.url || "https://t.me/earnoy";
       dlLink.textContent = "DOWNLOAD " + game.name;
 
-      const defaultDesc = game.name + " is part of EARNOY's series-wise directory with " + (game.downloads || "active") + " downloads, " + (game.rating || "4.6★") + " rating, and " + game.bonus + ". Don't deposit any game, just play free and enjoy.";
-      document.getElementById("detailGameDesc").textContent = game.desc || defaultDesc;
+      document.getElementById("detailGameDesc").textContent = buildFullDetailDescription(game);
 
       const iconHost = document.getElementById("detailIconHost");
       iconHost.innerHTML = "";
@@ -2230,7 +2437,9 @@
 
       const wdDiv = document.createElement("div");
       wdDiv.className = "new-card-wd";
-      wdDiv.textContent = (game.downloads || "500K+") + " • " + (game.rating || "4.6★");
+      wdDiv.textContent = game.series === "diwa"
+        ? "Min WD ₹100 • Min Dep ₹10"
+        : ((game.downloads || "500K+") + " • " + (game.rating || "4.6★"));
 
       meta.appendChild(titleDiv);
       meta.appendChild(bonusDiv);
@@ -2239,7 +2448,9 @@
 
       const descDiv = document.createElement("div");
       descDiv.className = "new-card-desc";
-      descDiv.textContent = game.desc || (game.name + " edition with smooth tables and quick start.");
+      descDiv.textContent = game.series === "diwa"
+        ? "Jili Games, Slot Games, Rummy, Casino • Instant Withdrawal"
+        : (game.desc || (game.name + " edition with smooth tables and quick start."));
 
       const dlBtn = document.createElement("button");
       dlBtn.type = "button";
@@ -2403,6 +2614,9 @@
       const directoryRaw = GAMES.filter(function (g) { return g.series !== "diwa"; });
 
       const diwaList = q ? diwaRaw.filter(isMatch) : diwaRaw;
+      const diwaTopList = diwaList.filter(function (g) { return g.diwaTop === true; });
+      const diwaMoreList = diwaList.filter(function (g) { return g.diwaTop !== true; });
+
       const newList = q ? newRaw.filter(isMatch) : newRaw;
       const megaList = q ? megaRaw.filter(isMatch) : megaRaw;
       const rummyList = q ? rummyRaw.filter(isMatch) : rummyRaw;
@@ -2415,7 +2629,8 @@
       document.getElementById("homeJaihoCount").textContent = String(jaihoList.length);
       document.getElementById("homeOtherCount").textContent = String(otherList.length);
       document.getElementById("allGridCount").textContent = String(allList.length);
-      document.getElementById("diwaOnlyCount").textContent = String(diwaList.length);
+      document.getElementById("diwaTopCount").textContent = String(diwaTopList.length);
+      document.getElementById("diwaMoreCount").textContent = String(diwaMoreList.length);
 
       // New Games (2 per line)
       populateList("homeNewRow2", newList, function (g) { return buildCompactNewCard(g, false); }, "No matching New Yono game found.", true);
@@ -2438,8 +2653,9 @@
       // All Apps (3 per line Jaiho-style dark cards + direct download)
       populateList("allAppsRow3", allList, function (g) { return buildCompactNewCard(g, true); }, 'No matching app found for "' + q + '".', true);
 
-      // All Diwa Tab (Opens Detail Page on Download)
-      populateList("diwaOnlyRow2", diwaList, function (g) { return buildCompactNewCard(g, false); }, "No matching game in All Diwa Games.", true);
+      // All Diwa Tab: Top 4 New Diwa Games (2 per line) + Remaining Diwa Games (3 per line)
+      populateList("diwaTopRow2", diwaTopList, function (g) { return buildCompactNewCard(g, false); }, "No matching top Diwa game found.", true);
+      populateList("diwaMoreRow3", diwaMoreList, function (g) { return buildCompactNewCard(g, false); }, "No matching Diwa game found.", true);
     }
 
     function setTab(tab, scrollTop) {
@@ -2452,6 +2668,7 @@
       document.getElementById("viewHome").style.display = tab === "home" ? "block" : "none";
       document.getElementById("viewAllApps").style.display = tab === "all" ? "block" : "none";
       document.getElementById("viewAllDiwa").style.display = tab === "diwa" ? "block" : "none";
+      syncHeaderAndHeroForTab(tab);
 
       document.querySelectorAll(".dock-item").forEach(function (el) {
         el.classList.remove("active");
@@ -2520,6 +2737,7 @@
         applyWhiteScreenMode(false);
       }
 
+      syncHeaderAndHeroForTab(activeTab);
       renderDirectory();
     })();
   </script>
