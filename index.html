@@ -125,7 +125,8 @@
     .brand-frame img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+      image-rendering: -webkit-optimize-contrast;
       display: block;
     }
 
@@ -376,8 +377,8 @@
     }
 
     .app-thumb {
-      width: 46px;
-      height: 46px;
+      width: 48px;
+      height: 48px;
       border-radius: 11px;
       background: #0f172a;
       border: 1px solid rgba(140, 230, 0, 0.35);
@@ -393,7 +394,8 @@
     .app-thumb img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+      image-rendering: -webkit-optimize-contrast;
       display: block;
     }
 
@@ -759,7 +761,7 @@
 
       <section class="box-card fade-card">
         <div class="box-head">
-          <div class="box-title">More Yono &amp; Rummy Apps <span class="num-pill" id="homeSingleCount">45</span></div>
+          <div class="box-title">More Yono &amp; Rummy Apps <span class="num-pill" id="homeSingleCount">46</span></div>
         </div>
         <div class="one-per-line" id="homeSingleCol"></div>
       </section>
@@ -769,7 +771,7 @@
     <div id="viewAllApps" style="display:none;">
       <section class="box-card all-apps-style fade-card">
         <div class="box-head">
-          <div class="box-title">All Apps Directory <span class="num-pill" id="allGridCount">49</span></div>
+          <div class="box-title">All Apps Directory <span class="num-pill" id="allGridCount">50</span></div>
         </div>
         <div class="row-of-4" id="allAppsRow4"></div>
       </section>
@@ -852,58 +854,58 @@
 
   <script>
     const GAMES = [
-      { name: "RUSH GALA", bonus: "Bonus Up To ₹10 - ₹150", url: "https://rushgala.club/?code=E74NNSHCL2W&t=1795713975", logo: "" },
-      { name: "SPIN RUMMY", bonus: "Bonus Up To ₹20 - ₹199", url: "https://spinrummy.vip/?code=7K9KAZ2GJXA&t=1795751695", logo: "" },
-      { name: "123 RUMMY", bonus: "Bonus Up To ₹10 - ₹100", url: "https://www.123rummy13.com/?code=HT997JCKU2R&t=1795775785", logo: "" },
-      { name: "VIP RUMMY", bonus: "Bonus Up To ₹50 - ₹300", url: "https://viprummy1.com/?code=XSDPKE9GB3N&t=1795715526", logo: "" },
+      { name: "RUSH GALA", bonus: "Bonus Up To ₹10 - ₹150", url: "https://rushgala.club/?code=E74NNSHCL2W&t=1795713975", logo: "rush-gala.jpg" },
+      { name: "SPIN RUMMY", bonus: "Bonus Up To ₹20 - ₹199", url: "https://spinrummy.vip/?code=7K9KAZ2GJXA&t=1795751695", logo: "spin-rummy.jpg" },
+      { name: "123 RUMMY", bonus: "Bonus Up To ₹10 - ₹100", url: "https://www.123rummy13.com/?code=HT997JCKU2R&t=1795775785", logo: "123-rummy.jpg" },
+      { name: "VIP RUMMY", bonus: "Bonus Up To ₹50 - ₹300", url: "https://viprummy1.com/?code=XSDPKE9GB3N&t=1795715526", logo: "vip-rummy.jpg" },
 
-      { name: "SPIN 777", bonus: "Bonus Up To ₹10 - ₹199", url: "https://spin777ff.com/?code=7V9BLFF7ZT6&t=1795713500", logo: "" },
-      { name: "RUMMY 888", bonus: "Bonus Up To ₹50 - ₹200", url: "https://rummy888vip50.com/?code=7WTB45Y48G4&t=1795713798", logo: "" },
-      { name: "YONO 777", bonus: "Bonus Up To ₹20 - ₹250", url: "https://yono777spins.net/?code=F9MFU9C9BYZ&t=1795714120", logo: "" },
-      { name: "SPIN GOLD", bonus: "Bonus Up To ₹15 - ₹180", url: "https://spingoldv.com/?code=HLT46KS8X1P&t=1795714301", logo: "" },
-      { name: "101Z", bonus: "Bonus Up To ₹10 - ₹100", url: "https://101z11.com/?code=398CK5TX75E&t=1795714387", logo: "" },
-      { name: "YONO VIP", bonus: "Bonus Up To ₹51 - ₹500", url: "https://yonovipga.me/?code=3CRS7EVCQ9Q&t=1795714623", logo: "" },
-      { name: "RUMBLE RUMMY", bonus: "Bonus Up To ₹25 - ₹199", url: "https://www.rumblerummy444.net/?code=UC043EQVT97&t=1795714804", logo: "" },
-      { name: "RUMMY ZIP", bonus: "Bonus Up To ₹10 - ₹120", url: "https://rummyzip9.com/?code=AMJK6WRE&t=1795714920", logo: "" },
-      { name: "WIN RUMMT", bonus: "Bonus Up To ₹15 - ₹175", url: "https://www.winrummy39.com/?code=8JT35X58VL9&t=1795715707", logo: "" },
-      { name: "JEET SPIN", bonus: "Bonus Up To ₹20 - ₹210", url: "https://www.jeetspin17.com/?code=SYHQ1BC5J45&t=1795715873", logo: "" },
-      { name: "SAGA SLOT", bonus: "Bonus Up To ₹10 - ₹149", url: "https://www.sagaslots22.com/?code=41LRC82D1NN&t=1795744759", logo: "" },
-      { name: "ABC RUMMY", bonus: "Bonus Up To ₹30 - ₹220", url: "https://www.abcrummy4.com/?code=75CG49U9G8C&t=1795774853", logo: "" },
-      { name: "SPIN CRUSH", bonus: "Bonus Up To ₹10 - ₹199", url: "https://bsiusagakaao.2sosbfgsnaosle02.com/?code=PYSJDX956FP&t=1795818974", logo: "spin-crush.webp" },
-      { name: "567 SLOTS", bonus: "Bonus Up To ₹25 - ₹250", url: "https://join567slots.cc/?code=4NY9XBL6P2Z&t=1795775070", logo: "567-slots.png" },
-      { name: "MAHA GAMES", bonus: "Bonus Up To ₹50 - ₹350", url: "https://mahagames-52.com/?code=J24ZXG52D6H&t=1795775281", logo: "" },
-      { name: "SPIN 101", bonus: "Bonus Up To ₹10 - ₹101", url: "https://101-spin.com/?code=P4CHVSJRF4E&t=1795752945", logo: "" },
-      { name: "MONEY RUMMY", bonus: "Bonus Up To ₹35 - ₹280", url: "https://moneyrummyk.com/?code=T1XHHJZXMB5&t=1795775385", logo: "" },
-      { name: "BINGO 101", bonus: "Bonus Up To ₹10 - ₹160", url: "https://bingoo101.help/?code=3WFPGCG5UQT&t=1795775543", logo: "" },
-      { name: "JOY RUMMY", bonus: "Bonus Up To ₹40 - ₹240", url: "https://www.joyrummy9.com/?code=J5KPYT1WWTP&t=1795775731", logo: "" },
-      { name: "YN 777", bonus: "Bonus Up To ₹50 - ₹299", url: "https://www.yn077.com/?code=4SWBKP728KQ&t=1795775979", logo: "" },
-      { name: "MBM BET", bonus: "Bonus Up To ₹25 - ₹200", url: "https://www.mbmbet9.com/?code=g9hQUFMWWYP&t=1795776321", logo: "" },
-      { name: "SHARE SLOTS", bonus: "Bonus Up To ₹10 - ₹185", url: "https://share0044.com/?code=YAZBA4CLL9G&t=1795776496", logo: "" },
-      { name: "NETA VIP", bonus: "Bonus Up To ₹51 - ₹400", url: "https://neta7.vip/?code=DR0HU9LSKHP&t=1795776650", logo: "" },
-      { name: "RUMMY LUDO", bonus: "Bonus Up To ₹20 - ₹150", url: "https://rummyludo6.download/?code=UWPAPKN791A&t=1795777114", logo: "" },
+      { name: "SPIN 777", bonus: "Bonus Up To ₹10 - ₹199", url: "https://spin777ff.com/?code=7V9BLFF7ZT6&t=1795713500", logo: "spin777.jpg" },
+      { name: "RUMMY 888", bonus: "Bonus Up To ₹50 - ₹200", url: "https://rummy888vip50.com/?code=7WTB45Y48G4&t=1795713798", logo: "rummy888.jpg" },
+      { name: "YONO 777", bonus: "Bonus Up To ₹20 - ₹250", url: "https://yono777spins.net/?code=F9MFU9C9BYZ&t=1795714120", logo: "yono777.jpg" },
+      { name: "SPIN GOLD", bonus: "Bonus Up To ₹15 - ₹180", url: "https://spingoldv.com/?code=HLT46KS8X1P&t=1795714301", logo: "spin-gold.jpg" },
+      { name: "101Z", bonus: "Bonus Up To ₹10 - ₹100", url: "https://101z11.com/?code=398CK5TX75E&t=1795714387", logo: "101z.jpg" },
+      { name: "YONO VIP", bonus: "Bonus Up To ₹51 - ₹500", url: "https://yonovipga.me/?code=3CRS7EVCQ9Q&t=1795714623", logo: "yono-vip.jpg" },
+      { name: "RUMBLE RUMMY", bonus: "Bonus Up To ₹25 - ₹199", url: "https://www.rumblerummy444.net/?code=UC043EQVT97&t=1795714804", logo: "rumble-rummy.jpg" },
+      { name: "RUMMY ZIP", bonus: "Bonus Up To ₹10 - ₹120", url: "https://rummyzip9.com/?code=AMJK6WRE&t=1795714920", logo: "rummy-zip.jpg" },
+      { name: "WIN RUMMT", bonus: "Bonus Up To ₹15 - ₹175", url: "https://www.winrummy39.com/?code=8JT35X58VL9&t=1795715707", logo: "win-rummt.jpg" },
+      { name: "JEET SPIN", bonus: "Bonus Up To ₹20 - ₹210", url: "https://www.jeetspin17.com/?code=SYHQ1BC5J45&t=1795715873", logo: "jeet-spin.jpg" },
+      { name: "SAGA SLOT", bonus: "Bonus Up To ₹10 - ₹149", url: "https://www.sagaslots22.com/?code=41LRC82D1NN&t=1795744759", logo: "saga-slot.jpg" },
+      { name: "ABC RUMMY", bonus: "Bonus Up To ₹30 - ₹220", url: "https://www.abcrummy4.com/?code=75CG49U9G8C&t=1795774853", logo: "abc-rummy.jpg" },
+      { name: "SPIN CRUSH", bonus: "Bonus Up To ₹10 - ₹199", url: "https://bsiusagakaao.2sosbfgsnaosle02.com/?code=PYSJDX956FP&t=1795818974", logo: "spin-crush.jpg" },
+      { name: "567 SLOTS", bonus: "Bonus Up To ₹25 - ₹250", url: "https://join567slots.cc/?code=4NY9XBL6P2Z&t=1795775070", logo: "567-slots.jpg" },
+      { name: "MAHA GAMES", bonus: "Bonus Up To ₹50 - ₹350", url: "https://mahagames-52.com/?code=J24ZXG52D6H&t=1795775281", logo: "maha-games.jpg" },
+      { name: "SPIN 101", bonus: "Bonus Up To ₹10 - ₹101", url: "https://101-spin.com/?code=P4CHVSJRF4E&t=1795752945", logo: "spin101.jpg" },
+      { name: "MONEY RUMMY", bonus: "Bonus Up To ₹35 - ₹280", url: "https://moneyrummyk.com/?code=T1XHHJZXMB5&t=1795775385", logo: "money-rummy.jpg" },
+      { name: "BINGO 101", bonus: "Bonus Up To ₹10 - ₹160", url: "https://bingoo101.help/?code=3WFPGCG5UQT&t=1795775543", logo: "bingo101.jpg" },
+      { name: "JOY RUMMY", bonus: "Bonus Up To ₹40 - ₹240", url: "https://www.joyrummy9.com/?code=J5KPYT1WWTP&t=1795775731", logo: "joy-rummy.jpg" },
+      { name: "YN 777", bonus: "Bonus Up To ₹50 - ₹299", url: "https://www.yn077.com/?code=4SWBKP728KQ&t=1795775979", logo: "yn777.jpg" },
+      { name: "MBM BET", bonus: "Bonus Up To ₹25 - ₹200", url: "https://www.mbmbet9.com/?code=g9hQUFMWWYP&t=1795776321", logo: "mbm-bet.jpg" },
+      { name: "SHARE SLOTS", bonus: "Bonus Up To ₹10 - ₹185", url: "https://share0044.com/?code=YAZBA4CLL9G&t=1795776496", logo: "share-slots.jpg" },
+      { name: "NETA VIP", bonus: "Bonus Up To ₹51 - ₹400", url: "https://neta7.vip/?code=DR0HU9LSKHP&t=1795776650", logo: "neta-vip.jpg" },
+      { name: "RUMMY LUDO", bonus: "Bonus Up To ₹20 - ₹150", url: "https://rummyludo6.download/?code=UWPAPKN791A&t=1795777114", logo: "rummy-ludo.jpg" },
 
-      { name: "YONO RUMMY", bonus: "Bonus Up To ₹20 - ₹250", url: "https://yonorummy070.com/?code=VIP4ELJ3NT9&t=1795866014", logo: "" },
-      { name: "YONO GAMES", bonus: "Bonus Up To ₹20 - ₹250", url: "https://www.youonogameearn.com/?code=GK1N3SE4LU1&t=1795866548", logo: "" },
-      { name: "CLUB INR", bonus: "Bonus Up To ₹20 - ₹250", url: "https://clubinrvip1.vip/?code=9VC5TDHHWXG&t=1795902117", logo: "" },
-      { name: "BOSS RUMMY", bonus: "Bonus Up To ₹25 - ₹220", url: "https://www.bossrummyll.com/?code=9HFRJEQJVRW&t=1795902781", logo: "" },
-      { name: "HINDI 777", bonus: "Bonus Up To ₹20 - ₹250", url: "https://www.hindi777agent4.com/?code=7LFULFZU53W&t=1795903018", logo: "" },
-      { name: "JAIHO WIN", bonus: "Bonus Up To ₹25 - ₹250", url: "https://www.jaihowin12.com/?code=1XNMA3RTXLW&t=1795903068", logo: "" },
-      { name: "HI RUMMY", bonus: "Bonus Up To ₹20 - ₹200", url: "https://joinhirummy.cc/?code=RX38SEXW5F9&t=1795903229", logo: "" },
-      { name: "LOVE RUMMY", bonus: "Bonus Up To ₹20 - ₹200", url: "https://www.loverummy1.com/?code=AFCJ4EA8WYN&t=1795903276", logo: "" },
-      { name: "DHAN GAME", bonus: "Bonus Up To ₹25 - ₹250", url: "https://www.dhangameaccount.com/?code=L2VJT9CV1T6&t=1795903420", logo: "" },
-      { name: "JAIHO", bonus: "Bonus Up To ₹25 - ₹250", url: "https://jaihoreferral10.com/?code=AZDHH786EPP&t=1795903750", logo: "" },
-      { name: "789 JACKPOT", bonus: "Bonus Up To ₹25 - ₹300", url: "https://join789jackpots.cc/?code=S3M7WPLCMBA&t=1795904747", logo: "" },
-      { name: "RUMMY 91", bonus: "Bonus Up To ₹20 - ₹200", url: "https://www.crummy91.com/?code=4KT9W1FTL2R&t=1795904909", logo: "" },
-      { name: "IND RUMMY", bonus: "Bonus Up To ₹20 - ₹200", url: "https://p-pg.com/?code=2BAWWLRFQZW&t=1795905259", logo: "" },
-      { name: "INR RUMMY", bonus: "Bonus Up To ₹20 - ₹200", url: "https://inrrummy.id/?code=JMQFMX95KTV&t=1795905556", logo: "" },
-      { name: "OK RUMMY", bonus: "Bonus Up To ₹20 - ₹200", url: "https://www.okrummy46.com/?code=H2GJ7LBC4Z5&t=1795905679", logo: "" },
-      { name: "SLOT WINNER", bonus: "Bonus Up To ₹25 - ₹250", url: "https://slotswinnerv.com/?code=K4EVZB2NYLZ&t=1795905769", logo: "" },
-      { name: "SPIN WINNER", bonus: "Bonus Up To ₹25 - ₹250", url: "https://asspinwinner.com/?code=SDNDA1J4RJ6&t=1795906781", logo: "" },
-      { name: "YONO ARCADE", bonus: "Bonus Up To ₹20 - ₹250", url: "https://uonoreferral5.com/?code=96LCHE4KUHA&t=1795906922", logo: "" },
-      { name: "CASH RUMMY", bonus: "Bonus Up To ₹20 - ₹200", url: "https://www.cashrummy77.com/?code=M3JJLC9S&t=1795907182", logo: "" },
-      { name: "SLOT SPIN", bonus: "Bonus Up To ₹25 - ₹250", url: "https://slotsspinp.com/?code=XJBMKBHGLLX&t=1795907506", logo: "" },
-      { name: "IND CLUB", bonus: "Bonus Up To ₹25 - ₹250", url: "https://indclubhhh.com/?code=W23FHMKEC5G&t=1795907937", logo: "" },
-      { name: "MAX RUMMY", bonus: "Bonus Up To ₹25 - ₹250", url: "https://www.maxrummy88.com/?code=QUMTK2Q7RVH&t=1795908237", logo: "" }
+      { name: "YONO RUMMY", bonus: "Bonus Up To ₹20 - ₹250", url: "https://yonorummy070.com/?code=VIP4ELJ3NT9&t=1795866014", logo: "yono-rummy.jpg" },
+      { name: "YONO GAMES", bonus: "Bonus Up To ₹20 - ₹250", url: "https://www.youonogameearn.com/?code=GK1N3SE4LU1&t=1795866548", logo: "yono-games.jpg" },
+      { name: "CLUB INR", bonus: "Bonus Up To ₹20 - ₹250", url: "https://clubinrvip1.vip/?code=9VC5TDHHWXG&t=1795902117", logo: "club-inr.jpg" },
+      { name: "BOSS RUMMY", bonus: "Bonus Up To ₹25 - ₹220", url: "https://www.bossrummyll.com/?code=9HFRJEQJVRW&t=1795902781", logo: "boss-rummy.jpg" },
+      { name: "HINDI 777", bonus: "Bonus Up To ₹20 - ₹250", url: "https://www.hindi777agent4.com/?code=7LFULFZU53W&t=1795903018", logo: "hindi777.jpg" },
+      { name: "JAIHO WIN", bonus: "Bonus Up To ₹25 - ₹250", url: "https://www.jaihowin12.com/?code=1XNMA3RTXLW&t=1795903068", logo: "jaiho-win.jpg" },
+      { name: "HI RUMMY", bonus: "Bonus Up To ₹20 - ₹200", url: "https://joinhirummy.cc/?code=RX38SEXW5F9&t=1795903229", logo: "hi-rummy.jpg" },
+      { name: "LOVE RUMMY", bonus: "Bonus Up To ₹20 - ₹200", url: "https://www.loverummy1.com/?code=AFCJ4EA8WYN&t=1795903276", logo: "love-rummy.jpg" },
+      { name: "DHAN GAME", bonus: "Bonus Up To ₹25 - ₹250", url: "https://www.dhangameaccount.com/?code=L2VJT9CV1T6&t=1795903420", logo: "dhan-game.jpg" },
+      { name: "JAIHO", bonus: "Bonus Up To ₹25 - ₹250", url: "https://jaihoreferral10.com/?code=AZDHH786EPP&t=1795903750", logo: "jaiho.jpg" },
+      { name: "789 JACKPOT", bonus: "Bonus Up To ₹25 - ₹300", url: "https://join789jackpots.cc/?code=S3M7WPLCMBA&t=1795904747", logo: "789-jackpot.jpg" },
+      { name: "RUMMY 91", bonus: "Bonus Up To ₹20 - ₹200", url: "https://www.crummy91.com/?code=4KT9W1FTL2R&t=1795904909", logo: "rummy91.jpg" },
+      { name: "IND RUMMY", bonus: "Bonus Up To ₹20 - ₹200", url: "https://p-pg.com/?code=2BAWWLRFQZW&t=1795905259", logo: "ind-rummy.jpg" },
+      { name: "INR RUMMY", bonus: "Bonus Up To ₹20 - ₹200", url: "https://inrrummy.id/?code=JMQFMX95KTV&t=1795905556", logo: "inr-rummy.jpg" },
+      { name: "OK RUMMY", bonus: "Bonus Up To ₹20 - ₹200", url: "https://www.okrummy46.com/?code=H2GJ7LBC4Z5&t=1795905679", logo: "ok-rummy.jpg" },
+      { name: "SLOT WINNER", bonus: "Bonus Up To ₹25 - ₹250", url: "https://slotswinnerv.com/?code=K4EVZB2NYLZ&t=1795905769", logo: "slot-winner.jpg" },
+      { name: "SPIN WINNER", bonus: "Bonus Up To ₹25 - ₹250", url: "https://asspinwinner.com/?code=SDNDA1J4RJ6&t=1795906781", logo: "spin-winner.jpg" },
+      { name: "YONO ARCADE", bonus: "Bonus Up To ₹20 - ₹250", url: "https://uonoreferral5.com/?code=96LCHE4KUHA&t=1795906922", logo: "yono-arcade.jpg" },
+      { name: "CASH RUMMY", bonus: "Bonus Up To ₹20 - ₹200", url: "https://www.cashrummy77.com/?code=M3JJLC9S&t=1795907182", logo: "cash-rummy.jpg" },
+      { name: "SLOT SPIN", bonus: "Bonus Up To ₹25 - ₹250", url: "https://slotsspinp.com/?code=XJBMKBHGLLX&t=1795907506", logo: "slot-spin.jpg" },
+      { name: "IND CLUB", bonus: "Bonus Up To ₹25 - ₹250", url: "https://indclubhhh.com/?code=W23FHMKEC5G&t=1795907937", logo: "ind-club.jpg" },
+      { name: "MAX RUMMY", bonus: "Bonus Up To ₹25 - ₹250", url: "https://www.maxrummy88.com/?code=QUMTK2Q7RVH&t=1795908237", logo: "max-rummy.jpg" }
     ];
 
     const TOP4_NAMES = ["RUSH GALA", "SPIN RUMMY", "123 RUMMY", "VIP RUMMY"];
@@ -957,14 +959,6 @@
       });
     }
 
-    function getHost(url) {
-      try {
-        return new URL(url).hostname;
-      } catch (e) {
-        return "";
-      }
-    }
-
     function makeGlyphText(name) {
       if (name === "SPIN CRUSH") return "SC";
       if (name === "567 SLOTS") return "567";
@@ -1001,49 +995,21 @@
       glyph.textContent = makeGlyphText(game.name);
 
       const custom = game.logo && game.logo.trim() !== "" ? game.logo.trim() : "";
-      const host = getHost(game.url);
-
-      const sources = [];
-      if (custom) {
-        sources.push(custom);
-        if (game.name === "SPIN CRUSH") {
-          sources.push("spin-crush.png", "spin-crush.jpg");
-        } else if (game.name === "567 SLOTS") {
-          sources.push("567-slots.jpg", "567-slots.webp");
-        }
-      }
-      if (host && game.name !== "SPIN CRUSH" && game.name !== "567 SLOTS") {
-        sources.push("https://www.google.com/s2/favicons?domain=" + encodeURIComponent(host) + "&sz=128");
-        sources.push("https://icons.duckduckgo.com/ip3/" + encodeURIComponent(host) + ".ico");
-      }
-
-      if (!sources.length) {
+      if (!custom) {
         wrap.appendChild(glyph);
         return wrap;
       }
 
       glyph.style.display = "none";
       const img = document.createElement("img");
+      img.src = custom;
       img.alt = game.name;
       img.loading = "lazy";
 
-      let step = 0;
-      function showFallbackBadge() {
-        img.style.display = "none";
-        glyph.style.display = "flex";
-      }
-
-      function tryNextSource() {
-        if (step >= sources.length) {
-          showFallbackBadge();
-          return;
-        }
-        img.src = sources[step++];
-      }
-
       img.addEventListener("load", function () {
-        if (!img.naturalWidth || img.naturalWidth <= 16 || !img.naturalHeight || img.naturalHeight <= 16) {
-          tryNextSource();
+        if (!img.naturalWidth || img.naturalWidth <= 12) {
+          img.style.display = "none";
+          glyph.style.display = "flex";
         } else {
           img.style.display = "block";
           glyph.style.display = "none";
@@ -1051,12 +1017,12 @@
       });
 
       img.addEventListener("error", function () {
-        tryNextSource();
+        img.style.display = "none";
+        glyph.style.display = "flex";
       });
 
       wrap.appendChild(img);
       wrap.appendChild(glyph);
-      tryNextSource();
       return wrap;
     }
 
