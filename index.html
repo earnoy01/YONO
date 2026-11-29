@@ -418,19 +418,23 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      margin-bottom: 2px;
+      margin-bottom: 3px;
     }
 
     .app-offer {
-      font-size: 8.8px;
+      font-size: 8.6px;
       font-weight: 800;
       color: var(--lime);
-      min-height: 21px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      line-height: 1.15;
-      margin-bottom: 5px;
+      line-height: 1.2;
+      margin-bottom: 2px;
+    }
+
+    .app-min-wd {
+      font-size: 8px;
+      font-weight: 700;
+      color: var(--ink-sub);
+      line-height: 1.2;
+      margin-bottom: 6px;
     }
 
     .btn-dl-mini {
@@ -502,10 +506,17 @@
     }
 
     .line-bonus {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
       color: var(--lime);
       margin-top: 2px;
+    }
+
+    .line-min-wd {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--ink-sub);
+      margin-top: 1px;
     }
 
     .btn-dl-line {
@@ -854,70 +865,70 @@
 
   <script>
     const GAMES = [
-      { name: "RUSH GALA", bonus: "Bonus Up To ₹10 - ₹150", url: "https://rushgala.club/?code=E74NNSHCL2W&t=1795713975", logo: "rush-gala.jpg" },
-      { name: "SPIN RUMMY", bonus: "Bonus Up To ₹20 - ₹199", url: "https://spinrummy.vip/?code=7K9KAZ2GJXA&t=1795751695", logo: "spin-rummy.jpg" },
-      { name: "123 RUMMY", bonus: "Bonus Up To ₹10 - ₹100", url: "https://www.123rummy13.com/?code=HT997JCKU2R&t=1795775785", logo: "123-rummy.jpg" },
-      { name: "VIP RUMMY", bonus: "Bonus Up To ₹50 - ₹300", url: "https://viprummy1.com/?code=XSDPKE9GB3N&t=1795715526", logo: "vip-rummy.jpg" },
+      { name: "RUSH GALA", bonus: "Sign Up Bonus ₹10-100", minWd: "Min. Withdrawal ₹100", url: "https://rushgala.club/?code=E74NNSHCL2W&t=1795713975", logo: "rush-gala.jpg" },
+      { name: "SPIN RUMMY", bonus: "Sign Up Bonus ₹15-199", minWd: "Min. Withdrawal ₹100", url: "https://spinrummy.vip/?code=7K9KAZ2GJXA&t=1795751695", logo: "spin-rummy.jpg" },
+      { name: "123 RUMMY", bonus: "Sign Up Bonus ₹20-200", minWd: "Min. Withdrawal ₹100", url: "https://www.123rummy13.com/?code=HT997JCKU2R&t=1795775785", logo: "123-rummy.jpg" },
+      { name: "VIP RUMMY", bonus: "Sign Up Bonus ₹30-260", minWd: "Min. Withdrawal ₹100", url: "https://viprummy1.com/?code=XSDPKE9GB3N&t=1795715526", logo: "vip-rummy.jpg" },
 
-      { name: "SPIN 777", bonus: "Bonus Up To ₹10 - ₹199", url: "https://spin777ff.com/?code=7V9BLFF7ZT6&t=1795713500", logo: "spin-777.jpg" },
-      { name: "RUMMY 888", bonus: "Bonus Up To ₹50 - ₹200", url: "https://rummy888vip50.com/?code=7WTB45Y48G4&t=1795713798", logo: "rummy-888.jpg" },
-      { name: "YONO 777", bonus: "Bonus Up To ₹20 - ₹250", url: "https://yono777spins.net/?code=F9MFU9C9BYZ&t=1795714120", logo: "yono-777.jpg" },
-      { name: "SPIN GOLD", bonus: "Bonus Up To ₹15 - ₹180", url: "https://spingoldv.com/?code=HLT46KS8X1P&t=1795714301", logo: "spin-gold.jpg" },
-      { name: "101Z", bonus: "Bonus Up To ₹10 - ₹100", url: "https://101z11.com/?code=398CK5TX75E&t=1795714387", logo: "101z.jpg" },
-      { name: "YONO VIP", bonus: "Bonus Up To ₹51 - ₹500", url: "https://yonovipga.me/?code=3CRS7EVCQ9Q&t=1795714623", logo: "yono-vip.jpg" },
-      { name: "RUMBLE RUMMY", bonus: "Bonus Up To ₹25 - ₹199", url: "https://www.rumblerummy444.net/?code=UC043EQVT97&t=1795714804", logo: "rumble-rummy.jpg" },
-      { name: "RUMMY ZIP", bonus: "Bonus Up To ₹10 - ₹120", url: "https://rummyzip9.com/?code=AMJK6WRE&t=1795714920", logo: "rummy-zip.jpg" },
-      { name: "WIN RUMMT", bonus: "Bonus Up To ₹15 - ₹175", url: "https://www.winrummy39.com/?code=8JT35X58VL9&t=1795715707", logo: "win-rummy.jpg" },
-      { name: "JEET SPIN", bonus: "Bonus Up To ₹20 - ₹210", url: "https://www.jeetspin17.com/?code=SYHQ1BC5J45&t=1795715873", logo: "jeet-spin.jpg" },
-      { name: "SAGA SLOTS", bonus: "Bonus Up To ₹10 - ₹149", url: "https://www.sagaslots22.com/?code=41LRC82D1NN&t=1795744759", logo: "saga-slots.jpg" },
-      { name: "ABC RUMMY", bonus: "Bonus Up To ₹30 - ₹220", url: "https://www.abcrummy4.com/?code=75CG49U9G8C&t=1795774853", logo: "abc-rummy.jpg" },
-      { name: "SPIN CRUSH", bonus: "Bonus Up To ₹10 - ₹199", url: "https://bsiusagakaao.2sosbfgsnaosle02.com/?code=PYSJDX956FP&t=1795818974", logo: "spin-crush.jpg" },
-      { name: "567 SLOTS", bonus: "Bonus Up To ₹25 - ₹250", url: "https://join567slots.cc/?code=4NY9XBL6P2Z&t=1795775070", logo: "567-slots.jpg" },
-      { name: "MAHA GAMES", bonus: "Bonus Up To ₹50 - ₹350", url: "https://mahagames-52.com/?code=J24ZXG52D6H&t=1795775281", logo: "maha-games.jpg" },
-      { name: "SPIN 101", bonus: "Bonus Up To ₹10 - ₹101", url: "https://101-spin.com/?code=P4CHVSJRF4E&t=1795752945", logo: "spin-101.jpg" },
-      { name: "MONEY RUMMY", bonus: "Bonus Up To ₹35 - ₹280", url: "https://moneyrummyk.com/?code=T1XHHJZXMB5&t=1795775385", logo: "money-rummy.jpg" },
-      { name: "BINGO 101", bonus: "Bonus Up To ₹10 - ₹160", url: "https://bingoo101.help/?code=3WFPGCG5UQT&t=1795775543", logo: "bingo-101.jpg" },
-      { name: "JOY RUMMY", bonus: "Bonus Up To ₹40 - ₹240", url: "https://www.joyrummy9.com/?code=J5KPYT1WWTP&t=1795775731", logo: "joy-rummy.jpg" },
-      { name: "YN 777", bonus: "Bonus Up To ₹50 - ₹299", url: "https://www.yn077.com/?code=4SWBKP728KQ&t=1795775979", logo: "yn777.jpg" },
-      { name: "MBM BET", bonus: "Bonus Up To ₹25 - ₹200", url: "https://www.mbmbet9.com/?code=g9hQUFMWWYP&t=1795776321", logo: "mbm-bet.jpg" },
-      { name: "SHARE SLOTS", bonus: "Bonus Up To ₹10 - ₹185", url: "https://share0044.com/?code=YAZBA4CLL9G&t=1795776496", logo: "share-slots.jpg" },
-      { name: "NETA VIP", bonus: "Bonus Up To ₹51 - ₹400", url: "https://neta7.vip/?code=DR0HU9LSKHP&t=1795776650", logo: "neta-vip.jpg" },
-      { name: "RUMMY LUDO", bonus: "Bonus Up To ₹20 - ₹150", url: "https://rummyludo6.download/?code=UWPAPKN791A&t=1795777114", logo: "rummy-ludo.jpg" },
+      { name: "SPIN 777", bonus: "Sign Up Bonus ₹10-150", minWd: "Min. Withdrawal ₹100", url: "https://spin777ff.com/?code=7V9BLFF7ZT6&t=1795713500", logo: "spin-777.jpg" },
+      { name: "RUMMY 888", bonus: "Sign Up Bonus ₹25-220", minWd: "Min. Withdrawal ₹100", url: "https://rummy888vip50.com/?code=7WTB45Y48G4&t=1795713798", logo: "rummy-888.jpg" },
+      { name: "YONO 777", bonus: "Sign Up Bonus ₹20-250", minWd: "Min. Withdrawal ₹100", url: "https://yono777spins.net/?code=F9MFU9C9BYZ&t=1795714120", logo: "yono-777.jpg" },
+      { name: "SPIN GOLD", bonus: "Sign Up Bonus ₹15-180", minWd: "Min. Withdrawal ₹100", url: "https://spingoldv.com/?code=HLT46KS8X1P&t=1795714301", logo: "spin-gold.jpg" },
+      { name: "101Z", bonus: "Sign Up Bonus ₹10-120", minWd: "Min. Withdrawal ₹100", url: "https://101z11.com/?code=398CK5TX75E&t=1795714387", logo: "101z.jpg" },
+      { name: "YONO VIP", bonus: "Sign Up Bonus ₹50-350", minWd: "Min. Withdrawal ₹100", url: "https://yonovipga.me/?code=3CRS7EVCQ9Q&t=1795714623", logo: "yono-vip.jpg" },
+      { name: "RUMBLE RUMMY", bonus: "Sign Up Bonus ₹20-190", minWd: "Min. Withdrawal ₹100", url: "https://www.rumblerummy444.net/?code=UC043EQVT97&t=1795714804", logo: "rumble-rummy.jpg" },
+      { name: "RUMMY ZIP", bonus: "Sign Up Bonus ₹10-140", minWd: "Min. Withdrawal ₹100", url: "https://rummyzip9.com/?code=AMJK6WRE&t=1795714920", logo: "rummy-zip.jpg" },
+      { name: "WIN RUMMT", bonus: "Sign Up Bonus ₹15-191", minWd: "Min. Withdrawal ₹100", url: "https://www.winrummy39.com/?code=8JT35X58VL9&t=1795715707", logo: "win-rummy.jpg" },
+      { name: "JEET SPIN", bonus: "Sign Up Bonus ₹20-210", minWd: "Min. Withdrawal ₹100", url: "https://www.jeetspin17.com/?code=SYHQ1BC5J45&t=1795715873", logo: "jeet-spin.jpg" },
+      { name: "SAGA SLOTS", bonus: "Sign Up Bonus ₹10-149", minWd: "Min. Withdrawal ₹100", url: "https://www.sagaslots22.com/?code=41LRC82D1NN&t=1795744759", logo: "saga-slots.jpg" },
+      { name: "ABC RUMMY", bonus: "Sign Up Bonus ₹30-220", minWd: "Min. Withdrawal ₹100", url: "https://www.abcrummy4.com/?code=75CG49U9G8C&t=1795774853", logo: "abc-rummy.jpg" },
+      { name: "SPIN CRUSH", bonus: "Sign Up Bonus ₹10-199", minWd: "Min. Withdrawal ₹100", url: "https://bsiusagakaao.2sosbfgsnaosle02.com/?code=PYSJDX956FP&t=1795818974", logo: "spin-crush.jpg" },
+      { name: "567 SLOTS", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", url: "https://join567slots.cc/?code=4NY9XBL6P2Z&t=1795775070", logo: "567-slots.jpg" },
+      { name: "MAHA GAMES", bonus: "Sign Up Bonus ₹40-300", minWd: "Min. Withdrawal ₹100", url: "https://mahagames-52.com/?code=J24ZXG52D6H&t=1795775281", logo: "maha-games.jpg" },
+      { name: "SPIN 101", bonus: "Sign Up Bonus ₹10-101", minWd: "Min. Withdrawal ₹100", url: "https://101-spin.com/?code=P4CHVSJRF4E&t=1795752945", logo: "spin-101.jpg" },
+      { name: "MONEY RUMMY", bonus: "Sign Up Bonus ₹35-280", minWd: "Min. Withdrawal ₹100", url: "https://moneyrummyk.com/?code=T1XHHJZXMB5&t=1795775385", logo: "money-rummy.jpg" },
+      { name: "BINGO 101", bonus: "Sign Up Bonus ₹10-160", minWd: "Min. Withdrawal ₹100", url: "https://bingoo101.help/?code=3WFPGCG5UQT&t=1795775543", logo: "bingo-101.jpg" },
+      { name: "JOY RUMMY", bonus: "Sign Up Bonus ₹30-240", minWd: "Min. Withdrawal ₹100", url: "https://www.joyrummy9.com/?code=J5KPYT1WWTP&t=1795775731", logo: "joy-rummy.jpg" },
+      { name: "YN 777", bonus: "Sign Up Bonus ₹45-299", minWd: "Min. Withdrawal ₹100", url: "https://www.yn077.com/?code=4SWBKP728KQ&t=1795775979", logo: "yn777.jpg" },
+      { name: "MBM BET", bonus: "Sign Up Bonus ₹25-200", minWd: "Min. Withdrawal ₹100", url: "https://www.mbmbet9.com/?code=g9hQUFMWWYP&t=1795776321", logo: "mbm-bet.jpg" },
+      { name: "SHARE SLOTS", bonus: "Sign Up Bonus ₹15-185", minWd: "Min. Withdrawal ₹100", url: "https://share0044.com/?code=YAZBA4CLL9G&t=1795776496", logo: "share-slots.jpg" },
+      { name: "NETA VIP", bonus: "Sign Up Bonus ₹50-320", minWd: "Min. Withdrawal ₹100", url: "https://neta7.vip/?code=DR0HU9LSKHP&t=1795776650", logo: "neta-vip.jpg" },
+      { name: "RUMMY LUDO", bonus: "Sign Up Bonus ₹20-150", minWd: "Min. Withdrawal ₹100", url: "https://rummyludo6.download/?code=UWPAPKN791A&t=1795777114", logo: "rummy-ludo.jpg" },
 
-      { name: "YONO RUMMY", bonus: "Bonus Up To ₹20 - ₹250", url: "https://yonorummy070.com/?code=VIP4ELJ3NT9&t=1795866014", logo: "yono-rummy.jpg" },
-      { name: "YONO GAMES", bonus: "Bonus Up To ₹20 - ₹250", url: "https://www.youonogameearn.com/?code=GK1N3SE4LU1&t=1795866548", logo: "yono-games.jpg" },
-      { name: "CLUB INR", bonus: "Bonus Up To ₹20 - ₹250", url: "https://clubinrvip1.vip/?code=9VC5TDHHWXG&t=1795902117", logo: "club-inr.jpg" },
-      { name: "BOSS RUMMY", bonus: "Bonus Up To ₹25 - ₹220", url: "https://www.bossrummyll.com/?code=9HFRJEQJVRW&t=1795902781", logo: "boss-rummy.jpg" },
-      { name: "HINDI 777", bonus: "Bonus Up To ₹20 - ₹250", url: "https://www.hindi777agent4.com/?code=7LFULFZU53W&t=1795903018", logo: "hindi-777.jpg" },
-      { name: "JAIHO WIN", bonus: "Bonus Up To ₹25 - ₹250", url: "https://www.jaihowin12.com/?code=1XNMA3RTXLW&t=1795903068", logo: "jaiho-win.jpg" },
-      { name: "HI RUMMY", bonus: "Bonus Up To ₹20 - ₹200", url: "https://joinhirummy.cc/?code=RX38SEXW5F9&t=1795903229", logo: "hi-rummy.jpg" },
-      { name: "LOVE RUMMY", bonus: "Bonus Up To ₹20 - ₹200", url: "https://www.loverummy1.com/?code=AFCJ4EA8WYN&t=1795903276", logo: "love-rummy.jpg" },
-      { name: "DHAN GAME", bonus: "Bonus Up To ₹25 - ₹250", url: "https://www.dhangameaccount.com/?code=L2VJT9CV1T6&t=1795903420", logo: "dhan-game.jpg" },
-      { name: "JAIHO", bonus: "Bonus Up To ₹25 - ₹250", url: "https://jaihoreferral10.com/?code=AZDHH786EPP&t=1795903750", logo: "jaiho.jpg" },
-      { name: "789 JACKPOT", bonus: "Bonus Up To ₹25 - ₹300", url: "https://join789jackpots.cc/?code=S3M7WPLCMBA&t=1795904747", logo: "789-jackpot.jpg" },
-      { name: "RUMMY 91", bonus: "Bonus Up To ₹20 - ₹200", url: "https://www.crummy91.com/?code=4KT9W1FTL2R&t=1795904909", logo: "rummy-91.jpg" },
-      { name: "IND RUMMY", bonus: "Bonus Up To ₹20 - ₹200", url: "https://p-pg.com/?code=2BAWWLRFQZW&t=1795905259", logo: "ind-rummy.jpg" },
-      { name: "INR RUMMY", bonus: "Bonus Up To ₹20 - ₹200", url: "https://inrrummy.id/?code=JMQFMX95KTV&t=1795905556", logo: "inr-rummy.jpg" },
-      { name: "OK RUMMY", bonus: "Bonus Up To ₹20 - ₹200", url: "https://www.okrummy46.com/?code=H2GJ7LBC4Z5&t=1795905679", logo: "ok-rummy.jpg" },
-      { name: "SLOT WINNER", bonus: "Bonus Up To ₹25 - ₹250", url: "https://slotswinnerv.com/?code=K4EVZB2NYLZ&t=1795905769", logo: "slots-winner.jpg" },
-      { name: "SPIN WINNER", bonus: "Bonus Up To ₹25 - ₹250", url: "https://asspinwinner.com/?code=SDNDA1J4RJ6&t=1795906781", logo: "spin-winner.jpg" },
-      { name: "YONO ARCADE", bonus: "Bonus Up To ₹20 - ₹250", url: "https://uonoreferral5.com/?code=96LCHE4KUHA&t=1795906922", logo: "yono-arcade.jpg" },
-      { name: "CASH RUMMY", bonus: "Bonus Up To ₹20 - ₹200", url: "https://www.cashrummy77.com/?code=M3JJLC9S&t=1795907182", logo: "cash-rummy.jpg" },
-      { name: "SLOTS SPIN", bonus: "Bonus Up To ₹25 - ₹250", url: "https://slotsspinp.com/?code=XJBMKBHGLLX&t=1795907506", logo: "slots-spin.jpg" },
-      { name: "IND CLUB", bonus: "Bonus Up To ₹25 - ₹250", url: "https://indclubhhh.com/?code=W23FHMKEC5G&t=1795907937", logo: "ind-club.jpg" },
-      { name: "MAX RUMMY", bonus: "Bonus Up To ₹25 - ₹250", url: "https://www.maxrummy88.com/?code=QUMTK2Q7RVH&t=1795908237", logo: "max-rummy.jpg" },
+      { name: "YONO RUMMY", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", url: "https://yonorummy070.com/?code=VIP4ELJ3NT9&t=1795866014", logo: "yono-rummy.jpg" },
+      { name: "YONO GAMES", bonus: "Sign Up Bonus ₹20-240", minWd: "Min. Withdrawal ₹100", url: "https://www.youonogameearn.com/?code=GK1N3SE4LU1&t=1795866548", logo: "yono-games.jpg" },
+      { name: "CLUB INR", bonus: "Sign Up Bonus ₹20-230", minWd: "Min. Withdrawal ₹100", url: "https://clubinrvip1.vip/?code=9VC5TDHHWXG&t=1795902117", logo: "club-inr.jpg" },
+      { name: "BOSS RUMMY", bonus: "Sign Up Bonus ₹25-220", minWd: "Min. Withdrawal ₹100", url: "https://www.bossrummyll.com/?code=9HFRJEQJVRW&t=1795902781", logo: "boss-rummy.jpg" },
+      { name: "HINDI 777", bonus: "Sign Up Bonus ₹20-250", minWd: "Min. Withdrawal ₹100", url: "https://www.hindi777agent4.com/?code=7LFULFZU53W&t=1795903018", logo: "hindi-777.jpg" },
+      { name: "JAIHO WIN", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", url: "https://www.jaihowin12.com/?code=1XNMA3RTXLW&t=1795903068", logo: "jaiho-win.jpg" },
+      { name: "HI RUMMY", bonus: "Sign Up Bonus ₹15-190", minWd: "Min. Withdrawal ₹100", url: "https://joinhirummy.cc/?code=RX38SEXW5F9&t=1795903229", logo: "hi-rummy.jpg" },
+      { name: "LOVE RUMMY", bonus: "Sign Up Bonus ₹20-200", minWd: "Min. Withdrawal ₹100", url: "https://www.loverummy1.com/?code=AFCJ4EA8WYN&t=1795903276", logo: "love-rummy.jpg" },
+      { name: "DHAN GAME", bonus: "Sign Up Bonus ₹30-260", minWd: "Min. Withdrawal ₹100", url: "https://www.dhangameaccount.com/?code=L2VJT9CV1T6&t=1795903420", logo: "dhan-game.jpg" },
+      { name: "JAIHO", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", url: "https://jaihoreferral10.com/?code=AZDHH786EPP&t=1795903750", logo: "jaiho.jpg" },
+      { name: "789 JACKPOT", bonus: "Sign Up Bonus ₹35-290", minWd: "Min. Withdrawal ₹100", url: "https://join789jackpots.cc/?code=S3M7WPLCMBA&t=1795904747", logo: "789-jackpot.jpg" },
+      { name: "RUMMY 91", bonus: "Sign Up Bonus ₹20-200", minWd: "Min. Withdrawal ₹100", url: "https://www.crummy91.com/?code=4KT9W1FTL2R&t=1795904909", logo: "rummy-91.jpg" },
+      { name: "IND RUMMY", bonus: "Sign Up Bonus ₹15-180", minWd: "Min. Withdrawal ₹100", url: "https://p-pg.com/?code=2BAWWLRFQZW&t=1795905259", logo: "ind-rummy.jpg" },
+      { name: "INR RUMMY", bonus: "Sign Up Bonus ₹20-200", minWd: "Min. Withdrawal ₹100", url: "https://inrrummy.id/?code=JMQFMX95KTV&t=1795905556", logo: "inr-rummy.jpg" },
+      { name: "OK RUMMY", bonus: "Sign Up Bonus ₹20-210", minWd: "Min. Withdrawal ₹100", url: "https://www.okrummy46.com/?code=H2GJ7LBC4Z5&t=1795905679", logo: "ok-rummy.jpg" },
+      { name: "SLOT WINNER", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", url: "https://slotswinnerv.com/?code=K4EVZB2NYLZ&t=1795905769", logo: "slots-winner.jpg" },
+      { name: "SPIN WINNER", bonus: "Sign Up Bonus ₹25-240", minWd: "Min. Withdrawal ₹100", url: "https://asspinwinner.com/?code=SDNDA1J4RJ6&t=1795906781", logo: "spin-winner.jpg" },
+      { name: "YONO ARCADE", bonus: "Sign Up Bonus ₹20-250", minWd: "Min. Withdrawal ₹100", url: "https://uonoreferral5.com/?code=96LCHE4KUHA&t=1795906922", logo: "yono-arcade.jpg" },
+      { name: "CASH RUMMY", bonus: "Sign Up Bonus ₹15-199", minWd: "Min. Withdrawal ₹100", url: "https://www.cashrummy77.com/?code=M3JJLC9S&t=1795907182", logo: "cash-rummy.jpg" },
+      { name: "SLOTS SPIN", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", url: "https://slotsspinp.com/?code=XJBMKBHGLLX&t=1795907506", logo: "slots-spin.jpg" },
+      { name: "IND CLUB", bonus: "Sign Up Bonus ₹30-260", minWd: "Min. Withdrawal ₹100", url: "https://indclubhhh.com/?code=W23FHMKEC5G&t=1795907937", logo: "ind-club.jpg" },
+      { name: "MAX RUMMY", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", url: "https://www.maxrummy88.com/?code=QUMTK2Q7RVH&t=1795908237", logo: "max-rummy.jpg" },
 
-      { name: "GAME RUMMY", bonus: "Bonus Up To ₹20 - ₹200", url: "https://t.me/earnoy", logo: "game-rummy.jpg" },
-      { name: "GOGO RUMMY", bonus: "Bonus Up To ₹20 - ₹200", url: "https://t.me/earnoy", logo: "gogo-rummy.jpg" },
-      { name: "GOLD RUMMY", bonus: "Bonus Up To ₹25 - ₹250", url: "https://t.me/earnoy", logo: "gold-rummy.jpg" },
-      { name: "IND SLOTS", bonus: "Bonus Up To ₹20 - ₹250", url: "https://t.me/earnoy", logo: "ind-slots.jpg" },
-      { name: "JAIHO 777", bonus: "Bonus Up To ₹25 - ₹250", url: "https://t.me/earnoy", logo: "jaiho-777.jpg" },
-      { name: "JAIHO ARCADE", bonus: "Bonus Up To ₹20 - ₹250", url: "https://t.me/earnoy", logo: "jaiho-arcade.jpg" },
-      { name: "JAIHO RUMMY", bonus: "Bonus Up To ₹20 - ₹220", url: "https://t.me/earnoy", logo: "jaiho-rummy.jpg" },
-      { name: "JAIHO SLOTS", bonus: "Bonus Up To ₹25 - ₹250", url: "https://t.me/earnoy", logo: "jaiho-slots.jpg" },
-      { name: "JAIHO SPIN", bonus: "Bonus Up To ₹20 - ₹200", url: "https://t.me/earnoy", logo: "jaiho-spin.jpg" },
-      { name: "YES SPIN", bonus: "Bonus Up To ₹15 - ₹180", url: "https://t.me/earnoy", logo: "yes-spin.jpg" },
-      { name: "YONO SLOTS", bonus: "Bonus Up To ₹20 - ₹250", url: "https://t.me/earnoy", logo: "yono-slots.jpg" }
+      { name: "GAME RUMMY", bonus: "Sign Up Bonus ₹15-170", minWd: "Min. Withdrawal ₹100", url: "https://t.me/earnoy", logo: "game-rummy.jpg" },
+      { name: "GOGO RUMMY", bonus: "Sign Up Bonus ₹20-200", minWd: "Min. Withdrawal ₹100", url: "https://t.me/earnoy", logo: "gogo-rummy.jpg" },
+      { name: "GOLD RUMMY", bonus: "Sign Up Bonus ₹30-250", minWd: "Min. Withdrawal ₹100", url: "https://t.me/earnoy", logo: "gold-rummy.jpg" },
+      { name: "IND SLOTS", bonus: "Sign Up Bonus ₹20-230", minWd: "Min. Withdrawal ₹100", url: "https://t.me/earnoy", logo: "ind-slots.jpg" },
+      { name: "JAIHO 777", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", url: "https://t.me/earnoy", logo: "jaiho-777.jpg" },
+      { name: "JAIHO ARCADE", bonus: "Sign Up Bonus ₹20-240", minWd: "Min. Withdrawal ₹100", url: "https://t.me/earnoy", logo: "jaiho-arcade.jpg" },
+      { name: "JAIHO RUMMY", bonus: "Sign Up Bonus ₹20-220", minWd: "Min. Withdrawal ₹100", url: "https://t.me/earnoy", logo: "jaiho-rummy.jpg" },
+      { name: "JAIHO SLOTS", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", url: "https://t.me/earnoy", logo: "jaiho-slots.jpg" },
+      { name: "JAIHO SPIN", bonus: "Sign Up Bonus ₹15-190", minWd: "Min. Withdrawal ₹100", url: "https://t.me/earnoy", logo: "jaiho-spin.jpg" },
+      { name: "YES SPIN", bonus: "Sign Up Bonus ₹10-160", minWd: "Min. Withdrawal ₹100", url: "https://t.me/earnoy", logo: "yes-spin.jpg" },
+      { name: "YONO SLOTS", bonus: "Sign Up Bonus ₹20-250", minWd: "Min. Withdrawal ₹100", url: "https://t.me/earnoy", logo: "yono-slots.jpg" }
     ];
 
     const TOP4_NAMES = ["RUSH GALA", "SPIN RUMMY", "123 RUMMY", "VIP RUMMY"];
@@ -1057,6 +1068,10 @@
       bonusDiv.className = "app-offer";
       bonusDiv.textContent = game.bonus;
 
+      const minWdDiv = document.createElement("div");
+      minWdDiv.className = "app-min-wd";
+      minWdDiv.textContent = game.minWd || "Min. Withdrawal ₹100";
+
       const dlBtn = document.createElement("a");
       dlBtn.href = game.url;
       dlBtn.target = "_blank";
@@ -1067,6 +1082,7 @@
       card.appendChild(imgLink);
       card.appendChild(nameDiv);
       card.appendChild(bonusDiv);
+      card.appendChild(minWdDiv);
       card.appendChild(dlBtn);
       return card;
     }
@@ -1099,8 +1115,13 @@
       offerDiv.className = "line-bonus";
       offerDiv.textContent = game.bonus;
 
+      const minWdDiv = document.createElement("div");
+      minWdDiv.className = "line-min-wd";
+      minWdDiv.textContent = game.minWd || "Min. Withdrawal ₹100";
+
       info.appendChild(titleDiv);
       info.appendChild(offerDiv);
+      info.appendChild(minWdDiv);
 
       left.appendChild(noDiv);
       left.appendChild(imgLink);
@@ -1139,7 +1160,7 @@
       document.getElementById("clearInpBtn").style.display = q ? "block" : "none";
 
       const isMatch = function (g) {
-        return g.name.toLowerCase().includes(q) || g.bonus.toLowerCase().includes(q);
+        return g.name.toLowerCase().includes(q) || g.bonus.toLowerCase().includes(q) || (g.minWd || "").toLowerCase().includes(q);
       };
 
       const top4Raw = GAMES.filter(function (g) {
