@@ -377,8 +377,8 @@
     }
 
     .home-big-card .app-thumb {
-      width: 68px;
-      height: 68px;
+      width: 66px;
+      height: 66px;
       border-radius: 14px;
       margin-bottom: 8px;
     }
@@ -438,8 +438,8 @@
     }
 
     .app-thumb {
-      width: 56px;
-      height: 56px;
+      width: 52px;
+      height: 52px;
       border-radius: 12px;
       background: #0f172a;
       border: 1px solid rgba(140, 230, 0, 0.35);
@@ -466,7 +466,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 0.4px;
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
@@ -925,7 +925,7 @@
       let idx = 0;
 
       img.addEventListener("load", function () {
-        if (img.naturalWidth <= 24) {
+        if (!img.naturalWidth || img.naturalWidth <= 12) {
           if (idx < fallbacks.length) {
             img.src = fallbacks[idx++];
           } else {
@@ -1001,7 +1001,7 @@
         }
       }
       if (host && game.name !== "SPIN CRUSH" && game.name !== "567 SLOTS") {
-        sources.push("https://www.google.com/s2/favicons?domain=" + encodeURIComponent(host) + "&sz=256");
+        sources.push("https://www.google.com/s2/favicons?domain=" + encodeURIComponent(host) + "&sz=128");
         sources.push("https://icons.duckduckgo.com/ip3/" + encodeURIComponent(host) + ".ico");
       }
 
@@ -1013,8 +1013,7 @@
       glyph.style.display = "none";
       const img = document.createElement("img");
       img.alt = game.name;
-      img.loading = "eager";
-      img.decoding = "sync";
+      img.loading = "lazy";
 
       let step = 0;
       function showFallbackBadge() {
@@ -1031,7 +1030,7 @@
       }
 
       img.addEventListener("load", function () {
-        if (!img.naturalWidth || img.naturalWidth < 64 || !img.naturalHeight || img.naturalHeight < 64) {
+        if (!img.naturalWidth || img.naturalWidth <= 12) {
           tryNextSource();
         } else {
           img.style.display = "block";
