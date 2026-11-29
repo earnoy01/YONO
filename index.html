@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ALL YONO GAMES - EARNOY VIP Hub</title>
   <style>
     :root {
@@ -1725,6 +1725,73 @@
 
     let activeTab = "home";
     let selectedGameName = "";
+    let subViewOpen = false;
+    let ignoringPopState = false;
+
+    function isSubViewVisible() {
+      return document.getElementById("viewGameDetail").style.display === "block" ||
+        document.getElementById("viewTelegramHub").style.display === "block";
+    }
+
+    function pushSubViewHistory() {
+      if (!subViewOpen && window.history && typeof window.history.pushState === "function") {
+        try {
+          window.history.pushState({ earnoySubView: true, tab: activeTab }, "");
+          subViewOpen = true;
+        } catch (e) {}
+      }
+    }
+
+    function hideSubViewsOnly(scrollTop) {
+      subViewOpen = false;
+      document.getElementById("viewGameDetail").style.display = "none";
+      document.getElementById("viewTelegramHub").style.display = "none";
+      document.getElementById("directoryContainer").style.display = "block";
+      document.getElementById("viewHome").style.display = activeTab === "home" ? "block" : "none";
+      document.getElementById("viewAllApps").style.display = activeTab === "all" ? "block" : "none";
+      document.getElementById("viewNewYono").style.display = activeTab === "new" ? "block" : "none";
+
+      document.querySelectorAll(".dock-item").forEach(function (el) {
+        el.classList.remove("active");
+      });
+      const currentDock = document.getElementById("tab-" + activeTab);
+      if (currentDock) currentDock.classList.add("active");
+
+      renderDirectory();
+      if (scrollTop !== false) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function closeSubView() {
+      if (!isSubViewVisible()) {
+        hideSubViewsOnly(true);
+        return;
+      }
+      if (subViewOpen && window.history && window.history.length > 1) {
+        subViewOpen = false;
+        hideSubViewsOnly(true);
+        try {
+          ignoringPopState = true;
+          window.history.back();
+          setTimeout(function () { ignoringPopState = false; }, 120);
+        } catch (e) {
+          ignoringPopState = false;
+        }
+      } else {
+        hideSubViewsOnly(true);
+      }
+    }
+
+    window.addEventListener("popstate", function () {
+      if (ignoringPopState) {
+        ignoringPopState = false;
+        return;
+      }
+      if (isSubViewVisible()) {
+        hideSubViewsOnly(true);
+      }
+    });
 
     function isWhiteActive() {
       return document.documentElement.classList.contains("white-screen") ||
@@ -1764,7 +1831,7 @@
       let idx = 0;
 
       img.addEventListener("load", function () {
-        if (img.naturalWidth <= 16) {
+        if (!img.naturalWidth || img.naturalWidth <= 16) {
           if (idx < fallbacks.length) {
             img.src = fallbacks[idx++];
           } else {
@@ -1868,6 +1935,7 @@
     }
 
     function openTelegramHubView() {
+      pushSubViewHistory();
       document.getElementById("directoryContainer").style.display = "none";
       document.getElementById("viewGameDetail").style.display = "none";
       document.getElementById("viewTelegramHub").style.display = "block";
@@ -1883,6 +1951,7 @@
 
     function openGameDetailPage(game, cardEl) {
       applyGlowSelection(cardEl, game.name);
+      pushSubViewHistory();
 
       document.getElementById("directoryContainer").style.display = "none";
       document.getElementById("viewTelegramHub").style.display = "none";
@@ -1917,18 +1986,24 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function closeSubView() {
-      document.getElementById("viewGameDetail").style.display = "none";
-      document.getElementById("viewTelegramHub").style.display = "none";
-      document.getElementById("directoryContainer").style.display = "block";
-      setTab(activeTab, true);
+    function triggerSafeExternalLink(url) {
+      const targetUrl = url || "https://t.me/earnoy";
+      const opened = window.open(targetUrl, "_blank", "noopener,noreferrer");
+      if (!opened) {
+        const a = document.createElement("a");
+        a.href = targetUrl;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      }
     }
 
     function handleDownloadAction(game, cardEl, directDownload) {
       if (directDownload) {
         applyGlowSelection(cardEl, game.name);
-        const targetUrl = game.url || "https://t.me/earnoy";
-        window.open(targetUrl, "_blank", "noopener,noreferrer");
+        triggerSafeExternalLink(game.url);
         return;
       }
       openGameDetailPage(game, cardEl);
@@ -2196,6 +2271,7 @@
 
     function setTab(tab, scrollTop) {
       activeTab = tab;
+      subViewOpen = false;
       document.getElementById("viewGameDetail").style.display = "none";
       document.getElementById("viewTelegramHub").style.display = "none";
       document.getElementById("directoryContainer").style.display = "block";
