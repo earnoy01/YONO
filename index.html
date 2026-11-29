@@ -6,35 +6,35 @@
   <title>ALL YONO GAMES - EARNOY VIP Hub</title>
   <style>
     :root {
-      --bg-app: #05070c;
-      --bg-panel: #0d121d;
-      --bg-tile: #141b2c;
-      --line: #1f293d;
+      --bg-app: #060911;
+      --bg-panel: #0e1422;
+      --bg-tile: #141c2f;
+      --line: #233049;
       --ink-main: #f8fafc;
       --ink-sub: #94a3b8;
       --ink-dim: #64748b;
       --lime: #8ce600;
       --lime-bg: rgba(140, 230, 0, 0.14);
-      --brand-grad: linear-gradient(90deg, #1e293b 0%, #3f6212 42%, #a3e635 92%);
+      --brand-grad: linear-gradient(90deg, #e2e8f0 0%, #a3e635 55%, #4ade80 100%);
       --emerald: #16a34a;
       --emerald-dark: #15803d;
-      --card-shadow: 0 12px 26px rgba(0, 0, 0, 0.48);
+      --card-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
     }
 
     body.bright-theme {
-      --bg-app: #ffffff;
-      --bg-panel: #f8fafc;
-      --bg-tile: #ffffff;
+      --bg-app: #f8fafc;
+      --bg-panel: #ffffff;
+      --bg-tile: #f1f5f9;
       --line: #cbd5e1;
       --ink-main: #0f172a;
       --ink-sub: #334155;
       --ink-dim: #64748b;
       --lime: #15803d;
       --lime-bg: rgba(21, 128, 61, 0.12);
-      --brand-grad: linear-gradient(90deg, #1e293b 0%, #15803d 92%);
+      --brand-grad: linear-gradient(90deg, #0f172a 0%, #15803d 100%);
       --emerald: #16a34a;
       --emerald-dark: #15803d;
-      --card-shadow: 0 6px 18px rgba(15, 23, 42, 0.07);
+      --card-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
     }
 
     * {
@@ -52,7 +52,7 @@
     body {
       background-color: var(--bg-app);
       color: var(--ink-main);
-      padding-bottom: 146px;
+      padding-bottom: 148px;
       line-height: 1.45;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
@@ -111,27 +111,25 @@
     .brand-frame {
       width: 44px;
       height: 44px;
-      border-radius: 12px;
-      background: #042414;
-      border: 1.5px solid #4d7c0f;
+      border-radius: 13px;
+      background: #052214;
+      border: 1.5px solid rgba(140, 230, 0, 0.55);
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
       flex-shrink: 0;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
     }
 
     .brand-frame img {
       width: 100%;
       height: 100%;
-      object-fit: contain;
-      image-rendering: -webkit-optimize-contrast;
+      object-fit: cover;
       display: block;
     }
 
     .brand-code {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 900;
       color: #a3e635;
       display: flex;
@@ -175,7 +173,7 @@
       background-color: var(--bg-tile);
       border: 1px solid var(--line);
       color: var(--ink-main);
-      border-radius: 9px;
+      border-radius: 10px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -195,7 +193,7 @@
     .tg-top-link {
       background: linear-gradient(135deg, #0284c7, #0369a1);
       color: #ffffff;
-      border-radius: 9px;
+      border-radius: 10px;
       padding: 8px 11px;
       font-size: 11.5px;
       font-weight: 800;
@@ -213,10 +211,10 @@
     .hero-panel {
       background: linear-gradient(155deg, var(--bg-panel), var(--bg-tile));
       border: 1px solid var(--line);
+      border-left: 4px solid var(--lime);
       border-radius: 16px;
       padding: 16px 14px;
       margin-bottom: 12px;
-      text-align: center;
       box-shadow: var(--card-shadow);
     }
 
@@ -224,10 +222,10 @@
       display: inline-block;
       background-color: var(--lime-bg);
       color: var(--lime);
-      border: 1px solid var(--lime);
-      font-size: 10.5px;
+      border: 1px solid rgba(140, 230, 0, 0.45);
+      font-size: 10px;
       font-weight: 900;
-      padding: 4px 12px;
+      padding: 3px 10px;
       border-radius: 999px;
       margin-bottom: 8px;
       letter-spacing: 0.5px;
@@ -235,9 +233,9 @@
     }
 
     .hero-panel h2 {
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 900;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.3px;
       margin-bottom: 5px;
     }
 
@@ -245,9 +243,6 @@
       font-size: 12px;
       color: var(--ink-sub);
       margin-bottom: 12px;
-      max-width: 520px;
-      margin-left: auto;
-      margin-right: auto;
     }
 
     .tg-banner-btn {
@@ -262,7 +257,7 @@
       color: #ffffff;
       font-size: 12.5px;
       font-weight: 800;
-      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.3);
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.28);
     }
 
     /* Search */
@@ -322,7 +317,7 @@
     }
 
     .box-card.all-apps-style {
-      border-top: 3px solid #8b5cf6;
+      border-top: 3px solid var(--lime);
     }
 
     .box-head {
@@ -345,7 +340,7 @@
     .num-pill {
       background-color: var(--lime-bg);
       color: var(--lime);
-      border: 1px solid var(--lime);
+      border: 1px solid rgba(140, 230, 0, 0.4);
       font-size: 11px;
       font-weight: 800;
       padding: 1px 8px;
@@ -362,7 +357,7 @@
     .app-tile {
       background-color: var(--bg-tile);
       border: 1px solid var(--line);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 8px 5px;
       display: flex;
       flex-direction: column;
@@ -376,17 +371,19 @@
       border-color: var(--lime);
     }
 
+    /* Distinct Rounded-Square Icon Style */
     .app-thumb {
-      width: 48px;
-      height: 48px;
-      border-radius: 11px;
-      background: #0f172a;
-      border: 1px solid rgba(140, 230, 0, 0.35);
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background: #0b101b;
+      border: 1.5px solid rgba(148, 163, 184, 0.28);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04), 0 4px 10px rgba(0, 0, 0, 0.35);
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 5px;
+      margin-bottom: 6px;
       flex-shrink: 0;
       position: relative;
     }
@@ -394,8 +391,7 @@
     .app-thumb img {
       width: 100%;
       height: 100%;
-      object-fit: contain;
-      image-rendering: -webkit-optimize-contrast;
+      object-fit: cover;
       display: block;
     }
 
@@ -422,7 +418,7 @@
     }
 
     .app-offer {
-      font-size: 8.6px;
+      font-size: 8.5px;
       font-weight: 800;
       color: var(--lime);
       line-height: 1.2;
@@ -444,7 +440,7 @@
       font-size: 9px;
       font-weight: 800;
       padding: 5px 2px;
-      border-radius: 6px;
+      border-radius: 8px;
       text-align: center;
     }
 
@@ -452,7 +448,7 @@
       background-color: var(--emerald-dark);
     }
 
-    /* 1-Column List */
+    /* 1-Column List (Reference-inspired Row Layout) */
     .one-per-line {
       display: flex;
       flex-direction: column;
@@ -462,8 +458,8 @@
     .line-card {
       background-color: var(--bg-tile);
       border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 9px 11px;
+      border-radius: 14px;
+      padding: 10px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -479,7 +475,7 @@
     .line-left {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
       min-width: 0;
       flex: 1;
     }
@@ -492,31 +488,43 @@
       text-align: center;
     }
 
+    .line-card .app-thumb {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      margin-bottom: 0;
+    }
+
     .line-info {
       min-width: 0;
       flex: 1;
     }
 
     .line-name {
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 900;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .line-bonus {
-      font-size: 10.5px;
-      font-weight: 800;
+    .line-bonus-tag {
+      display: inline-block;
+      background-color: var(--lime-bg);
       color: var(--lime);
-      margin-top: 2px;
+      border: 1px solid rgba(140, 230, 0, 0.35);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 6px;
+      margin-top: 3px;
     }
 
     .line-min-wd {
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: 700;
       color: var(--ink-sub);
-      margin-top: 1px;
+      margin-top: 3px;
     }
 
     .btn-dl-line {
@@ -524,8 +532,8 @@
       color: #ffffff;
       font-size: 11.5px;
       font-weight: 800;
-      padding: 8px 13px;
-      border-radius: 8px;
+      padding: 8px 14px;
+      border-radius: 10px;
       white-space: nowrap;
       flex-shrink: 0;
     }
@@ -651,7 +659,7 @@
       text-shadow: 0 0 8px rgba(250, 204, 21, 0.75);
     }
 
-    /* Clean 4-Item Bottom Dock */
+    /* 5-Item Bottom Dock (Home, All Apps, New Yono, Search, Telegram) */
     .nav-dock {
       position: fixed;
       bottom: 0;
@@ -661,10 +669,10 @@
       background-color: var(--bg-panel);
       border-top: 1px solid var(--line);
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       align-items: center;
-      gap: 6px;
-      padding: 4px 8px;
+      gap: 4px;
+      padding: 4px 6px;
       z-index: 100;
       box-shadow: var(--card-shadow);
     }
@@ -672,17 +680,17 @@
     .dock-item {
       background: transparent;
       border: 1px solid transparent;
-      border-radius: 11px;
+      border-radius: 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
+      gap: 2px;
       color: var(--ink-sub);
-      font-size: 10.5px;
+      font-size: 9.8px;
       font-weight: 800;
       cursor: pointer;
-      padding: 4px;
+      padding: 4px 2px;
       transition: all 0.18s ease;
     }
 
@@ -693,16 +701,16 @@
     }
 
     .dock-ico {
-      width: 22px;
-      height: 22px;
+      width: 20px;
+      height: 20px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
     }
 
     .dock-ico svg {
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
       stroke: currentColor;
       fill: none;
       stroke-width: 2.2;
@@ -755,7 +763,7 @@
     </section>
 
     <!-- Search -->
-    <div class="search-bar">
+    <div class="search-bar" id="searchSection">
       <span class="search-loupe">&#128269;</span>
       <input type="text" id="searchInp" class="search-box-inp" placeholder="Search Rush Gala, Spin Rummy, 123 Rummy, VIP Rummy..." />
       <button type="button" class="search-clear-btn" id="clearInpBtn">Clear</button>
@@ -811,7 +819,7 @@
         </div>
       </div>
       <p class="foot-summary">
-        Independent app &amp; bonus range directory by EARNOY with quick navigation across Home, All Apps, New Yono, and Telegram.
+        Independent app &amp; bonus range directory by EARNOY with quick navigation across Home, All Apps, New Yono, Search, and Telegram.
       </p>
       <div class="foot-links">
         <a href="#top" id="footLinkHome">Home</a>
@@ -835,7 +843,7 @@
     </div>
   </div>
 
-  <!-- Bottom Dock: Home, All Apps, New Yono, Telegram -->
+  <!-- Bottom Dock: Home, All Apps, New Yono, Search, Telegram -->
   <nav class="nav-dock">
     <button type="button" class="dock-item active" id="tab-home">
       <span class="dock-ico">
@@ -854,6 +862,12 @@
         <svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
       </span>
       <span>New Yono</span>
+    </button>
+    <button type="button" class="dock-item" id="tab-search">
+      <span class="dock-ico">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+      </span>
+      <span>Search</span>
     </button>
     <a href="https://t.me/earnoy" target="_blank" rel="noopener noreferrer" class="dock-item">
       <span class="dock-ico">
@@ -1077,7 +1091,7 @@
       dlBtn.target = "_blank";
       dlBtn.rel = "noopener noreferrer";
       dlBtn.className = "btn-dl-mini";
-      dlBtn.textContent = "DOWNLOAD";
+      dlBtn.textContent = "Download";
 
       card.appendChild(imgLink);
       card.appendChild(nameDiv);
@@ -1111,8 +1125,8 @@
       titleDiv.className = "line-name";
       titleDiv.textContent = game.name;
 
-      const offerDiv = document.createElement("div");
-      offerDiv.className = "line-bonus";
+      const offerDiv = document.createElement("span");
+      offerDiv.className = "line-bonus-tag";
       offerDiv.textContent = game.bonus;
 
       const minWdDiv = document.createElement("div");
@@ -1132,7 +1146,7 @@
       dlBtn.target = "_blank";
       dlBtn.rel = "noopener noreferrer";
       dlBtn.className = "btn-dl-line";
-      dlBtn.textContent = "DOWNLOAD";
+      dlBtn.textContent = "Download";
 
       card.appendChild(left);
       card.appendChild(dlBtn);
@@ -1185,7 +1199,7 @@
       populateList("newOnlyRow4", top4List, buildGridCard, "No matching game in New Yono Games.", true);
     }
 
-    function setTab(tab) {
+    function setTab(tab, scrollTop) {
       activeTab = tab;
       document.getElementById("viewHome").style.display = tab === "home" ? "block" : "none";
       document.getElementById("viewAllApps").style.display = tab === "all" ? "block" : "none";
@@ -1198,7 +1212,25 @@
       if (currentDock) currentDock.classList.add("active");
 
       renderDirectory();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (scrollTop !== false) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function focusSearchDock() {
+      const searchInp = document.getElementById("searchInp");
+      const searchSec = document.getElementById("searchSection");
+      document.querySelectorAll(".dock-item").forEach(function (el) {
+        el.classList.remove("active");
+      });
+      const sTab = document.getElementById("tab-search");
+      if (sTab) sTab.classList.add("active");
+      if (searchSec) {
+        searchSec.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      setTimeout(function () {
+        if (searchInp) searchInp.focus();
+      }, 220);
     }
 
     function toggleBrightDark() {
@@ -1210,9 +1242,10 @@
     }
 
     document.getElementById("themeSwitch").addEventListener("click", toggleBrightDark);
-    document.getElementById("tab-home").addEventListener("click", function () { setTab("home"); });
-    document.getElementById("tab-all").addEventListener("click", function () { setTab("all"); });
-    document.getElementById("tab-new").addEventListener("click", function () { setTab("new"); });
+    document.getElementById("tab-home").addEventListener("click", function () { setTab("home", true); });
+    document.getElementById("tab-all").addEventListener("click", function () { setTab("all", true); });
+    document.getElementById("tab-new").addEventListener("click", function () { setTab("new", true); });
+    document.getElementById("tab-search").addEventListener("click", focusSearchDock);
 
     document.getElementById("searchInp").addEventListener("input", renderDirectory);
 
@@ -1225,19 +1258,19 @@
 
     document.getElementById("topBrandBtn").addEventListener("click", function (e) {
       e.preventDefault();
-      setTab("home");
+      setTab("home", true);
     });
     document.getElementById("footLinkHome").addEventListener("click", function (e) {
       e.preventDefault();
-      setTab("home");
+      setTab("home", true);
     });
     document.getElementById("footLinkAll").addEventListener("click", function (e) {
       e.preventDefault();
-      setTab("all");
+      setTab("all", true);
     });
     document.getElementById("footLinkNew").addEventListener("click", function (e) {
       e.preventDefault();
-      setTab("new");
+      setTab("new", true);
     });
 
     (function boot() {
