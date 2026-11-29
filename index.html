@@ -8,7 +8,7 @@
     :root {
       --bg-app: #060911;
       --bg-panel: #0e1422;
-      --bg-tile: #141c2f;
+      --bg-tile: #141d30;
       --line: #233049;
       --ink-main: #f8fafc;
       --ink-sub: #94a3b8;
@@ -84,6 +84,12 @@
 
     .fade-card {
       animation: enterCard 0.28s ease both;
+    }
+
+    /* Glow highlight when a user clicks/selects a game */
+    .game-glow {
+      border-color: var(--lime) !important;
+      box-shadow: 0 0 0 1.5px var(--lime), 0 0 18px rgba(140, 230, 0, 0.34) !important;
     }
 
     /* Header */
@@ -213,7 +219,7 @@
       border: 1px solid var(--line);
       border-left: 4px solid var(--lime);
       border-radius: 16px;
-      padding: 16px 14px;
+      padding: 15px 14px;
       margin-bottom: 12px;
       box-shadow: var(--card-shadow);
     }
@@ -227,13 +233,13 @@
       font-weight: 900;
       padding: 3px 10px;
       border-radius: 999px;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
       letter-spacing: 0.5px;
       text-transform: uppercase;
     }
 
     .hero-panel h2 {
-      font-size: 21px;
+      font-size: 20.5px;
       font-weight: 900;
       letter-spacing: 0.3px;
       margin-bottom: 5px;
@@ -242,7 +248,7 @@
     .hero-panel p {
       font-size: 12px;
       color: var(--ink-sub);
-      margin-bottom: 12px;
+      margin-bottom: 11px;
     }
 
     .tg-banner-btn {
@@ -330,7 +336,7 @@
     }
 
     .box-title {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 900;
       display: flex;
       align-items: center;
@@ -347,7 +353,96 @@
       border-radius: 999px;
     }
 
-    /* 4-Column Grid */
+    /* Compact 2-Column Grid for 4 New Games (1 line = 2) */
+    .row-of-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .new-game-card {
+      background-color: var(--bg-tile);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 7px;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .new-game-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--lime);
+    }
+
+    .new-card-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .new-card-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .new-card-title {
+      font-size: 12px;
+      font-weight: 900;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .new-card-bonus {
+      font-size: 9.5px;
+      font-weight: 800;
+      color: var(--lime);
+      margin-top: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .new-card-wd {
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--ink-sub);
+      margin-top: 1px;
+    }
+
+    .new-card-desc {
+      font-size: 9.8px;
+      color: var(--ink-sub);
+      line-height: 1.32;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .btn-dl-compact {
+      width: 100%;
+      background-color: var(--emerald);
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 6px 8px;
+      border-radius: 8px;
+      text-align: center;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-dl-compact:hover {
+      background-color: var(--emerald-dark);
+    }
+
+    /* 4-Column Grid for All Apps */
     .row-of-4 {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -357,13 +452,14 @@
     .app-tile {
       background-color: var(--bg-tile);
       border: 1px solid var(--line);
-      border-radius: 14px;
+      border-radius: 13px;
       padding: 8px 5px;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      transition: transform 0.18s ease, border-color 0.2s ease;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .app-tile:hover {
@@ -371,11 +467,11 @@
       border-color: var(--lime);
     }
 
-    /* Distinct Rounded-Square Icon Style */
+    /* Icon Container (Preserves uploaded images cleanly) */
     .app-thumb {
-      width: 50px;
-      height: 50px;
-      border-radius: 14px;
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
       background: #0b101b;
       border: 1.5px solid rgba(148, 163, 184, 0.28);
       box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04), 0 4px 10px rgba(0, 0, 0, 0.35);
@@ -383,7 +479,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       flex-shrink: 0;
       position: relative;
     }
@@ -414,11 +510,11 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
 
     .app-offer {
-      font-size: 8.5px;
+      font-size: 8.4px;
       font-weight: 800;
       color: var(--lime);
       line-height: 1.2;
@@ -426,11 +522,11 @@
     }
 
     .app-min-wd {
-      font-size: 8px;
+      font-size: 7.9px;
       font-weight: 700;
       color: var(--ink-sub);
       line-height: 1.2;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .btn-dl-mini {
@@ -440,8 +536,10 @@
       font-size: 9px;
       font-weight: 800;
       padding: 5px 2px;
-      border-radius: 8px;
+      border-radius: 7px;
       text-align: center;
+      cursor: pointer;
+      border: none;
     }
 
     .btn-dl-mini:hover {
@@ -459,12 +557,13 @@
       background-color: var(--bg-tile);
       border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 10px 12px;
+      padding: 9px 11px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      transition: transform 0.16s ease, border-color 0.2s ease;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .line-card:hover {
@@ -489,9 +588,9 @@
     }
 
     .line-card .app-thumb {
-      width: 52px;
-      height: 52px;
-      border-radius: 14px;
+      width: 50px;
+      height: 50px;
+      border-radius: 13px;
       margin-bottom: 0;
     }
 
@@ -501,7 +600,7 @@
     }
 
     .line-name {
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 900;
       white-space: nowrap;
       overflow: hidden;
@@ -513,33 +612,226 @@
       background-color: var(--lime-bg);
       color: var(--lime);
       border: 1px solid rgba(140, 230, 0, 0.35);
-      font-size: 10px;
+      font-size: 9.8px;
       font-weight: 800;
       padding: 1px 7px;
       border-radius: 6px;
-      margin-top: 3px;
+      margin-top: 2px;
     }
 
     .line-min-wd {
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
       color: var(--ink-sub);
-      margin-top: 3px;
+      margin-top: 2px;
     }
 
     .btn-dl-line {
       background-color: var(--emerald);
       color: #ffffff;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 800;
-      padding: 8px 14px;
-      border-radius: 10px;
+      padding: 8px 13px;
+      border-radius: 9px;
       white-space: nowrap;
       flex-shrink: 0;
+      cursor: pointer;
+      border: none;
     }
 
     .btn-dl-line:hover {
       background-color: var(--emerald-dark);
+    }
+
+    /* Mid-page Yono Rummy Directory Info Strip */
+    .mid-note-card {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 11px 12px;
+      margin-bottom: 12px;
+      font-size: 11px;
+      color: var(--ink-sub);
+      box-shadow: var(--card-shadow);
+    }
+
+    .mid-note-card strong {
+      color: var(--ink-main);
+      font-weight: 800;
+    }
+
+    /* Game Detail / Download Page View */
+    .detail-back-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .btn-back-dir {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--line);
+      color: var(--ink-main);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 7px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .btn-back-dir:hover {
+      border-color: var(--lime);
+    }
+
+    .detail-hero-card {
+      background: linear-gradient(155deg, var(--bg-panel), var(--bg-tile));
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .detail-app-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .detail-app-head .app-thumb {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      margin-bottom: 0;
+      border-color: rgba(140, 230, 0, 0.5);
+    }
+
+    .detail-title-wrap h2 {
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+    }
+
+    .detail-sub-pill {
+      display: inline-block;
+      margin-top: 4px;
+      background-color: var(--lime-bg);
+      color: var(--lime);
+      border: 1px solid rgba(140, 230, 0, 0.4);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .detail-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .detail-stat-box {
+      background-color: var(--bg-app);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 9px 8px;
+      text-align: center;
+    }
+
+    .detail-stat-val {
+      font-size: 12.5px;
+      font-weight: 900;
+      color: var(--lime);
+    }
+
+    .detail-stat-lbl {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--ink-sub);
+      margin-top: 2px;
+    }
+
+    .detail-dl-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      background: linear-gradient(90deg, #16a34a, #22c55e);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 900;
+      padding: 11px 14px;
+      border-radius: 11px;
+      margin-bottom: 8px;
+      box-shadow: 0 5px 16px rgba(22, 163, 74, 0.32);
+    }
+
+    .detail-tg-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      background-color: var(--bg-tile);
+      border: 1px solid #0284c7;
+      color: #38bdf8;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 9px 14px;
+      border-radius: 11px;
+    }
+
+    .detail-info-card {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .detail-info-card h3 {
+      font-size: 14px;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .detail-info-card p {
+      font-size: 12px;
+      color: var(--ink-sub);
+      line-height: 1.52;
+    }
+
+    .detail-warn-card {
+      background-color: rgba(127, 29, 29, 0.22);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      border-radius: 14px;
+      padding: 12px 13px;
+      margin-bottom: 12px;
+    }
+
+    body.bright-theme .detail-warn-card {
+      background-color: #fef2f2;
+      border-color: #fca5a5;
+    }
+
+    .detail-warn-card h4 {
+      font-size: 12px;
+      font-weight: 900;
+      color: #f87171;
+      margin-bottom: 4px;
+    }
+
+    body.bright-theme .detail-warn-card h4 {
+      color: #b91c1c;
+    }
+
+    .detail-warn-card p {
+      font-size: 11px;
+      color: var(--ink-sub);
+      line-height: 1.45;
     }
 
     /* Footer */
@@ -590,6 +882,17 @@
       font-size: 12px;
       font-weight: 700;
       color: var(--ink-main);
+    }
+
+    .foot-warning-box {
+      background-color: var(--bg-tile);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 9px 10px;
+      font-size: 10.5px;
+      color: var(--ink-sub);
+      margin-bottom: 8px;
+      line-height: 1.44;
     }
 
     .copyright-box {
@@ -659,7 +962,7 @@
       text-shadow: 0 0 8px rgba(250, 204, 21, 0.75);
     }
 
-    /* 5-Item Bottom Dock (Home, All Apps, New Yono, Search, Telegram) */
+    /* 5-Item Bottom Dock */
     .nav-dock {
       position: fixed;
       bottom: 0;
@@ -752,61 +1055,122 @@
 
   <main class="page-wrap" id="top">
 
-    <!-- Hero Card -->
-    <section class="hero-panel fade-card">
-      <div class="hero-tag">VERIFIED 2026 LIST • INSTANT ACCESS</div>
-      <h2>ALL YONO GAMES</h2>
-      <p id="heroDesc">Official directory of Yono, Rummy &amp; Slots apps with signup bonus details and direct download links.</p>
-      <a href="https://t.me/earnoy" target="_blank" rel="noopener noreferrer" class="tg-banner-btn">
-        Join Official EARNOY Telegram Channel
-      </a>
+    <!-- Directory Views (Home / All Apps / New Yono) -->
+    <div id="directoryContainer">
+
+      <!-- Hero Card -->
+      <section class="hero-panel fade-card">
+        <div class="hero-tag">VERIFIED 2026 LIST • INSTANT ACCESS</div>
+        <h2>ALL YONO GAMES</h2>
+        <p id="heroDesc">Yono Rummy &amp; Slots directory by EARNOY with welcome bonus details, quick app preview, and direct links.</p>
+        <a href="https://t.me/earnoy" target="_blank" rel="noopener noreferrer" class="tg-banner-btn">
+          Join Official EARNOY Telegram Channel
+        </a>
+      </section>
+
+      <!-- Search -->
+      <div class="search-bar" id="searchSection">
+        <span class="search-loupe">&#128269;</span>
+        <input type="text" id="searchInp" class="search-box-inp" placeholder="Search Rush Gala, Spin Rummy, 123 Rummy, VIP Rummy..." />
+        <button type="button" class="search-clear-btn" id="clearInpBtn">Clear</button>
+      </div>
+
+      <!-- HOME VIEW: 4 New Games (1 line = 2 compact cards) + Mid Directory Note + Remaining Games (1 line = 1) -->
+      <div id="viewHome">
+        <section class="box-card fade-card">
+          <div class="box-head">
+            <div class="box-title">New Yono Games <span class="num-pill" id="homeTop4Count">4</span></div>
+          </div>
+          <div class="row-of-2" id="homeTop4Row"></div>
+        </section>
+
+        <div class="mid-note-card">
+          <strong>EARNOY Rummy Hub Note:</strong> Tap any game card to highlight it or press <strong>Download</strong> to view full app details, 100M+ download stats, bonus info, and safety guidelines.
+        </div>
+
+        <section class="box-card fade-card">
+          <div class="box-head">
+            <div class="box-title">More Yono &amp; Rummy Apps <span class="num-pill" id="homeSingleCount">57</span></div>
+          </div>
+          <div class="one-per-line" id="homeSingleCol"></div>
+        </section>
+      </div>
+
+      <!-- ALL APPS VIEW: All Games in 4-Column Grid -->
+      <div id="viewAllApps" style="display:none;">
+        <section class="box-card all-apps-style fade-card">
+          <div class="box-head">
+            <div class="box-title">All Apps Directory <span class="num-pill" id="allGridCount">61</span></div>
+          </div>
+          <div class="row-of-4" id="allAppsRow4"></div>
+        </section>
+      </div>
+
+      <!-- NEW YONO VIEW: 4 New Games (1 line = 2 compact cards) -->
+      <div id="viewNewYono" style="display:none;">
+        <section class="box-card fade-card">
+          <div class="box-head">
+            <div class="box-title">New Yono Games <span class="num-pill" id="newOnlyCount">4</span></div>
+          </div>
+          <div class="row-of-2" id="newOnlyRow2"></div>
+        </section>
+      </div>
+
+    </div>
+
+    <!-- GAME DETAIL / DOWNLOAD PAGE VIEW (Opens when tapping any Download button) -->
+    <section id="viewGameDetail" style="display:none;" class="fade-card">
+      <div class="detail-back-bar">
+        <button type="button" class="btn-back-dir" id="backToListBtn">&larr; Back to Directory</button>
+        <span class="num-pill" id="detailCategoryBadge">YONO RUMMY APP</span>
+      </div>
+
+      <div class="detail-hero-card">
+        <div class="detail-app-head">
+          <div id="detailIconHost"></div>
+          <div class="detail-title-wrap">
+            <h2 id="detailGameName">GAME NAME</h2>
+            <span class="detail-sub-pill" id="detailBonusPill">Bonus Up To 50-999+</span>
+          </div>
+        </div>
+
+        <div class="detail-stats-grid">
+          <div class="detail-stat-box">
+            <div class="detail-stat-val">100 Million+</div>
+            <div class="detail-stat-lbl">Downloads (4.8★)</div>
+          </div>
+          <div class="detail-stat-box">
+            <div class="detail-stat-val">Up To 50-999+</div>
+            <div class="detail-stat-lbl">Bonus Offer</div>
+          </div>
+          <div class="detail-stat-box">
+            <div class="detail-stat-val" id="detailMinWdVal">₹100</div>
+            <div class="detail-stat-lbl">Min. Withdrawal</div>
+          </div>
+        </div>
+
+        <a href="https://t.me/earnoy" target="_blank" rel="noopener noreferrer" class="detail-dl-btn" id="detailDownloadLink">
+          DOWNLOAD APP NOW
+        </a>
+        <a href="https://t.me/earnoy" target="_blank" rel="noopener noreferrer" class="detail-tg-btn">
+          Join EARNOY Telegram for Promo &amp; Updates
+        </a>
+      </div>
+
+      <div class="detail-info-card">
+        <h3>About This Game</h3>
+        <p id="detailGameDesc"></p>
+      </div>
+
+      <div class="detail-warn-card">
+        <h4>Warning &amp; Responsible Play Notice</h4>
+        <p id="detailWarningText">
+          18+ Only. Yono Rummy and card/arcade games may involve financial risk or skill/chance mechanics depending on the app. Please read in-app terms, check state/local rules before playing, and never spend money you cannot afford to lose.
+        </p>
+      </div>
     </section>
 
-    <!-- Search -->
-    <div class="search-bar" id="searchSection">
-      <span class="search-loupe">&#128269;</span>
-      <input type="text" id="searchInp" class="search-box-inp" placeholder="Search Rush Gala, Spin Rummy, 123 Rummy, VIP Rummy..." />
-      <button type="button" class="search-clear-btn" id="clearInpBtn">Clear</button>
-    </div>
-
-    <!-- HOME VIEW: Top 4 New Yono Games (1 line = 4) + Remaining Games (1 line = 1) -->
-    <div id="viewHome">
-      <section class="box-card fade-card">
-        <div class="box-head">
-          <div class="box-title">New Yono Games <span class="num-pill" id="homeTop4Count">4</span></div>
-        </div>
-        <div class="row-of-4" id="homeTop4Row"></div>
-      </section>
-
-      <section class="box-card fade-card">
-        <div class="box-head">
-          <div class="box-title">More Yono &amp; Rummy Apps <span class="num-pill" id="homeSingleCount">57</span></div>
-        </div>
-        <div class="one-per-line" id="homeSingleCol"></div>
-      </section>
-    </div>
-
-    <!-- ALL APPS VIEW: All Games in 4-Column Grid -->
-    <div id="viewAllApps" style="display:none;">
-      <section class="box-card all-apps-style fade-card">
-        <div class="box-head">
-          <div class="box-title">All Apps Directory <span class="num-pill" id="allGridCount">61</span></div>
-        </div>
-        <div class="row-of-4" id="allAppsRow4"></div>
-      </section>
-    </div>
-
-    <!-- NEW YONO VIEW: Only Top 4 New Games -->
-    <div id="viewNewYono" style="display:none;">
-      <section class="box-card fade-card">
-        <div class="box-head">
-          <div class="box-title">New Yono Games <span class="num-pill" id="newOnlyCount">4</span></div>
-        </div>
-        <div class="row-of-4" id="newOnlyRow4"></div>
-      </section>
-    </div>
-
-    <!-- Footer with Copyright Disclaimer -->
+    <!-- Footer with Warning & Copyright Disclaimer -->
     <footer class="site-foot">
       <div class="foot-brand">
         <div class="brand-frame" style="width:38px;height:38px;">
@@ -819,7 +1183,7 @@
         </div>
       </div>
       <p class="foot-summary">
-        Independent app &amp; bonus range directory by EARNOY with quick navigation across Home, All Apps, New Yono, Search, and Telegram.
+        Independent Yono Rummy &amp; gaming app directory by EARNOY with fast browsing across Home, All Apps, New Yono, Search, and Telegram.
       </p>
       <div class="foot-links">
         <a href="#top" id="footLinkHome">Home</a>
@@ -827,8 +1191,11 @@
         <a href="#top" id="footLinkNew">New Yono</a>
         <a href="https://t.me/earnoy" target="_blank" rel="noopener noreferrer">Telegram</a>
       </div>
+      <div class="foot-warning-box">
+        <strong>Warning:</strong> Intended for users 18+ only. Offers, bonus ranges, and withdrawal rules are subject to change by each respective platform and local regulations.
+      </div>
       <div class="copyright-box">
-        <strong>Copyright Disclaimer:</strong> © 2026 EARNOY. All rights reserved. Original layout, directory structure, and editorial text belong to EARNOY. Third-party app names, logos, trademarks, and promotional offers belong to their respective owners and are shown strictly for informational directory purposes. 18+ Only. Play responsibly and verify applicable local laws.
+        <strong>Copyright Disclaimer:</strong> © 2026 EARNOY. All rights reserved. Original layout, directory structure, and editorial text belong to EARNOY. Third-party app names, logos, trademarks, and promotional offers belong to their respective owners and are shown strictly for informational directory purposes.
       </div>
     </footer>
 
@@ -879,10 +1246,10 @@
 
   <script>
     const GAMES = [
-      { name: "RUSH GALA", bonus: "Sign Up Bonus ₹10-100", minWd: "Min. Withdrawal ₹100", url: "https://rushgala.club/?code=E74NNSHCL2W&t=1795713975", logo: "rush-gala.jpg" },
-      { name: "SPIN RUMMY", bonus: "Sign Up Bonus ₹15-199", minWd: "Min. Withdrawal ₹100", url: "https://spinrummy.vip/?code=7K9KAZ2GJXA&t=1795751695", logo: "spin-rummy.jpg" },
-      { name: "123 RUMMY", bonus: "Sign Up Bonus ₹20-200", minWd: "Min. Withdrawal ₹100", url: "https://www.123rummy13.com/?code=HT997JCKU2R&t=1795775785", logo: "123-rummy.jpg" },
-      { name: "VIP RUMMY", bonus: "Sign Up Bonus ₹30-260", minWd: "Min. Withdrawal ₹100", url: "https://viprummy1.com/?code=XSDPKE9GB3N&t=1795715526", logo: "vip-rummy.jpg" },
+      { name: "RUSH GALA", bonus: "Sign Up Bonus ₹10-100", minWd: "Min. Withdrawal ₹100", url: "https://rushgala.club/?code=E74NNSHCL2W&t=1795713975", logo: "rush-gala.jpg", desc: "Fast-paced Yono Rummy & card tables with quick lobby switching, daily rewards, and smooth mobile gameplay." },
+      { name: "SPIN RUMMY", bonus: "Sign Up Bonus ₹15-199", minWd: "Min. Withdrawal ₹100", url: "https://spinrummy.vip/?code=7K9KAZ2GJXA&t=1795751695", logo: "spin-rummy.jpg", desc: "Combines classic rummy rooms with spin-style mini modes and clean touch controls for Android users." },
+      { name: "123 RUMMY", bonus: "Sign Up Bonus ₹20-200", minWd: "Min. Withdrawal ₹100", url: "https://www.123rummy13.com/?code=HT997JCKU2R&t=1795775785", logo: "123-rummy.jpg", desc: "Beginner-friendly rummy interface featuring quick match tables, bonus milestones, and simple wallet controls." },
+      { name: "VIP RUMMY", bonus: "Sign Up Bonus ₹30-260", minWd: "Min. Withdrawal ₹100", url: "https://viprummy1.com/?code=XSDPKE9GB3N&t=1795715526", logo: "vip-rummy.jpg", desc: "VIP-styled rummy & Yono game lobby offering structured tiers, regular events, and responsive tables." },
 
       { name: "SPIN 777", bonus: "Sign Up Bonus ₹10-150", minWd: "Min. Withdrawal ₹100", url: "https://spin777ff.com/?code=7V9BLFF7ZT6&t=1795713500", logo: "spin-777.jpg" },
       { name: "RUMMY 888", bonus: "Sign Up Bonus ₹25-220", minWd: "Min. Withdrawal ₹100", url: "https://rummy888vip50.com/?code=7WTB45Y48G4&t=1795713798", logo: "rummy-888.jpg" },
@@ -959,6 +1326,8 @@
     const MOON_SVG = '<svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
 
     let activeTab = "home";
+    let selectedGameName = "";
+    let isDetailOpen = false;
 
     function syncThemeIcon() {
       const wrap = document.getElementById("themeIconWrap");
@@ -1063,15 +1432,112 @@
       return wrap;
     }
 
+    function applyGlowSelection(cardEl, gameName) {
+      selectedGameName = gameName;
+      document.querySelectorAll(".game-glow").forEach(function (el) {
+        el.classList.remove("game-glow");
+      });
+      if (cardEl) {
+        cardEl.classList.add("game-glow");
+      }
+    }
+
+    function openGameDetailPage(game, cardEl) {
+      applyGlowSelection(cardEl, game.name);
+      isDetailOpen = true;
+
+      document.getElementById("directoryContainer").style.display = "none";
+      document.getElementById("viewGameDetail").style.display = "block";
+
+      document.getElementById("detailGameName").textContent = game.name;
+      document.getElementById("detailCategoryBadge").textContent = TOP4_NAMES.includes(game.name) ? "NEW YONO RUMMY" : "YONO RUMMY APP";
+      document.getElementById("detailBonusPill").textContent = game.bonus + " (Up To 50-999+)";
+      document.getElementById("detailMinWdVal").textContent = (game.minWd || "Min. Withdrawal ₹100").replace("Min. Withdrawal ", "");
+
+      const dlLink = document.getElementById("detailDownloadLink");
+      dlLink.href = game.url || "https://t.me/earnoy";
+      dlLink.textContent = "DOWNLOAD " + game.name;
+
+      const defaultDesc = game.name + " is a Yono Rummy & card/arcade app listed on EARNOY with quick table access, mobile-friendly controls, and clear bonus/withdrawal details. Check in-app rules and official terms after opening the app.";
+      document.getElementById("detailGameDesc").textContent = game.desc || defaultDesc;
+
+      const iconHost = document.getElementById("detailIconHost");
+      iconHost.innerHTML = "";
+      iconHost.appendChild(buildThumb(game));
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function closeGameDetailPage() {
+      isDetailOpen = false;
+      document.getElementById("viewGameDetail").style.display = "none";
+      document.getElementById("directoryContainer").style.display = "block";
+      setTab(activeTab, true);
+    }
+
+    function buildCompactNewCard(game) {
+      const card = document.createElement("div");
+      card.className = "new-game-card fade-card";
+      if (selectedGameName === game.name) card.classList.add("game-glow");
+
+      card.addEventListener("click", function () {
+        applyGlowSelection(card, game.name);
+      });
+
+      const topRow = document.createElement("div");
+      topRow.className = "new-card-top";
+      topRow.appendChild(buildThumb(game));
+
+      const meta = document.createElement("div");
+      meta.className = "new-card-meta";
+
+      const titleDiv = document.createElement("div");
+      titleDiv.className = "new-card-title";
+      titleDiv.textContent = game.name;
+
+      const bonusDiv = document.createElement("div");
+      bonusDiv.className = "new-card-bonus";
+      bonusDiv.textContent = game.bonus;
+
+      const wdDiv = document.createElement("div");
+      wdDiv.className = "new-card-wd";
+      wdDiv.textContent = game.minWd || "Min. Withdrawal ₹100";
+
+      meta.appendChild(titleDiv);
+      meta.appendChild(bonusDiv);
+      meta.appendChild(wdDiv);
+
+      topRow.appendChild(meta);
+
+      const descDiv = document.createElement("div");
+      descDiv.className = "new-card-desc";
+      descDiv.textContent = game.desc || (game.name + " Yono Rummy edition with smooth tables and quick start.");
+
+      const dlBtn = document.createElement("button");
+      dlBtn.type = "button";
+      dlBtn.className = "btn-dl-compact";
+      dlBtn.textContent = "Download";
+      dlBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        openGameDetailPage(game, card);
+      });
+
+      card.appendChild(topRow);
+      card.appendChild(descDiv);
+      card.appendChild(dlBtn);
+      return card;
+    }
+
     function buildGridCard(game) {
       const card = document.createElement("div");
       card.className = "app-tile fade-card";
+      if (selectedGameName === game.name) card.classList.add("game-glow");
 
-      const imgLink = document.createElement("a");
-      imgLink.href = game.url;
-      imgLink.target = "_blank";
-      imgLink.rel = "noopener noreferrer";
-      imgLink.appendChild(buildThumb(game));
+      card.addEventListener("click", function () {
+        applyGlowSelection(card, game.name);
+      });
+
+      const thumbWrap = buildThumb(game);
 
       const nameDiv = document.createElement("div");
       nameDiv.className = "app-label";
@@ -1086,14 +1552,16 @@
       minWdDiv.className = "app-min-wd";
       minWdDiv.textContent = game.minWd || "Min. Withdrawal ₹100";
 
-      const dlBtn = document.createElement("a");
-      dlBtn.href = game.url;
-      dlBtn.target = "_blank";
-      dlBtn.rel = "noopener noreferrer";
+      const dlBtn = document.createElement("button");
+      dlBtn.type = "button";
       dlBtn.className = "btn-dl-mini";
       dlBtn.textContent = "Download";
+      dlBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        openGameDetailPage(game, card);
+      });
 
-      card.appendChild(imgLink);
+      card.appendChild(thumbWrap);
       card.appendChild(nameDiv);
       card.appendChild(bonusDiv);
       card.appendChild(minWdDiv);
@@ -1104,6 +1572,11 @@
     function buildSingleCard(game, idx) {
       const card = document.createElement("div");
       card.className = "line-card fade-card";
+      if (selectedGameName === game.name) card.classList.add("game-glow");
+
+      card.addEventListener("click", function () {
+        applyGlowSelection(card, game.name);
+      });
 
       const left = document.createElement("div");
       left.className = "line-left";
@@ -1112,11 +1585,7 @@
       noDiv.className = "line-no";
       noDiv.textContent = String(idx + 1);
 
-      const imgLink = document.createElement("a");
-      imgLink.href = game.url;
-      imgLink.target = "_blank";
-      imgLink.rel = "noopener noreferrer";
-      imgLink.appendChild(buildThumb(game));
+      const thumbWrap = buildThumb(game);
 
       const info = document.createElement("div");
       info.className = "line-info";
@@ -1138,15 +1607,17 @@
       info.appendChild(minWdDiv);
 
       left.appendChild(noDiv);
-      left.appendChild(imgLink);
+      left.appendChild(thumbWrap);
       left.appendChild(info);
 
-      const dlBtn = document.createElement("a");
-      dlBtn.href = game.url;
-      dlBtn.target = "_blank";
-      dlBtn.rel = "noopener noreferrer";
+      const dlBtn = document.createElement("button");
+      dlBtn.type = "button";
       dlBtn.className = "btn-dl-line";
       dlBtn.textContent = "Download";
+      dlBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        openGameDetailPage(game, card);
+      });
 
       card.appendChild(left);
       card.appendChild(dlBtn);
@@ -1193,14 +1664,20 @@
       document.getElementById("allGridCount").textContent = String(allList.length);
       document.getElementById("newOnlyCount").textContent = String(top4List.length);
 
-      populateList("homeTop4Row", top4List, buildGridCard, "No matching New Yono game found.", true);
+      populateList("homeTop4Row", top4List, buildCompactNewCard, "No matching New Yono game found.", true);
       populateList("homeSingleCol", restList, buildSingleCard, 'No matching game found for "' + q + '".', false);
       populateList("allAppsRow4", allList, buildGridCard, 'No matching app found for "' + q + '".', true);
-      populateList("newOnlyRow4", top4List, buildGridCard, "No matching game in New Yono Games.", true);
+      populateList("newOnlyRow2", top4List, buildCompactNewCard, "No matching game in New Yono Games.", true);
     }
 
     function setTab(tab, scrollTop) {
       activeTab = tab;
+      if (isDetailOpen) {
+        isDetailOpen = false;
+        document.getElementById("viewGameDetail").style.display = "none";
+        document.getElementById("directoryContainer").style.display = "block";
+      }
+
       document.getElementById("viewHome").style.display = tab === "home" ? "block" : "none";
       document.getElementById("viewAllApps").style.display = tab === "all" ? "block" : "none";
       document.getElementById("viewNewYono").style.display = tab === "new" ? "block" : "none";
@@ -1218,6 +1695,11 @@
     }
 
     function focusSearchDock() {
+      if (isDetailOpen) {
+        isDetailOpen = false;
+        document.getElementById("viewGameDetail").style.display = "none";
+        document.getElementById("directoryContainer").style.display = "block";
+      }
       const searchInp = document.getElementById("searchInp");
       const searchSec = document.getElementById("searchSection");
       document.querySelectorAll(".dock-item").forEach(function (el) {
@@ -1246,6 +1728,7 @@
     document.getElementById("tab-all").addEventListener("click", function () { setTab("all", true); });
     document.getElementById("tab-new").addEventListener("click", function () { setTab("new", true); });
     document.getElementById("tab-search").addEventListener("click", focusSearchDock);
+    document.getElementById("backToListBtn").addEventListener("click", closeGameDetailPage);
 
     document.getElementById("searchInp").addEventListener("input", renderDirectory);
 
