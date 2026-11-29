@@ -401,68 +401,80 @@
       border-color: #e11d48 !important;
     }
 
-    /* Premium Highest Bonus Block (Right Below New Games) */
-    .box-card.mega-bonus-box {
-      background: linear-gradient(145deg, #270610 0%, #0b070c 55%, #1c070e 100%) !important;
+    /* Highest Bonus Picks Block: Crisp contrast in BOTH Dark and White Screen */
+    .box-card.mega-bonus-box,
+    html.white-screen .box-card.mega-bonus-box,
+    body.white-screen .box-card.mega-bonus-box {
+      background: linear-gradient(145deg, #1a060d 0%, #09090d 58%, #220710 100%) !important;
       color: #ffffff !important;
       border: 1.5px solid #facc15 !important;
       border-left: 5px solid #facc15 !important;
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.42), 0 0 16px rgba(250, 204, 21, 0.16) !important;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.36) !important;
     }
 
-    .box-card.mega-bonus-box .box-head {
-      border-bottom-color: rgba(250, 204, 21, 0.28) !important;
+    .box-card.mega-bonus-box .box-head,
+    html.white-screen .box-card.mega-bonus-box .box-head,
+    body.white-screen .box-card.mega-bonus-box .box-head {
+      border-bottom-color: rgba(250, 204, 21, 0.32) !important;
     }
 
-    .box-card.mega-bonus-box .box-title {
-      color: #fef08a !important;
+    .box-card.mega-bonus-box .box-title,
+    html.white-screen .box-card.mega-bonus-box .box-title,
+    body.white-screen .box-card.mega-bonus-box .box-title {
+      color: #ffffff !important;
     }
 
     .mega-vip-badge {
       background: linear-gradient(90deg, #facc15, #f59e0b);
-      color: #09090d;
-      font-size: 9.8px;
+      color: #09090d !important;
+      font-size: 9.5px;
       font-weight: 900;
-      padding: 2px 9px;
+      padding: 2px 8px;
       border-radius: 999px;
       letter-spacing: 0.4px;
       text-transform: uppercase;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+      white-space: nowrap;
     }
 
-    .mega-bonus-card {
-      background: linear-gradient(160deg, #1a060d 0%, #08080c 100%) !important;
+    .mega-tile,
+    html.white-screen .mega-tile,
+    body.white-screen .mega-tile {
+      background: linear-gradient(165deg, #17060c 0%, #08080c 100%) !important;
       color: #ffffff !important;
-      border: 1.5px solid rgba(250, 204, 21, 0.65) !important;
-      border-radius: 15px;
-      padding: 11px;
+      border: 1.5px solid rgba(250, 204, 21, 0.72) !important;
+      border-radius: 14px;
+      padding: 8px 6px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
+      align-items: center;
+      text-align: center;
       cursor: pointer;
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.52);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.52) !important;
       transition: transform 0.16s ease, border-color 0.2s ease;
     }
 
-    .mega-bonus-card:hover {
+    .mega-tile:hover {
       transform: translateY(-2px);
       border-color: #facc15 !important;
     }
 
-    .mega-bonus-pill {
-      display: inline-block;
-      margin-top: 2px;
-      background: rgba(250, 204, 21, 0.16);
+    .mega-tile .app-label,
+    html.white-screen .mega-tile .app-label,
+    body.white-screen .mega-tile .app-label {
+      color: #ffffff !important;
+    }
+
+    .mega-tile .app-offer,
+    html.white-screen .mega-tile .app-offer,
+    body.white-screen .mega-tile .app-offer {
       color: #fde047 !important;
-      border: 1px solid rgba(250, 204, 21, 0.55);
-      font-size: 9.5px;
-      font-weight: 900;
-      padding: 2px 7px;
-      border-radius: 999px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    }
+
+    .mega-tile .app-min-wd,
+    html.white-screen .mega-tile .app-min-wd,
+    body.white-screen .mega-tile .app-min-wd {
+      color: #e2e8f0 !important;
     }
 
     .box-card.all-apps-style {
@@ -840,7 +852,7 @@
       font-weight: 900;
     }
 
-    /* Telegram Hub View (No direct redirect on click; Join option + Free Code / Voucher / Cash details + Free Play Warning) */
+    /* Telegram Hub View */
     .tg-hub-card {
       background: linear-gradient(155deg, #210710 0%, var(--bg-panel) 60%, #10060a 100%);
       border: 1.5px solid #be123c;
@@ -1271,7 +1283,7 @@
       cursor: pointer;
     }
 
-    /* 4-Item Bottom Dock (Search removed) */
+    /* 4-Item Bottom Dock */
     .nav-dock {
       position: fixed;
       bottom: 0;
@@ -1395,19 +1407,19 @@
           <div class="row-of-2" id="homeNewRow2"></div>
         </section>
 
-        <!-- 2. Premium Highest Bonus Block (Right Below 4 New Games): YONO RUMMY & YONO GAMES (50-999+) -->
+        <!-- 2. Highest Bonus Picks (3 Per Line, High-Contrast Dark+Gold in All Modes) -->
         <section class="box-card mega-bonus-box fade-card">
           <div class="box-head">
             <div class="box-title">Highest Bonus Picks <span class="mega-vip-badge">Bonus ₹50-999+</span></div>
           </div>
-          <div class="row-of-2" id="homeMegaBonusRow2"></div>
+          <div class="row-of-3" id="homeMegaBonusRow3"></div>
         </section>
 
         <div class="mid-note-card">
           <strong>EARNOY Series Hub:</strong> Games are grouped series-wise below. In <strong>All Apps</strong>, tapping <strong>Download</strong> takes you straight to the game download link.
         </div>
 
-        <!-- 3. Rummy Series (4 per line, 3 per line, 1 per line) -->
+        <!-- 3. Rummy Series -->
         <section class="box-card fade-card">
           <div class="box-head">
             <div class="box-title">Rummy Series <span class="num-pill" id="homeRummyCount">0</span></div>
@@ -1420,14 +1432,12 @@
           <div class="one-per-line" id="homeRummyRow1"></div>
         </section>
 
-        <!-- 4. Jaiho Series (All Jaiho games kept together in one series) -->
+        <!-- 4. Jaiho Series (Uniform 2 Per Line Across All Jaiho Games) -->
         <section class="box-card new-yono-box fade-card">
           <div class="box-head">
             <div class="box-title">Jaiho Series (All Together) <span class="num-pill" id="homeJaihoCount">0</span></div>
           </div>
-          <div class="sub-band-label">3 Per Line • Jaiho Collection</div>
-          <div class="row-of-3" id="homeJaihoRow3"></div>
-          <div class="sub-band-label">2 Per Line • Jaiho Editions</div>
+          <div class="sub-band-label">2 Per Line • Jaiho Collection</div>
           <div class="row-of-2" id="homeJaihoRow2"></div>
         </section>
 
@@ -1465,7 +1475,7 @@
 
     </div>
 
-    <!-- TELEGRAM HUB VIEW (No direct redirect on click; Join option + Daily Free Code / Voucher / Cash details) -->
+    <!-- TELEGRAM HUB VIEW -->
     <section id="viewTelegramHub" style="display:none;" class="fade-card">
       <div class="detail-back-bar">
         <button type="button" class="btn-back-dir" id="backFromTgBtn">&larr; Back to Games</button>
@@ -1591,7 +1601,7 @@
 
   </main>
 
-  <!-- Floating Promo CTA (Opens Telegram Hub view without instant redirect) -->
+  <!-- Floating Promo CTA -->
   <div class="sticky-promo-wrap">
     <div class="sticky-promo-ring">
       <button type="button" class="sticky-promo-btn" id="openTgHubSticky">
@@ -1600,7 +1610,7 @@
     </div>
   </div>
 
-  <!-- 4-Item Bottom Dock (Search removed) -->
+  <!-- 4-Item Bottom Dock -->
   <nav class="nav-dock">
     <button type="button" class="dock-item active" id="tab-home">
       <span class="dock-ico">
@@ -1636,9 +1646,10 @@
       { name: "123 RUMMY", series: "new", bonus: "Sign Up Bonus ₹20-200", minWd: "Min. Withdrawal ₹100", downloads: "85 Million+", rating: "4.8★", url: "https://www.123rummy13.com/?code=HT997JCKU2R&t=1795775785", logo: "123-rummy.jpg", desc: "Easy-to-use rummy tables with fast matchmaking, clear wallet layout, and regular bonus events." },
       { name: "VIP RUMMY", series: "new", bonus: "Sign Up Bonus ₹30-260", minWd: "Min. Withdrawal ₹100", downloads: "320K+", rating: "4.5★", url: "https://viprummy1.com/?code=XSDPKE9GB3N&t=1795715526", logo: "vip-rummy.jpg", desc: "VIP-themed rummy tables offering structured lobby tiers and quick round transitions." },
 
-      // Highest Bonus Picks (₹50-999+) right below New Games
+      // Highest Bonus Picks (3 Per Line: YONO RUMMY, YONO GAMES, YONO VIP)
       { name: "YONO RUMMY", series: "mega", bonus: "Sign Up Bonus ₹50-999+", minWd: "Min. Withdrawal ₹100", downloads: "140 Million+", rating: "4.9★", url: "https://yonorummy070.com/?code=VIP4ELJ3NT9&t=1795866014", logo: "yono-rummy.jpg", desc: "Top-listed Yono Rummy edition featured in EARNOY's highest bonus showcase (₹50-999+) with quick tables and smooth UI." },
       { name: "YONO GAMES", series: "mega", bonus: "Sign Up Bonus ₹50-999+", minWd: "Min. Withdrawal ₹100", downloads: "150 Million+", rating: "4.9★", url: "https://www.youonogameearn.com/?code=GK1N3SE4LU1&t=1795866548", logo: "yono-games.jpg", desc: "Top-listed Yono Games hub featured in EARNOY's highest bonus showcase (₹50-999+) with multi-mode game access." },
+      { name: "YONO VIP", series: "mega", bonus: "Sign Up Bonus ₹50-999+", minWd: "Min. Withdrawal ₹100", downloads: "64 Lakh+", rating: "4.8★", url: "https://yonovipga.me/?code=3CRS7EVCQ9Q&t=1795714623", logo: "yono-vip.jpg", desc: "Featured VIP Yono pick in EARNOY's top bonus row with fast menus and smooth mobile performance." },
 
       // Rummy Series
       { name: "RUMMY 888", series: "rummy", bonus: "Sign Up Bonus ₹25-220", minWd: "Min. Withdrawal ₹100", downloads: "42 Lakh+", rating: "4.7★", url: "https://rummy888vip50.com/?code=7WTB45Y48G4&t=1795713798", logo: "rummy-888.jpg" },
@@ -1662,17 +1673,16 @@
       { name: "GOGO RUMMY", series: "rummy", bonus: "Sign Up Bonus ₹20-200", minWd: "Min. Withdrawal ₹100", downloads: "610K+", rating: "4.6★", url: "https://t.me/earnoy", logo: "gogo-rummy.jpg" },
       { name: "GOLD RUMMY", series: "rummy", bonus: "Sign Up Bonus ₹30-250", minWd: "Min. Withdrawal ₹100", downloads: "37 Lakh+", rating: "4.8★", url: "https://t.me/earnoy", logo: "gold-rummy.jpg" },
 
-      // Jaiho Series (All together in one series)
-      { name: "JAIHO WIN", series: "jaiho", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", downloads: "75 Lakh+", rating: "4.8★", url: "https://www.jaihowin12.com/?code=1XNMA3RTXLW&t=1795903068", logo: "jaiho-win.jpg" },
-      { name: "JAIHO 777", series: "jaiho", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", downloads: "920K+", rating: "4.7★", url: "https://t.me/earnoy", logo: "jaiho-777.jpg" },
-      { name: "JAIHO RUMMY", series: "jaiho", bonus: "Sign Up Bonus ₹20-220", minWd: "Min. Withdrawal ₹100", downloads: "4.5 Lakh+", rating: "4.6★", url: "https://t.me/earnoy", logo: "jaiho-rummy.jpg" },
-      { name: "JAIHO SLOTS", series: "jaiho", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", downloads: "630K+", rating: "4.7★", url: "https://t.me/earnoy", logo: "jaiho-slots.jpg" },
-      { name: "JAIHO SPIN", series: "jaiho", bonus: "Sign Up Bonus ₹15-190", minWd: "Min. Withdrawal ₹100", downloads: "280K+", rating: "4.5★", url: "https://t.me/earnoy", logo: "jaiho-spin.jpg" },
-      { name: "JAIHO ARCADE", series: "jaiho", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", downloads: "120 Million+", rating: "4.9★", url: "https://jaihoreferral10.com/?code=AZDHH786EPP&t=1795903750", logo: "jaiho-arcade.jpg" },
+      // Jaiho Series (All 6 in Uniform 2 Per Line Cards)
+      { name: "JAIHO WIN", series: "jaiho", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", downloads: "75 Lakh+", rating: "4.8★", url: "https://www.jaihowin12.com/?code=1XNMA3RTXLW&t=1795903068", logo: "jaiho-win.jpg", desc: "Jaiho Win edition with quick rooms, daily check-ins, and smooth mobile speed." },
+      { name: "JAIHO 777", series: "jaiho", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", downloads: "920K+", rating: "4.7★", url: "https://t.me/earnoy", logo: "jaiho-777.jpg", desc: "Jaiho 777 edition featuring fast rounds, simple controls, and regular event bonuses." },
+      { name: "JAIHO RUMMY", series: "jaiho", bonus: "Sign Up Bonus ₹20-220", minWd: "Min. Withdrawal ₹100", downloads: "4.5 Lakh+", rating: "4.6★", url: "https://t.me/earnoy", logo: "jaiho-rummy.jpg", desc: "Jaiho Rummy edition combining Jaiho style with classic tables and quick switching." },
+      { name: "JAIHO SLOTS", series: "jaiho", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", downloads: "630K+", rating: "4.7★", url: "https://t.me/earnoy", logo: "jaiho-slots.jpg", desc: "Jaiho Slots edition built for lightweight mobile play with clear bonus milestones." },
+      { name: "JAIHO SPIN", series: "jaiho", bonus: "Sign Up Bonus ₹15-190", minWd: "Min. Withdrawal ₹100", downloads: "280K+", rating: "4.5★", url: "https://t.me/earnoy", logo: "jaiho-spin.jpg", desc: "Jaiho Spin edition with clean menus and instant lobby access." },
+      { name: "JAIHO ARCADE", series: "jaiho", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", downloads: "120 Million+", rating: "4.9★", url: "https://jaihoreferral10.com/?code=AZDHH786EPP&t=1795903750", logo: "jaiho-arcade.jpg", desc: "Jaiho Arcade edition with vibrant rooms, smooth animations, and quick controls." },
 
       // Yono, Spin & Slots Series
       { name: "YONO 777", series: "other", bonus: "Sign Up Bonus ₹20-250", minWd: "Min. Withdrawal ₹100", downloads: "130 Million+", rating: "4.9★", url: "https://yono777spins.net/?code=F9MFU9C9BYZ&t=1795714120", logo: "yono-777.jpg" },
-      { name: "YONO VIP", series: "other", bonus: "Sign Up Bonus ₹50-350", minWd: "Min. Withdrawal ₹100", downloads: "64 Lakh+", rating: "4.8★", url: "https://yonovipga.me/?code=3CRS7EVCQ9Q&t=1795714623", logo: "yono-vip.jpg" },
       { name: "YONO ARCADE", series: "other", bonus: "Sign Up Bonus ₹20-250", minWd: "Min. Withdrawal ₹100", downloads: "78 Lakh+", rating: "4.8★", url: "https://uonoreferral5.com/?code=96LCHE4KUHA&t=1795906922", logo: "yono-arcade.jpg" },
       { name: "YONO SLOTS", series: "other", bonus: "Sign Up Bonus ₹20-250", minWd: "Min. Withdrawal ₹100", downloads: "105 Million+", rating: "4.9★", url: "https://t.me/earnoy", logo: "yono-slots.jpg" },
       { name: "SPIN 777", series: "other", bonus: "Sign Up Bonus ₹10-150", minWd: "Min. Withdrawal ₹100", downloads: "2.8 Lakh+", rating: "4.6★", url: "https://spin777ff.com/?code=7V9BLFF7ZT6&t=1795713500", logo: "spin-777.jpg" },
@@ -1715,7 +1725,6 @@
 
     let activeTab = "home";
     let selectedGameName = "";
-    let subViewMode = "none"; // "none" | "detail" | "telegram"
 
     function isWhiteActive() {
       return document.documentElement.classList.contains("white-screen") ||
@@ -1859,7 +1868,6 @@
     }
 
     function openTelegramHubView() {
-      subViewMode = "telegram";
       document.getElementById("directoryContainer").style.display = "none";
       document.getElementById("viewGameDetail").style.display = "none";
       document.getElementById("viewTelegramHub").style.display = "block";
@@ -1875,7 +1883,6 @@
 
     function openGameDetailPage(game, cardEl) {
       applyGlowSelection(cardEl, game.name);
-      subViewMode = "detail";
 
       document.getElementById("directoryContainer").style.display = "none";
       document.getElementById("viewTelegramHub").style.display = "none";
@@ -1911,7 +1918,6 @@
     }
 
     function closeSubView() {
-      subViewMode = "none";
       document.getElementById("viewGameDetail").style.display = "none";
       document.getElementById("viewTelegramHub").style.display = "none";
       document.getElementById("directoryContainer").style.display = "block";
@@ -1928,54 +1934,43 @@
       openGameDetailPage(game, cardEl);
     }
 
-    function buildMegaBonusCard(game) {
+    function buildMegaTileCard(game) {
       const card = document.createElement("div");
-      card.className = "mega-bonus-card fade-card";
+      card.className = "mega-tile fade-card";
       if (selectedGameName === game.name) card.classList.add("game-glow");
 
       card.addEventListener("click", function () {
         applyGlowSelection(card, game.name);
       });
 
-      const topRow = document.createElement("div");
-      topRow.className = "new-card-top";
-      topRow.appendChild(buildThumb(game));
+      const thumbWrap = buildThumb(game);
 
-      const meta = document.createElement("div");
-      meta.className = "new-card-meta";
+      const nameDiv = document.createElement("div");
+      nameDiv.className = "app-label";
+      nameDiv.title = game.name;
+      nameDiv.textContent = game.name;
 
-      const titleDiv = document.createElement("div");
-      titleDiv.className = "new-card-title";
-      titleDiv.textContent = game.name;
-
-      const bonusPill = document.createElement("div");
-      bonusPill.className = "mega-bonus-pill";
-      bonusPill.textContent = "Bonus ₹50-999+";
+      const bonusDiv = document.createElement("div");
+      bonusDiv.className = "app-offer";
+      bonusDiv.textContent = "₹50-999+";
 
       const statDiv = document.createElement("div");
-      statDiv.className = "new-card-wd";
-      statDiv.textContent = (game.downloads || "140 Million+") + " • " + (game.rating || "4.9★");
-
-      meta.appendChild(titleDiv);
-      meta.appendChild(bonusPill);
-      meta.appendChild(statDiv);
-      topRow.appendChild(meta);
-
-      const descDiv = document.createElement("div");
-      descDiv.className = "new-card-desc";
-      descDiv.textContent = game.desc || (game.name + " highest bonus VIP pick (₹50-999+).");
+      statDiv.className = "app-min-wd";
+      statDiv.textContent = (game.downloads || "140M+") + " • " + (game.rating || "4.9★");
 
       const dlBtn = document.createElement("button");
       dlBtn.type = "button";
-      dlBtn.className = "btn-dl-compact btn-premium-dl";
+      dlBtn.className = "btn-dl-mini btn-premium-dl";
       dlBtn.textContent = "Download";
       dlBtn.addEventListener("click", function (e) {
         e.stopPropagation();
         handleDownloadAction(game, card, false);
       });
 
-      card.appendChild(topRow);
-      card.appendChild(descDiv);
+      card.appendChild(thumbWrap);
+      card.appendChild(nameDiv);
+      card.appendChild(bonusDiv);
+      card.appendChild(statDiv);
       card.appendChild(dlBtn);
       return card;
     }
@@ -2174,26 +2169,25 @@
       document.getElementById("allGridCount").textContent = String(allList.length);
       document.getElementById("newOnlyCount").textContent = String(newList.length);
 
-      // New Games
+      // New Games (2 per line)
       populateList("homeNewRow2", newList, function (g) { return buildCompactNewCard(g, false); }, "No matching New Yono game found.", true);
 
-      // Highest Bonus Picks (YONO RUMMY & YONO GAMES - ₹50-999+) right below New Games
-      populateList("homeMegaBonusRow2", megaList, function (g) { return buildMegaBonusCard(g); }, "No matching highest bonus app.", true);
+      // Highest Bonus Picks (3 per line)
+      populateList("homeMegaBonusRow3", megaList, function (g) { return buildMegaTileCard(g); }, "No matching highest bonus app.", true);
 
-      // Rummy Series: 4 per line, 3 per line, 1 per line
+      // Rummy Series (4 per line, 3 per line, 1 per line)
       populateList("homeRummyRow4", rummyList.slice(0, 8), function (g) { return buildGridCard(g, false); }, "No rummy apps in 4-per-line block.", true);
       populateList("homeRummyRow3", rummyList.slice(8, 14), function (g) { return buildGridCard(g, false); }, "No rummy apps in 3-per-line block.", true);
       populateList("homeRummyRow1", rummyList.slice(14), function (g, i) { return buildSingleCard(g, i, false); }, q ? 'No matching rummy app for "' + q + '".' : "No extra rummy rows.", false);
 
-      // Jaiho Series: All Jaiho apps together (3 per line + 2 per line)
-      populateList("homeJaihoRow3", jaihoList.slice(0, 3), function (g) { return buildGridCard(g, false); }, "No matching Jaiho app.", true);
-      populateList("homeJaihoRow2", jaihoList.slice(3), function (g) { return buildCompactNewCard(g, false); }, "", true);
+      // Jaiho Series (Uniform 2 per line for every Jaiho game)
+      populateList("homeJaihoRow2", jaihoList, function (g) { return buildCompactNewCard(g, false); }, "No matching Jaiho app.", true);
 
-      // Yono, Spin & Slots Series: 4 per line + 1 per line
+      // Yono, Spin & Slots Series (4 per line + 1 per line)
       populateList("homeOtherRow4", otherList.slice(0, 8), function (g) { return buildGridCard(g, false); }, "No matching Yono/Spin/Slots app.", true);
       populateList("homeOtherRow1", otherList.slice(8), function (g, i) { return buildSingleCard(g, i, false); }, "", false);
 
-      // All Apps: Direct download when tapping Download
+      // All Apps (Direct download on Download button click)
       populateList("allAppsRow4", allList, function (g) { return buildGridCard(g, true); }, 'No matching app found for "' + q + '".', true);
 
       // New Yono Tab
@@ -2202,7 +2196,6 @@
 
     function setTab(tab, scrollTop) {
       activeTab = tab;
-      subViewMode = "none";
       document.getElementById("viewGameDetail").style.display = "none";
       document.getElementById("viewTelegramHub").style.display = "none";
       document.getElementById("directoryContainer").style.display = "block";
