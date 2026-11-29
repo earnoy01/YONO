@@ -15,6 +15,8 @@
       --ink-dim: #64748b;
       --lime: #8ce600;
       --lime-bg: rgba(140, 230, 0, 0.14);
+      --accent-soft: rgba(244, 63, 94, 0.14);
+      --accent-ink: #fb7185;
       --brand-grad: linear-gradient(90deg, #1e293b 0%, #3f6212 42%, #a3e635 92%);
       --emerald: #16a34a;
       --emerald-dark: #15803d;
@@ -25,16 +27,18 @@
       --bg-app: #ffffff;
       --bg-panel: #f8fafc;
       --bg-tile: #ffffff;
-      --line: #cbd5e1;
+      --line: #e2e8f0;
       --ink-main: #0f172a;
-      --ink-sub: #334155;
+      --ink-sub: #475569;
       --ink-dim: #64748b;
       --lime: #15803d;
       --lime-bg: rgba(21, 128, 61, 0.12);
+      --accent-soft: #ffe4e6;
+      --accent-ink: #dc2626;
       --brand-grad: linear-gradient(90deg, #1e293b 0%, #15803d 92%);
       --emerald: #16a34a;
       --emerald-dark: #15803d;
-      --card-shadow: 0 6px 18px rgba(15, 23, 42, 0.07);
+      --card-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
     }
 
     * {
@@ -54,7 +58,7 @@
       color: var(--ink-main);
       padding-bottom: 146px;
       line-height: 1.45;
-      transition: background-color 0.25s ease, color 0.25s ease;
+      transition: background-color 0.22s ease, color 0.22s ease;
     }
 
     a {
@@ -83,7 +87,7 @@
     }
 
     .fade-card {
-      animation: enterCard 0.28s ease both;
+      animation: enterCard 0.25s ease both;
     }
 
     /* Header */
@@ -119,7 +123,6 @@
       justify-content: center;
       overflow: hidden;
       flex-shrink: 0;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
     }
 
     .brand-frame img {
@@ -202,14 +205,14 @@
       white-space: nowrap;
     }
 
-    /* Main Container */
+    /* Container */
     .page-wrap {
       max-width: 680px;
       margin: 0 auto;
       padding: 12px;
     }
 
-    /* Hero Card */
+    /* Hero */
     .hero-panel {
       background: linear-gradient(155deg, var(--bg-panel), var(--bg-tile));
       border: 1px solid var(--line);
@@ -311,7 +314,7 @@
       display: none;
     }
 
-    /* Section Panels */
+    /* Panel */
     .box-card {
       background-color: var(--bg-panel);
       border: 1px solid var(--line);
@@ -352,7 +355,7 @@
       border-radius: 999px;
     }
 
-    /* Home Screen: 2 Large Cards Per Line */
+    /* Home: 4 New Games -> 2 per line (2 lines) */
     .row-of-2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -413,7 +416,14 @@
       background-color: var(--emerald-dark);
     }
 
-    /* 4-Column Grid for All Apps & New Yono Tabs */
+    /* 3 Per Line for Remaining Games on Home */
+    .row-of-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+    }
+
+    /* 4 Per Line for All Apps & New Yono Tabs */
     .row-of-4 {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -424,7 +434,7 @@
       background-color: var(--bg-tile);
       border: 1px solid var(--line);
       border-radius: 12px;
-      padding: 8px 5px;
+      padding: 9px 6px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -438,8 +448,8 @@
     }
 
     .app-thumb {
-      width: 54px;
-      height: 54px;
+      width: 56px;
+      height: 56px;
       border-radius: 12px;
       background: #0f172a;
       border: 1px solid rgba(140, 230, 0, 0.35);
@@ -450,6 +460,11 @@
       margin-bottom: 6px;
       flex-shrink: 0;
       position: relative;
+    }
+
+    .row-of-3 .app-thumb {
+      width: 60px;
+      height: 60px;
     }
 
     .app-thumb img {
@@ -466,14 +481,14 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 900;
       letter-spacing: 0.4px;
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
     }
 
     .app-label {
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 800;
       width: 100%;
       white-space: nowrap;
@@ -483,10 +498,10 @@
     }
 
     .app-offer {
-      font-size: 9.2px;
+      font-size: 9.5px;
       font-weight: 800;
       color: var(--lime);
-      min-height: 22px;
+      min-height: 24px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -498,15 +513,258 @@
       width: 100%;
       background-color: var(--emerald);
       color: #ffffff;
-      font-size: 9.5px;
+      font-size: 9.8px;
       font-weight: 800;
-      padding: 5px 2px;
-      border-radius: 6px;
+      padding: 6px 3px;
+      border-radius: 7px;
       text-align: center;
     }
 
     .btn-dl-mini:hover {
       background-color: var(--emerald-dark);
+    }
+
+    /* Info Sections from Screenshots (Yono focused) */
+    .info-section {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px 12px;
+      text-align: center;
+    }
+
+    .feat-box {
+      padding: 6px;
+    }
+
+    .feat-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background-color: var(--accent-soft);
+      color: var(--accent-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 8px;
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .feat-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--accent-ink);
+      margin-bottom: 3px;
+    }
+
+    .feat-desc {
+      font-size: 11.5px;
+      color: var(--ink-sub);
+    }
+
+    .section-pill-wrap {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .section-pill-badge {
+      display: inline-block;
+      background-color: var(--accent-soft);
+      color: var(--accent-ink);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    .yono-heading-center {
+      text-align: center;
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--ink-main);
+      margin-bottom: 6px;
+    }
+
+    .yono-heading-center span,
+    .yono-red-accent {
+      color: var(--accent-ink);
+    }
+
+    .yono-sub-center {
+      text-align: center;
+      font-size: 12px;
+      color: var(--ink-sub);
+      margin-bottom: 12px;
+    }
+
+    .yono-callout-card {
+      background-color: var(--bg-tile);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .yono-callout-card p {
+      font-size: 12.5px;
+      color: var(--ink-sub);
+      margin-bottom: 10px;
+    }
+
+    .yono-callout-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .yono-list-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .yono-item-row {
+      background-color: var(--bg-tile);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .yono-item-ico {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background-color: var(--accent-soft);
+      color: var(--accent-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .yono-item-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--accent-ink);
+      margin-bottom: 2px;
+    }
+
+    .yono-item-desc {
+      font-size: 11.5px;
+      color: var(--ink-sub);
+    }
+
+    .yono-banner-box {
+      background-color: var(--accent-soft);
+      border: 1px solid rgba(220, 38, 38, 0.25);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .yono-banner-ico {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background-color: #dc2626;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .yono-banner-title {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--ink-main);
+      margin-bottom: 2px;
+    }
+
+    .legal-alert-box {
+      border: 1px solid #ef4444;
+      border-radius: 14px;
+      overflow: hidden;
+      background-color: var(--bg-tile);
+      margin-bottom: 12px;
+    }
+
+    .legal-alert-head {
+      background-color: #dc2626;
+      color: #ffffff;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+
+    .legal-alert-body {
+      padding: 12px 14px;
+    }
+
+    .legal-alert-body p {
+      font-size: 12px;
+      color: var(--ink-sub);
+      margin-bottom: 10px;
+    }
+
+    .state-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .state-chip {
+      background-color: var(--accent-soft);
+      color: var(--accent-ink);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .platform-disc-box {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      background-color: var(--bg-tile);
+    }
+
+    .platform-disc-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink-main);
+      margin-bottom: 6px;
+    }
+
+    .platform-disc-box p {
+      font-size: 12px;
+      color: var(--ink-sub);
+      margin-bottom: 6px;
+    }
+
+    .platform-disc-site {
+      text-align: center;
+      font-size: 11px;
+      color: var(--ink-dim);
+      margin-top: 8px;
     }
 
     /* Footer */
@@ -515,57 +773,17 @@
       border: 1px solid var(--line);
       border-radius: 16px;
       padding: 14px;
+      text-align: center;
       box-shadow: var(--card-shadow);
     }
 
-    .foot-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 8px;
-    }
-
-    .foot-brand strong {
-      font-size: 14px;
-      font-weight: 900;
-      display: block;
-    }
-
-    .foot-brand span {
-      font-size: 10.5px;
-      font-weight: 800;
-      color: var(--lime);
-    }
-
-    .foot-summary {
+    .copyright-box {
       font-size: 11.5px;
       color: var(--ink-sub);
-      margin-bottom: 10px;
+      line-height: 1.5;
     }
 
-    .foot-links {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      padding: 10px 0;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 10px;
-    }
-
-    .foot-links a {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--ink-main);
-    }
-
-    .copyright-box {
-      font-size: 10.5px;
-      color: var(--ink-dim);
-      line-height: 1.48;
-    }
-
-    /* Floating Promo CTA: Dark Red BG + Rotating Yellow Neon Border */
+    /* Floating Promo CTA */
     .sticky-promo-wrap {
       position: fixed;
       bottom: 68px;
@@ -626,7 +844,7 @@
       text-shadow: 0 0 8px rgba(250, 204, 21, 0.75);
     }
 
-    /* Clean 4-Item Bottom Dock */
+    /* Bottom Dock */
     .nav-dock {
       position: fixed;
       bottom: 0;
@@ -708,10 +926,8 @@
       </div>
     </a>
     <div class="top-right">
-      <button type="button" class="theme-switch" id="themeSwitch" aria-label="Toggle Theme" title="Toggle Theme">
-        <span id="themeIconWrap">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-        </span>
+      <button type="button" class="theme-switch" id="themeSwitch" aria-label="Toggle Theme" title="Toggle Dark/White Theme">
+        <span id="themeIconWrap"></span>
       </button>
       <a href="https://t.me/earnoy" target="_blank" rel="noopener noreferrer" class="tg-top-link">Telegram</a>
     </div>
@@ -719,11 +935,11 @@
 
   <main class="page-wrap" id="top">
 
-    <!-- Hero Card -->
+    <!-- Hero -->
     <section class="hero-panel fade-card">
       <div class="hero-tag">VERIFIED 2026 LIST • INSTANT ACCESS</div>
       <h2>ALL YONO GAMES</h2>
-      <p id="heroDesc">Official directory of Yono, Rummy &amp; Slots apps with signup bonus details and direct download links.</p>
+      <p>Official directory of Yono, Rummy &amp; Slots apps with signup bonus details and direct download links.</p>
       <a href="https://t.me/earnoy" target="_blank" rel="noopener noreferrer" class="tg-banner-btn">
         Join Official EARNOY Telegram Channel
       </a>
@@ -732,11 +948,11 @@
     <!-- Search -->
     <div class="search-bar">
       <span class="search-loupe">&#128269;</span>
-      <input type="text" id="searchInp" class="search-box-inp" placeholder="Search Rush Gala, Spin Rummy, 123 Rummy, VIP Rummy..." />
+      <input type="text" id="searchInp" class="search-box-inp" placeholder="Search Rush Gala, VIP Rummy, 123 Rummy, Cash Rummy..." />
       <button type="button" class="search-clear-btn" id="clearInpBtn">Clear</button>
     </div>
 
-    <!-- HOME VIEW: 2 Large Cards Per Line -->
+    <!-- HOME VIEW: Top 4 New (1 line = 2 -> 2 lines) + Remaining (1 line = 3) -->
     <div id="viewHome">
       <section class="box-card fade-card">
         <div class="box-head">
@@ -747,9 +963,9 @@
 
       <section class="box-card fade-card">
         <div class="box-head">
-          <div class="box-title">More Yono &amp; Rummy Apps <span class="num-pill" id="homeSingleCount">45</span></div>
+          <div class="box-title">More Yono &amp; Rummy Apps <span class="num-pill" id="homeRestCount">45</span></div>
         </div>
-        <div class="row-of-2" id="homeSingleCol"></div>
+        <div class="row-of-3" id="homeRestRow3"></div>
       </section>
     </div>
 
@@ -769,33 +985,138 @@
         <div class="box-head">
           <div class="box-title">New Yono Games <span class="num-pill" id="newOnlyCount">4</span></div>
         </div>
-        <div class="row-of-4" id="newOnlyRow4"></div>
+        <div class="row-of-2" id="newOnlyRow2"></div>
       </section>
     </div>
 
-    <!-- Footer with Copyright Disclaimer -->
-    <footer class="site-foot">
-      <div class="foot-brand">
-        <div class="brand-frame" style="width:40px;height:40px;">
-          <img id="footLogo" src="all-yono.jpg" alt="ALL YONO APP" />
-          <span class="brand-code" id="footLogoFallback" style="display:none;font-size:11px;">YONO</span>
+    <!-- Highlights Section (Screenshot 5 layout) -->
+    <section class="info-section fade-card">
+      <div class="features-grid">
+        <div class="feat-box">
+          <div class="feat-circle">&#128640;</div>
+          <div class="feat-title">Instant Access</div>
+          <div class="feat-desc">Quick &amp; easy download links</div>
         </div>
-        <div>
-          <strong>EARNOY • ALL YONO GAMES</strong>
-          <span>EARN • GROW • VIP DIRECTORY</span>
+        <div class="feat-box">
+          <div class="feat-circle">&#127873;</div>
+          <div class="feat-title">Exciting Bonuses</div>
+          <div class="feat-desc">Exclusive sign up bonuses for you</div>
+        </div>
+        <div class="feat-box">
+          <div class="feat-circle">&#128737;</div>
+          <div class="feat-title">Safe &amp; Secure</div>
+          <div class="feat-desc">Your security is our top priority</div>
+        </div>
+        <div class="feat-box">
+          <div class="feat-circle">&#127911;</div>
+          <div class="feat-title">24/7 Support</div>
+          <div class="feat-desc">We're here to help anytime</div>
         </div>
       </div>
-      <p class="foot-summary">
-        Independent app &amp; bonus range directory by EARNOY with quick navigation across Home, All Apps, New Yono, and Telegram.
+    </section>
+
+    <!-- Explore the World of Yono Games (Screenshot 5 bottom layout) -->
+    <section class="info-section fade-card">
+      <div class="section-pill-wrap">
+        <span class="section-pill-badge">All Yono Store</span>
+      </div>
+      <h3 class="yono-heading-center">Explore the World of <span class="yono-red-accent">Yono Games</span></h3>
+      <p class="yono-sub-center">
+        Your convenient destination to discover Yono gaming apps, explore available titles, and find useful information about different gaming platforms.
       </p>
-      <div class="foot-links">
-        <a href="#top" id="footLinkHome">Home</a>
-        <a href="#top" id="footLinkAll">All Apps</a>
-        <a href="#top" id="footLinkNew">New Yono</a>
-        <a href="https://t.me/earnoy" target="_blank" rel="noopener noreferrer">Telegram</a>
+      <div class="yono-callout-card">
+        <p>
+          <strong class="yono-red-accent">Welcome to All Yono Store!</strong> We bring different Yono game applications together in one place, helping visitors explore available apps and learn more about their features and offerings.
+        </p>
+        <p>
+          Whether you are checking out newly listed applications or exploring familiar gaming options, our platform makes discovering Yono games simple and convenient.
+        </p>
       </div>
+    </section>
+
+    <!-- Explore Different Yono Apps (Screenshot 4 & 3 layout) -->
+    <section class="info-section fade-card">
+      <h3 class="yono-heading-center">Explore Different <span class="yono-red-accent">Yono Apps</span></h3>
+      <p class="yono-sub-center">
+        Discover different gaming categories and app features available across listed platforms.
+      </p>
+
+      <div class="yono-list-stack">
+        <div class="yono-item-row">
+          <div class="yono-item-ico">&#127918;</div>
+          <div>
+            <div class="yono-item-title">Yono Game Apps</div>
+            <div class="yono-item-desc">Browse listed Yono gaming applications and explore their individual features and details.</div>
+          </div>
+        </div>
+
+        <div class="yono-item-row">
+          <div class="yono-item-ico">&#127873;</div>
+          <div>
+            <div class="yono-item-title">Bonuses &amp; Offers</div>
+            <div class="yono-item-desc">Check available promotional offers and rewards. Always read the applicable terms and conditions.</div>
+          </div>
+        </div>
+
+        <div class="yono-item-row">
+          <div class="yono-item-ico">&#128241;</div>
+          <div>
+            <div class="yono-item-title">Mobile Gaming</div>
+            <div class="yono-item-desc">Explore mobile-compatible applications and discover gaming options for supported devices.</div>
+          </div>
+        </div>
+
+        <div class="yono-item-row">
+          <div class="yono-item-ico">&#128218;</div>
+          <div>
+            <div class="yono-item-title">App Details</div>
+            <div class="yono-item-desc">Review available app information, features, requirements, and other relevant details.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="yono-banner-box">
+        <div class="yono-banner-ico">&#9813;</div>
+        <div>
+          <div class="yono-banner-title">Discover More with All Yono Store</div>
+          <div class="yono-item-desc">Explore our listed Yono game apps, compare available information, and find the applications you want to know more about.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Legal Alert & Platform Disclaimer (Screenshot 3 & 4 bottom) -->
+    <section class="info-section fade-card">
+      <div class="legal-alert-box">
+        <div class="legal-alert-head">&#9878; &#9888; Important Legal Alert</div>
+        <div class="legal-alert-body">
+          <p>Rummy is not legal everywhere. It is banned by the government in:</p>
+          <div class="state-chips">
+            <span class="state-chip">Andhra Pradesh</span>
+            <span class="state-chip">Sikkim</span>
+            <span class="state-chip">Nagaland</span>
+            <span class="state-chip">Assam</span>
+            <span class="state-chip">Arunachal Pradesh</span>
+            <span class="state-chip">Tamil Nadu</span>
+            <span class="state-chip">Odisha</span>
+            <span class="state-chip">Telangana</span>
+          </div>
+          <p>If you live in these states, you should not download or play rummy apps.</p>
+        </div>
+      </div>
+
+      <div class="platform-disc-box">
+        <div class="platform-disc-title">&#128737; &#8594; Platform Disclaimer</div>
+        <p>
+          <strong>earnoy01.github.io/YONO</strong> is an independent platform. We don't own, manage, or operate any listed apps. Rummy apps carry financial risks and can be addictive. Please play responsibly.
+        </p>
+        <div class="platform-disc-site">earnoy01.github.io/YONO • 18+ Only</div>
+      </div>
+    </section>
+
+    <!-- Footer Copyright -->
+    <footer class="site-foot">
       <div class="copyright-box">
-        <strong>Copyright Disclaimer:</strong> © 2026 EARNOY. All rights reserved. Original layout, directory structure, and editorial text belong to EARNOY. Third-party app names, logos, trademarks, and promotional offers belong to their respective owners and are shown strictly for informational directory purposes. 18+ Only. Play responsibly and verify applicable local laws.
+        Copyright &copy; 2026 All Yono Store (EARNOY). All rights reserved.
       </div>
     </footer>
 
@@ -810,7 +1131,7 @@
     </div>
   </div>
 
-  <!-- Bottom Dock: Home, All Apps, New Yono, Telegram -->
+  <!-- Bottom Dock -->
   <nav class="nav-dock">
     <button type="button" class="dock-item active" id="tab-home">
       <span class="dock-ico">
@@ -864,10 +1185,11 @@
 
     const GAMES = [
       { name: "RUSH GALA", bonus: "Bonus Up To ₹10 - ₹150", url: "https://rushgala.club/?code=E74NNSHCL2W&t=1795713975", logo: "" },
-      { name: "SPIN RUMMY", bonus: "Bonus Up To ₹20 - ₹199", url: "https://spinrummy.vip/?code=7K9KAZ2GJXA&t=1795751695", logo: SPIN_RUMMY_LOGO },
-      { name: "123 RUMMY", bonus: "Bonus Up To ₹10 - ₹100", url: "https://www.123rummy13.com/?code=HT997JCKU2R&t=1795775785", logo: "" },
       { name: "VIP RUMMY", bonus: "Bonus Up To ₹50 - ₹300", url: "https://viprummy1.com/?code=XSDPKE9GB3N&t=1795715526", logo: "" },
+      { name: "123 RUMMY", bonus: "Bonus Up To ₹10 - ₹100", url: "https://www.123rummy13.com/?code=HT997JCKU2R&t=1795775785", logo: "" },
+      { name: "CASH RUMMY", bonus: "Bonus Up To ₹20 - ₹200", url: "https://www.cashrummy77.com/?code=M3JJLC9S&t=1795907182", logo: "" },
 
+      { name: "SPIN RUMMY", bonus: "Bonus Up To ₹20 - ₹199", url: "https://spinrummy.vip/?code=7K9KAZ2GJXA&t=1795751695", logo: SPIN_RUMMY_LOGO },
       { name: "SPIN 777", bonus: "Bonus Up To ₹10 - ₹199", url: "https://spin777ff.com/?code=7V9BLFF7ZT6&t=1795713500", logo: "" },
       { name: "RUMMY 888", bonus: "Bonus Up To ₹50 - ₹200", url: "https://rummy888vip50.com/?code=7WTB45Y48G4&t=1795713798", logo: "" },
       { name: "YONO 777", bonus: "Bonus Up To ₹20 - ₹250", url: "https://yono777spins.net/?code=F9MFU9C9BYZ&t=1795714120", logo: "" },
@@ -892,7 +1214,6 @@
       { name: "SHARE SLOTS", bonus: "Bonus Up To ₹10 - ₹185", url: "https://share0044.com/?code=YAZBA4CLL9G&t=1795776496", logo: "" },
       { name: "NETA VIP", bonus: "Bonus Up To ₹51 - ₹400", url: "https://neta7.vip/?code=DR0HU9LSKHP&t=1795776650", logo: "" },
       { name: "RUMMY LUDO", bonus: "Bonus Up To ₹20 - ₹150", url: "https://rummyludo6.download/?code=UWPAPKN791A&t=1795777114", logo: "" },
-
       { name: "YONO RUMMY", bonus: "Bonus Up To ₹20 - ₹250", url: "https://yonorummy070.com/?code=VIP4ELJ3NT9&t=1795866014", logo: "" },
       { name: "YONO GAMES", bonus: "Bonus Up To ₹20 - ₹250", url: "https://www.youonogameearn.com/?code=GK1N3SE4LU1&t=1795866548", logo: "" },
       { name: "CLUB INR", bonus: "Bonus Up To ₹20 - ₹250", url: "https://clubinrvip1.vip/?code=9VC5TDHHWXG&t=1795902117", logo: "" },
@@ -911,13 +1232,12 @@
       { name: "SLOT WINNER", bonus: "Bonus Up To ₹25 - ₹250", url: "https://slotswinnerv.com/?code=K4EVZB2NYLZ&t=1795905769", logo: "" },
       { name: "SPIN WINNER", bonus: "Bonus Up To ₹25 - ₹250", url: "https://asspinwinner.com/?code=SDNDA1J4RJ6&t=1795906781", logo: "" },
       { name: "YONO ARCADE", bonus: "Bonus Up To ₹20 - ₹250", url: "https://uonoreferral5.com/?code=96LCHE4KUHA&t=1795906922", logo: "" },
-      { name: "CASH RUMMY", bonus: "Bonus Up To ₹20 - ₹200", url: "https://www.cashrummy77.com/?code=M3JJLC9S&t=1795907182", logo: "" },
       { name: "SLOT SPIN", bonus: "Bonus Up To ₹25 - ₹250", url: "https://slotsspinp.com/?code=XJBMKBHGLLX&t=1795907506", logo: "" },
       { name: "IND CLUB", bonus: "Bonus Up To ₹25 - ₹250", url: "https://indclubhhh.com/?code=W23FHMKEC5G&t=1795907937", logo: "" },
       { name: "MAX RUMMY", bonus: "Bonus Up To ₹25 - ₹250", url: "https://www.maxrummy88.com/?code=QUMTK2Q7RVH&t=1795908237", logo: "" }
     ];
 
-    const TOP4_NAMES = ["RUSH GALA", "SPIN RUMMY", "123 RUMMY", "VIP RUMMY"];
+    const TOP4_NAMES = ["RUSH GALA", "VIP RUMMY", "123 RUMMY", "CASH RUMMY"];
     const PALETTES = [
       { bg: "linear-gradient(135deg, #16a34a, #064e3b)", fg: "#ecfdf5" },
       { bg: "linear-gradient(135deg, #0284c7, #1e1b4b)", fg: "#e0f2fe" },
@@ -1036,8 +1356,7 @@
       glyph.style.display = "none";
       const img = document.createElement("img");
       img.alt = game.name;
-      img.loading = "eager";
-      img.decoding = "sync";
+      img.loading = "lazy";
 
       let step = 0;
       function showFallbackBadge() {
@@ -1138,13 +1457,13 @@
       return card;
     }
 
-    function populateList(targetId, items, factory, emptyMsg, spanAllCols) {
+    function populateList(targetId, items, factory, emptyMsg) {
       const host = document.getElementById(targetId);
       host.innerHTML = "";
       if (!items.length) {
         const div = document.createElement("div");
         div.className = "no-results";
-        if (spanAllCols) div.style.gridColumn = "1 / -1";
+        div.style.gridColumn = "1 / -1";
         div.textContent = emptyMsg;
         host.appendChild(div);
         return;
@@ -1174,14 +1493,14 @@
       const allList = q ? GAMES.filter(isMatch) : GAMES;
 
       document.getElementById("homeTop4Count").textContent = String(top4List.length);
-      document.getElementById("homeSingleCount").textContent = String(restList.length);
+      document.getElementById("homeRestCount").textContent = String(restList.length);
       document.getElementById("allGridCount").textContent = String(allList.length);
       document.getElementById("newOnlyCount").textContent = String(top4List.length);
 
-      populateList("homeTop4Row", top4List, buildHomeBigCard, "No matching New Yono game found.", true);
-      populateList("homeSingleCol", restList, buildHomeBigCard, 'No matching game found for "' + q + '".', true);
-      populateList("allAppsRow4", allList, buildGridCard, 'No matching app found for "' + q + '".', true);
-      populateList("newOnlyRow4", top4List, buildGridCard, "No matching game in New Yono Games.", true);
+      populateList("homeTop4Row", top4List, buildHomeBigCard, "No matching New Yono game found.");
+      populateList("homeRestRow3", restList, buildGridCard, 'No matching game found for "' + q + '".');
+      populateList("allAppsRow4", allList, buildGridCard, 'No matching app found for "' + q + '".');
+      populateList("newOnlyRow2", top4List, buildHomeBigCard, "No matching game in New Yono Games.");
     }
 
     function setTab(tab) {
@@ -1226,22 +1545,9 @@
       e.preventDefault();
       setTab("home");
     });
-    document.getElementById("footLinkHome").addEventListener("click", function (e) {
-      e.preventDefault();
-      setTab("home");
-    });
-    document.getElementById("footLinkAll").addEventListener("click", function (e) {
-      e.preventDefault();
-      setTab("all");
-    });
-    document.getElementById("footLinkNew").addEventListener("click", function (e) {
-      e.preventDefault();
-      setTab("new");
-    });
 
     (function boot() {
       wireBrandImg("headerLogo", "headerLogoFallback");
-      wireBrandImg("footLogo", "footLogoFallback");
 
       try {
         if (localStorage.getItem("earnoy_theme_mode") === "bright") {
