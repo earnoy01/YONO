@@ -7,21 +7,22 @@
   <style>
     :root {
       --bg-app: #050508;
-      --bg-panel: #0d070b;
-      --bg-tile: #15090e;
-      --bg-elev: #1e0b13;
+      --bg-panel: #0b080b;
+      --bg-tile: #09090d;
+      --bg-elev: #14080e;
       --line: #3b101d;
-      --ink-main: #f8fafc;
-      --ink-sub: #cbd5e1;
-      --ink-dim: #94a3b8;
-      --lime: #8ce600;
-      --lime-bg: rgba(140, 230, 0, 0.14);
+      --ink-main: #ffffff;
+      --ink-sub: #f1f5f9;
+      --ink-dim: #cbd5e1;
+      --lime: #a3e635;
+      --lime-bg: rgba(163, 230, 53, 0.14);
       --crimson-accent: #e11d48;
       --crimson-deep: #881337;
       --crimson-glow: rgba(225, 29, 72, 0.34);
       --gold: #facc15;
       --card-shadow: 0 12px 28px rgba(0, 0, 0, 0.72);
       --tile-shadow: 0 7px 18px rgba(0, 0, 0, 0.58);
+      --text-sharp: 0 1px 2px rgba(0, 0, 0, 0.92), 0 0 1px rgba(0, 0, 0, 0.85);
     }
 
     html.white-screen,
@@ -29,7 +30,7 @@
     body.bright-theme {
       --bg-app: #eef0f4 !important;
       --bg-panel: #ffffff !important;
-      --bg-tile: #f8fafc !important;
+      --bg-tile: #ffffff !important;
       --bg-elev: #111318 !important;
       --line: #cbd5e1 !important;
       --ink-main: #090b10 !important;
@@ -42,6 +43,7 @@
       --crimson-glow: rgba(190, 18, 60, 0.24) !important;
       --card-shadow: 0 10px 24px rgba(0, 0, 0, 0.24) !important;
       --tile-shadow: 0 6px 16px rgba(0, 0, 0, 0.18) !important;
+      --text-sharp: 0 0.5px 0.5px rgba(0, 0, 0, 0.12);
     }
 
     * {
@@ -73,6 +75,7 @@
       padding-bottom: 148px;
       line-height: 1.45;
       overflow-x: clip;
+      text-shadow: var(--text-sharp);
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
@@ -147,8 +150,8 @@
     }
 
     .game-glow {
-      border-color: var(--crimson-accent) !important;
-      box-shadow: 0 0 0 2px var(--crimson-accent), 0 12px 24px rgba(0, 0, 0, 0.52) !important;
+      border-color: #facc15 !important;
+      box-shadow: 0 0 0 2px #facc15, 0 12px 24px rgba(0, 0, 0, 0.58) !important;
     }
 
     .jump-target-anim {
@@ -174,6 +177,7 @@
         0 6px 14px rgba(0, 0, 0, 0.42);
       font-weight: 900;
       letter-spacing: 0.4px;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
       cursor: pointer;
       transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease;
     }
@@ -264,6 +268,7 @@
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
+      text-shadow: none;
     }
 
     .brand-meta span {
@@ -383,7 +388,7 @@
 
     .hero-panel p {
       font-size: 12px;
-      color: #e2e8f0 !important;
+      color: #f1f5f9 !important;
       margin-bottom: 11px;
     }
 
@@ -415,25 +420,18 @@
       margin-bottom: 8px;
     }
 
-    .search-loupe {
-      position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 14px;
-      pointer-events: none;
-    }
-
     .search-box-inp {
       width: 100%;
       background-color: var(--bg-panel);
       border: 1.5px solid var(--line);
       color: var(--ink-main);
-      padding: 10px 48px 10px 35px;
+      font-weight: 700;
+      padding: 10px 48px 10px 14px;
       border-radius: 12px;
       font-size: 13px;
       outline: none;
       box-shadow: var(--tile-shadow);
+      text-shadow: var(--text-sharp);
       transition: border-color 0.16s ease, box-shadow 0.16s ease;
     }
 
@@ -449,11 +447,11 @@
       transform: translateY(-50%);
       background-color: var(--bg-tile);
       border: 1px solid var(--line);
-      color: var(--ink-sub);
+      color: var(--ink-main);
       padding: 3px 8px;
       border-radius: 7px;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
       display: none;
     }
@@ -551,14 +549,14 @@
     }
 
     .box-card.new-yono-box {
-      background: linear-gradient(180deg, #18060c 0%, var(--bg-panel) 100%);
+      background: linear-gradient(180deg, #14070c 0%, var(--bg-panel) 100%);
       border-color: #9f1239;
     }
 
     html.white-screen .box-card.new-yono-box,
     body.white-screen .box-card.new-yono-box {
-      background: linear-gradient(180deg, #fff1f2 0%, #ffffff 100%) !important;
-      border-color: #e11d48 !important;
+      background: #ffffff !important;
+      border-color: #cbd5e1 !important;
     }
 
     /* Highest Bonus Picks Block */
@@ -593,6 +591,7 @@
       border-radius: 999px;
       letter-spacing: 0.4px;
       text-transform: uppercase;
+      text-shadow: none;
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
       white-space: nowrap;
     }
@@ -602,7 +601,7 @@
     body.white-screen .mega-tile {
       background: linear-gradient(165deg, #17060c 0%, #08080c 100%) !important;
       color: #ffffff !important;
-      border: 1.5px solid rgba(250, 204, 21, 0.72) !important;
+      border: 1.5px solid rgba(250, 204, 21, 0.78) !important;
       border-radius: 14px;
       padding: 8px 6px;
       min-width: 0;
@@ -630,12 +629,16 @@
     html.white-screen .mega-tile .app-offer,
     body.white-screen .mega-tile .app-offer {
       color: #fde047 !important;
+      font-weight: 900;
+      background: rgba(250, 204, 21, 0.14);
+      padding: 1px 6px;
+      border-radius: 999px;
     }
 
     .mega-tile .app-min-wd,
     html.white-screen .mega-tile .app-min-wd,
     body.white-screen .mega-tile .app-min-wd {
-      color: #e2e8f0 !important;
+      color: #f1f5f9 !important;
     }
 
     .box-card.all-apps-style {
@@ -654,6 +657,7 @@
     .box-title {
       font-size: 14.5px;
       font-weight: 900;
+      color: var(--ink-main);
       display: flex;
       align-items: center;
       gap: 6px;
@@ -664,7 +668,7 @@
       color: #fda4af;
       border: 1px solid #be123c;
       font-size: 11px;
-      font-weight: 800;
+      font-weight: 900;
       padding: 1px 8px;
       border-radius: 999px;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
@@ -717,7 +721,7 @@
       width: 100%;
     }
 
-    /* Jaiho-style Dark Crimson Cards (2-per-line horizontal layout) */
+    /* Unified New-Yono Card Style Across 2-Line, 3-Line, 4-Line & Single-Line Series */
     .new-game-card,
     html.white-screen .new-game-card,
     body.white-screen .new-game-card {
@@ -783,13 +787,29 @@
       padding: 5px 4px;
     }
 
-    .new-game-card .new-card-desc,
-    .new-game-card .new-card-wd {
-      color: #e2e8f0 !important;
+    .new-game-card .new-card-title,
+    html.white-screen .new-game-card .new-card-title,
+    body.white-screen .new-game-card .new-card-title {
+      color: #ffffff !important;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95) !important;
     }
 
-    .new-game-card .new-card-bonus {
-      color: #a3e635 !important;
+    .new-game-card .new-card-desc,
+    .new-game-card .new-card-wd,
+    html.white-screen .new-game-card .new-card-desc,
+    html.white-screen .new-game-card .new-card-wd,
+    body.white-screen .new-game-card .new-card-desc,
+    body.white-screen .new-game-card .new-card-wd {
+      color: #f8fafc !important;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95) !important;
+    }
+
+    .new-game-card .new-card-bonus,
+    html.white-screen .new-game-card .new-card-bonus,
+    body.white-screen .new-game-card .new-card-bonus {
+      color: #bef264 !important;
+      font-weight: 900 !important;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.98) !important;
     }
 
     .new-game-card:hover {
@@ -820,7 +840,7 @@
 
     .new-card-bonus {
       font-size: 8.8px;
-      font-weight: 800;
+      font-weight: 900;
       color: var(--lime);
       margin-top: 1px;
       white-space: nowrap;
@@ -830,7 +850,7 @@
 
     .new-card-wd {
       font-size: 8.2px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--ink-sub);
       margin-top: 1px;
       white-space: nowrap;
@@ -840,6 +860,7 @@
 
     .new-card-desc {
       font-size: 9px;
+      font-weight: 600;
       color: var(--ink-sub);
       line-height: 1.3;
       display: -webkit-box;
@@ -856,9 +877,11 @@
       text-align: center;
     }
 
+    /* 4-Per-Line & 3-Per-Line Grid Tiles (Matched To Theme & New-Yono Crispness) */
     .app-tile {
-      background-color: var(--bg-tile);
-      border: 1px solid var(--line);
+      background: linear-gradient(160deg, #1a060d 0%, #09090d 100%);
+      color: #ffffff;
+      border: 1px solid #9f1239;
       border-radius: 13px;
       padding: 8px 5px;
       min-width: 0;
@@ -874,13 +897,52 @@
     html.white-screen .app-tile,
     body.white-screen .app-tile {
       background: #ffffff !important;
-      border-color: #cbd5e1 !important;
+      color: #090b10 !important;
+      border: 1.5px solid #cbd5e1 !important;
     }
 
     .app-tile:hover {
       transform: translateY(-2px);
       border-color: var(--crimson-accent);
       box-shadow: 0 10px 22px rgba(0, 0, 0, 0.34);
+    }
+
+    .app-tile .app-label {
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95);
+    }
+
+    html.white-screen .app-tile .app-label,
+    body.white-screen .app-tile .app-label {
+      color: #090b10 !important;
+      text-shadow: none !important;
+    }
+
+    .app-tile .app-offer {
+      color: #bef264;
+      font-weight: 900;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95);
+    }
+
+    html.white-screen .app-tile .app-offer,
+    body.white-screen .app-tile .app-offer {
+      color: #14532d !important;
+      background: #dcfce7;
+      padding: 1px 4px;
+      border-radius: 6px;
+      text-shadow: none !important;
+    }
+
+    .app-tile .app-min-wd {
+      color: #f1f5f9;
+      font-weight: 800;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95);
+    }
+
+    html.white-screen .app-tile .app-min-wd,
+    body.white-screen .app-tile .app-min-wd {
+      color: #1e293b !important;
+      text-shadow: none !important;
     }
 
     .app-thumb {
@@ -950,7 +1012,7 @@
 
     .app-label {
       font-size: 9.8px;
-      font-weight: 800;
+      font-weight: 900;
       width: 100%;
       white-space: nowrap;
       overflow: hidden;
@@ -960,7 +1022,7 @@
 
     .app-offer {
       font-size: 8.2px;
-      font-weight: 800;
+      font-weight: 900;
       color: var(--lime);
       line-height: 1.2;
       margin-bottom: 2px;
@@ -968,7 +1030,7 @@
 
     .app-min-wd {
       font-size: 7.8px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--ink-sub);
       line-height: 1.2;
       margin-bottom: 5px;
@@ -982,10 +1044,12 @@
       text-align: center;
     }
 
+    /* 1-Per-Line Cards (Matched To Theme & New-Yono Crispness) */
     .line-card {
-      background-color: var(--bg-tile);
-      border: 1px solid var(--line);
-      border-left: 3px solid #be123c;
+      background: linear-gradient(160deg, #1a060d 0%, #09090d 100%);
+      color: #ffffff;
+      border: 1px solid #9f1239;
+      border-left: 4px solid #e11d48;
       border-radius: 14px;
       padding: 9px 11px;
       display: flex;
@@ -1000,8 +1064,9 @@
     html.white-screen .line-card,
     body.white-screen .line-card {
       background: #ffffff !important;
-      border-color: #cbd5e1 !important;
-      border-left-color: #be123c !important;
+      color: #090b10 !important;
+      border: 1.5px solid #cbd5e1 !important;
+      border-left: 4px solid #be123c !important;
     }
 
     .line-card:hover {
@@ -1020,10 +1085,15 @@
 
     .line-no {
       font-size: 11px;
-      font-weight: 800;
-      color: var(--ink-dim);
+      font-weight: 900;
+      color: #fda4af;
       min-width: 18px;
       text-align: center;
+    }
+
+    html.white-screen .line-no,
+    body.white-screen .line-no {
+      color: #9f1239 !important;
     }
 
     .line-card .app-thumb {
@@ -1040,28 +1110,52 @@
     .line-name {
       font-size: 13px;
       font-weight: 900;
+      color: #ffffff;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95);
+    }
+
+    html.white-screen .line-name,
+    body.white-screen .line-name {
+      color: #090b10 !important;
+      text-shadow: none !important;
     }
 
     .line-bonus-tag {
       display: inline-block;
-      background-color: var(--lime-bg);
-      color: var(--lime);
-      border: 1px solid rgba(21, 128, 61, 0.35);
+      background-color: rgba(163, 230, 53, 0.16);
+      color: #bef264;
+      border: 1px solid rgba(190, 242, 100, 0.45);
       font-size: 9.8px;
-      font-weight: 800;
+      font-weight: 900;
       padding: 1px 7px;
       border-radius: 6px;
       margin-top: 2px;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95);
+    }
+
+    html.white-screen .line-bonus-tag,
+    body.white-screen .line-bonus-tag {
+      background-color: #dcfce7 !important;
+      color: #14532d !important;
+      border-color: #86efac !important;
+      text-shadow: none !important;
     }
 
     .line-min-wd {
       font-size: 10px;
-      font-weight: 700;
-      color: var(--ink-sub);
+      font-weight: 800;
+      color: #f1f5f9;
       margin-top: 2px;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95);
+    }
+
+    html.white-screen .line-min-wd,
+    body.white-screen .line-min-wd {
+      color: #1e293b !important;
+      text-shadow: none !important;
     }
 
     .btn-dl-line {
@@ -1074,18 +1168,19 @@
 
     .mid-note-card {
       background: linear-gradient(95deg, #18050b 0%, #09090d 100%) !important;
-      color: #f1f5f9 !important;
+      color: #ffffff !important;
       border: 1px solid #881337 !important;
       border-left: 4px solid #e11d48 !important;
       border-radius: 13px;
       padding: 11px 12px;
       margin-bottom: 12px;
       font-size: 11px;
+      font-weight: 600;
       box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28) !important;
     }
 
     .mid-note-card strong {
-      color: #fda4af !important;
+      color: #fde047 !important;
       font-weight: 900;
     }
 
@@ -1265,7 +1360,7 @@
       color: var(--lime);
       border: 1px solid rgba(21, 128, 61, 0.35);
       font-size: 10px;
-      font-weight: 800;
+      font-weight: 900;
       padding: 2px 9px;
       border-radius: 999px;
     }
@@ -1295,7 +1390,7 @@
 
     .detail-stat-lbl {
       font-size: 9.2px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--ink-sub);
       margin-top: 2px;
     }
@@ -1345,6 +1440,7 @@
 
     .detail-info-card p {
       font-size: 12px;
+      font-weight: 600;
       color: var(--ink-sub);
       line-height: 1.52;
       white-space: pre-line;
@@ -1658,7 +1754,6 @@
 
       <!-- Search Input -->
       <div class="search-bar" id="searchSection">
-        <span class="search-loupe">&#128269;</span>
         <input type="text" id="searchInp" class="search-box-inp" placeholder="Search &#128269;" autocomplete="off" />
         <button type="button" class="search-clear-btn" id="clearInpBtn">Clear</button>
       </div>
@@ -1700,7 +1795,7 @@
         </div>
 
         <!-- 3. Rummy Series -->
-        <section class="box-card fade-card">
+        <section class="box-card new-yono-box fade-card">
           <div class="box-head">
             <div class="box-title">Rummy Series <span class="num-pill" id="homeRummyCount">0</span></div>
           </div>
@@ -1722,7 +1817,7 @@
         </section>
 
         <!-- 5. Yono, Spin & Slots Series -->
-        <section class="box-card fade-card">
+        <section class="box-card new-yono-box fade-card">
           <div class="box-head">
             <div class="box-title">Yono, Spin &amp; Slots Series <span class="num-pill" id="homeOtherCount">0</span></div>
           </div>
@@ -1735,7 +1830,7 @@
 
       <!-- ALL APPS VIEW (3 Per Line Jaiho-Style Dark Cards + Direct Download) -->
       <div id="viewAllApps" style="display:none;">
-        <section class="box-card all-apps-style fade-card">
+        <section class="box-card all-apps-style new-yono-box fade-card">
           <div class="box-head">
             <div class="box-title">All Apps (3 Per Line • Direct Download) <span class="num-pill" id="allGridCount">0</span></div>
           </div>
@@ -2362,7 +2457,7 @@
       document.body.classList.toggle("white-screen", whiteOn);
       document.body.classList.toggle("bright-theme", whiteOn);
       document.body.style.backgroundColor = whiteOn ? "#eef0f4" : "#050508";
-      document.body.style.color = whiteOn ? "#090b10" : "#f8fafc";
+      document.body.style.color = whiteOn ? "#090b10" : "#ffffff";
       syncThemeIcon();
       try {
         localStorage.setItem("earnoy_theme_mode", whiteOn ? "white" : "dark");
@@ -2735,101 +2830,11 @@
     }
 
     function buildGridCard(game, directDownload) {
-      const card = document.createElement("div");
-      card.className = "app-tile fade-card";
-      if (selectedGameName === game.name) card.classList.add("game-glow");
-      registerGameCardRef(game, card);
-
-      card.addEventListener("click", function () {
-        applyGlowSelection(card, game.name);
-      });
-
-      const thumbWrap = buildThumb(game);
-
-      const nameDiv = document.createElement("div");
-      nameDiv.className = "app-label";
-      nameDiv.title = game.name;
-      nameDiv.textContent = game.name;
-
-      const bonusDiv = document.createElement("div");
-      bonusDiv.className = "app-offer";
-      bonusDiv.textContent = game.bonus;
-
-      const minWdDiv = document.createElement("div");
-      minWdDiv.className = "app-min-wd";
-      minWdDiv.textContent = (game.downloads || "400K+") + " • " + (game.rating || "4.6★");
-
-      const dlBtn = document.createElement("button");
-      dlBtn.type = "button";
-      dlBtn.className = "btn-dl-mini btn-premium-dl";
-      dlBtn.textContent = "Download";
-      dlBtn.addEventListener("click", function (e) {
-        e.stopPropagation();
-        handleDownloadAction(game, card, !!directDownload, dlBtn);
-      });
-
-      card.appendChild(thumbWrap);
-      card.appendChild(nameDiv);
-      card.appendChild(bonusDiv);
-      card.appendChild(minWdDiv);
-      card.appendChild(dlBtn);
-      return card;
+      return buildCompactNewCard(game, directDownload);
     }
 
     function buildSingleCard(game, idx, directDownload) {
-      const card = document.createElement("div");
-      card.className = "line-card fade-card";
-      if (selectedGameName === game.name) card.classList.add("game-glow");
-      registerGameCardRef(game, card);
-
-      card.addEventListener("click", function () {
-        applyGlowSelection(card, game.name);
-      });
-
-      const left = document.createElement("div");
-      left.className = "line-left";
-
-      const noDiv = document.createElement("div");
-      noDiv.className = "line-no";
-      noDiv.textContent = String(idx + 1);
-
-      const thumbWrap = buildThumb(game);
-
-      const info = document.createElement("div");
-      info.className = "line-info";
-
-      const titleDiv = document.createElement("div");
-      titleDiv.className = "line-name";
-      titleDiv.textContent = game.name;
-
-      const offerDiv = document.createElement("span");
-      offerDiv.className = "line-bonus-tag";
-      offerDiv.textContent = game.bonus;
-
-      const minWdDiv = document.createElement("div");
-      minWdDiv.className = "line-min-wd";
-      minWdDiv.textContent = (game.downloads || "650K+") + " • " + (game.rating || "4.7★") + " • " + (game.minWd || "Min. Withdrawal ₹100");
-
-      info.appendChild(titleDiv);
-      info.appendChild(offerDiv);
-      info.appendChild(minWdDiv);
-
-      left.appendChild(noDiv);
-      left.appendChild(thumbWrap);
-      left.appendChild(info);
-
-      const dlBtn = document.createElement("button");
-      dlBtn.type = "button";
-      dlBtn.className = "btn-dl-line btn-premium-dl";
-      dlBtn.textContent = "Download";
-      dlBtn.addEventListener("click", function (e) {
-        e.stopPropagation();
-        handleDownloadAction(game, card, !!directDownload, dlBtn);
-      });
-
-      card.appendChild(left);
-      card.appendChild(dlBtn);
-      return card;
+      return buildCompactNewCard(game, directDownload);
     }
 
     function populateList(targetId, items, factory, emptyMsg, spanAllCols) {
