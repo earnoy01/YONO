@@ -167,7 +167,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 3px;
       background: linear-gradient(180deg, #e11d48 0%, #9f1239 62%, #680a24 100%);
       color: #ffffff;
       border: 1.5px solid #facc15;
@@ -176,7 +176,7 @@
         inset 0 -2px 4px rgba(0, 0, 0, 0.42),
         0 6px 14px rgba(0, 0, 0, 0.42);
       font-weight: 900;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.3px;
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
       cursor: pointer;
       transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease;
@@ -184,7 +184,7 @@
 
     .btn-premium-dl::before {
       content: "\2B07";
-      font-size: 0.9em;
+      font-size: 0.88em;
       color: #fef08a;
       transition: transform 0.16s ease;
     }
@@ -602,7 +602,7 @@
       background: linear-gradient(165deg, #17060c 0%, #08080c 100%) !important;
       color: #ffffff !important;
       border: 1.5px solid rgba(250, 204, 21, 0.78) !important;
-      border-radius: 14px;
+      clip-path: polygon(10px 0%, calc(100% - 10px) 0%, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0% calc(100% - 10px), 0% 10px);
       padding: 8px 6px;
       min-width: 0;
       display: flex;
@@ -610,7 +610,7 @@
       align-items: center;
       text-align: center;
       cursor: pointer;
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.52) !important;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.48));
       transition: transform 0.16s ease, border-color 0.2s ease;
     }
 
@@ -709,7 +709,7 @@
     .row-of-4 {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 6px;
+      gap: 5px;
       margin-bottom: 8px;
       width: 100%;
     }
@@ -741,11 +741,12 @@
       transition: transform 0.16s ease, border-color 0.2s ease, filter 0.2s ease;
     }
 
+    /* 3-Per-Line Centered Stack So Name & Bonus Never Cut Off */
     .row-of-3 .new-game-card,
     html.white-screen .row-of-3 .new-game-card,
     body.white-screen .row-of-3 .new-game-card {
-      padding: 8px 6px 9px;
-      gap: 5px;
+      padding: 8px 5px 9px;
+      gap: 4px;
       clip-path: polygon(10px 0%, calc(100% - 10px) 0%, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0% calc(100% - 10px), 0% 10px);
     }
 
@@ -767,7 +768,7 @@
     }
 
     .row-of-3 .new-card-bonus {
-      font-size: 8.2px;
+      font-size: 8.3px;
       text-align: center;
     }
 
@@ -777,14 +778,69 @@
     }
 
     .row-of-3 .new-card-desc {
-      font-size: 8.4px;
+      font-size: 8.3px;
       text-align: center;
       -webkit-line-clamp: 2;
     }
 
     .row-of-3 .btn-dl-compact {
-      font-size: 9.2px;
+      font-size: 9px;
       padding: 5px 4px;
+    }
+
+    /* 4-Per-Line Centered Stack So Full Game Name & Bonus Display Clearly */
+    .row-of-4 .new-game-card,
+    html.white-screen .row-of-4 .new-game-card,
+    body.white-screen .row-of-4 .new-game-card {
+      padding: 7px 3px 8px;
+      gap: 3px;
+      clip-path: polygon(8px 0%, calc(100% - 8px) 0%, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0% calc(100% - 8px), 0% 8px);
+    }
+
+    .row-of-4 .new-card-top {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 3px;
+    }
+
+    .row-of-4 .new-card-meta {
+      width: 100%;
+      text-align: center;
+    }
+
+    .row-of-4 .new-card-title {
+      font-size: 9.2px;
+      line-height: 1.18;
+      white-space: normal;
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .row-of-4 .new-card-bonus {
+      font-size: 8px;
+      line-height: 1.18;
+      white-space: normal;
+      text-align: center;
+      margin-top: 1px;
+    }
+
+    .row-of-4 .new-card-wd {
+      font-size: 7.2px;
+      text-align: center;
+    }
+
+    .row-of-4 .new-card-desc {
+      display: none;
+    }
+
+    .row-of-4 .btn-dl-compact {
+      font-size: 8.2px;
+      padding: 4px 2px;
+      margin-top: 2px;
     }
 
     .new-game-card .new-card-title,
@@ -877,74 +933,7 @@
       text-align: center;
     }
 
-    /* 4-Per-Line & 3-Per-Line Grid Tiles (Matched To Theme & New-Yono Crispness) */
-    .app-tile {
-      background: linear-gradient(160deg, #1a060d 0%, #09090d 100%);
-      color: #ffffff;
-      border: 1px solid #9f1239;
-      border-radius: 13px;
-      padding: 8px 5px;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      cursor: pointer;
-      box-shadow: var(--tile-shadow);
-      transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    html.white-screen .app-tile,
-    body.white-screen .app-tile {
-      background: #ffffff !important;
-      color: #090b10 !important;
-      border: 1.5px solid #cbd5e1 !important;
-    }
-
-    .app-tile:hover {
-      transform: translateY(-2px);
-      border-color: var(--crimson-accent);
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.34);
-    }
-
-    .app-tile .app-label {
-      color: #ffffff;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95);
-    }
-
-    html.white-screen .app-tile .app-label,
-    body.white-screen .app-tile .app-label {
-      color: #090b10 !important;
-      text-shadow: none !important;
-    }
-
-    .app-tile .app-offer {
-      color: #bef264;
-      font-weight: 900;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95);
-    }
-
-    html.white-screen .app-tile .app-offer,
-    body.white-screen .app-tile .app-offer {
-      color: #14532d !important;
-      background: #dcfce7;
-      padding: 1px 4px;
-      border-radius: 6px;
-      text-shadow: none !important;
-    }
-
-    .app-tile .app-min-wd {
-      color: #f1f5f9;
-      font-weight: 800;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95);
-    }
-
-    html.white-screen .app-tile .app-min-wd,
-    body.white-screen .app-tile .app-min-wd {
-      color: #1e293b !important;
-      text-shadow: none !important;
-    }
-
+    /* App Thumbnails */
     .app-thumb {
       width: 44px;
       height: 44px;
@@ -962,9 +951,7 @@
       transition: transform 0.16s ease;
     }
 
-    .new-game-card:hover .app-thumb,
-    .app-tile:hover .app-thumb,
-    .line-card:hover .app-thumb {
+    .new-game-card:hover .app-thumb {
       transform: scale(1.04);
     }
 
@@ -977,6 +964,11 @@
     .row-of-3 .new-game-card .app-thumb {
       width: 38px;
       height: 38px;
+    }
+
+    .row-of-4 .new-game-card .app-thumb {
+      width: 36px;
+      height: 36px;
     }
 
     .app-thumb-inner {
@@ -1044,128 +1036,6 @@
       text-align: center;
     }
 
-    /* 1-Per-Line Cards (Matched To Theme & New-Yono Crispness) */
-    .line-card {
-      background: linear-gradient(160deg, #1a060d 0%, #09090d 100%);
-      color: #ffffff;
-      border: 1px solid #9f1239;
-      border-left: 4px solid #e11d48;
-      border-radius: 14px;
-      padding: 9px 11px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      cursor: pointer;
-      box-shadow: var(--tile-shadow);
-      transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    html.white-screen .line-card,
-    body.white-screen .line-card {
-      background: #ffffff !important;
-      color: #090b10 !important;
-      border: 1.5px solid #cbd5e1 !important;
-      border-left: 4px solid #be123c !important;
-    }
-
-    .line-card:hover {
-      transform: translateX(2px);
-      border-color: var(--crimson-accent);
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.34);
-    }
-
-    .line-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-      flex: 1;
-    }
-
-    .line-no {
-      font-size: 11px;
-      font-weight: 900;
-      color: #fda4af;
-      min-width: 18px;
-      text-align: center;
-    }
-
-    html.white-screen .line-no,
-    body.white-screen .line-no {
-      color: #9f1239 !important;
-    }
-
-    .line-card .app-thumb {
-      width: 52px;
-      height: 52px;
-      margin-bottom: 0;
-    }
-
-    .line-info {
-      min-width: 0;
-      flex: 1;
-    }
-
-    .line-name {
-      font-size: 13px;
-      font-weight: 900;
-      color: #ffffff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95);
-    }
-
-    html.white-screen .line-name,
-    body.white-screen .line-name {
-      color: #090b10 !important;
-      text-shadow: none !important;
-    }
-
-    .line-bonus-tag {
-      display: inline-block;
-      background-color: rgba(163, 230, 53, 0.16);
-      color: #bef264;
-      border: 1px solid rgba(190, 242, 100, 0.45);
-      font-size: 9.8px;
-      font-weight: 900;
-      padding: 1px 7px;
-      border-radius: 6px;
-      margin-top: 2px;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95);
-    }
-
-    html.white-screen .line-bonus-tag,
-    body.white-screen .line-bonus-tag {
-      background-color: #dcfce7 !important;
-      color: #14532d !important;
-      border-color: #86efac !important;
-      text-shadow: none !important;
-    }
-
-    .line-min-wd {
-      font-size: 10px;
-      font-weight: 800;
-      color: #f1f5f9;
-      margin-top: 2px;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95);
-    }
-
-    html.white-screen .line-min-wd,
-    body.white-screen .line-min-wd {
-      color: #1e293b !important;
-      text-shadow: none !important;
-    }
-
-    .btn-dl-line {
-      font-size: 11px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
     .mid-note-card {
       background: linear-gradient(95deg, #18050b 0%, #09090d 100%) !important;
       color: #ffffff !important;
@@ -1220,30 +1090,31 @@
       margin-bottom: 12px;
     }
 
-    .tg-perk-box {
-      background-color: var(--bg-app);
-      border: 1px solid var(--line);
-      border-top: 2px solid #e11d48;
-      border-radius: 12px;
+    .tg-perk-box,
+    html.white-screen .tg-perk-box,
+    body.white-screen .tg-perk-box {
+      background: linear-gradient(160deg, #1a060d 0%, #09090d 100%) !important;
+      color: #ffffff !important;
+      border: 1px solid #9f1239 !important;
+      clip-path: polygon(10px 0%, calc(100% - 10px) 0%, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0% calc(100% - 10px), 0% 10px);
       padding: 10px;
-      box-shadow: var(--tile-shadow);
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
     }
 
-    .tg-perk-title {
+    .tg-perk-title,
+    html.white-screen .tg-perk-title,
+    body.white-screen .tg-perk-title {
       font-size: 12px;
       font-weight: 900;
-      color: #fda4af;
+      color: #fde047 !important;
       margin-bottom: 3px;
     }
 
-    html.white-screen .tg-perk-title,
-    body.white-screen .tg-perk-title {
-      color: #9f1239 !important;
-    }
-
-    .tg-perk-desc {
+    .tg-perk-desc,
+    html.white-screen .tg-perk-desc,
+    body.white-screen .tg-perk-desc {
       font-size: 10.8px;
-      color: var(--ink-sub);
+      color: #f8fafc !important;
       line-height: 1.38;
     }
 
@@ -1353,18 +1224,22 @@
       letter-spacing: 0.3px;
     }
 
-    .detail-sub-pill {
+    .detail-sub-pill,
+    html.white-screen .detail-sub-pill,
+    body.white-screen .detail-sub-pill {
       display: inline-block;
       margin-top: 4px;
-      background-color: var(--lime-bg);
-      color: var(--lime);
-      border: 1px solid rgba(21, 128, 61, 0.35);
+      background: #09090d !important;
+      color: #bef264 !important;
+      border: 1px solid #9f1239 !important;
       font-size: 10px;
       font-weight: 900;
       padding: 2px 9px;
       border-radius: 999px;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
     }
 
+    /* Detail Stats Boxes - Matched To Black Beveled Card Shape & Color */
     .detail-stats-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -1372,27 +1247,35 @@
       margin-bottom: 13px;
     }
 
-    .detail-stat-box {
-      background-color: var(--bg-app);
-      border: 1px solid var(--line);
-      border-top: 2px solid #e11d48;
-      border-radius: 12px;
-      padding: 9px 7px;
+    .detail-stat-box,
+    html.white-screen .detail-stat-box,
+    body.white-screen .detail-stat-box {
+      background: linear-gradient(160deg, #1a060d 0%, #09090d 100%) !important;
+      color: #ffffff !important;
+      border: 1px solid #9f1239 !important;
+      clip-path: polygon(10px 0%, calc(100% - 10px) 0%, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0% calc(100% - 10px), 0% 10px);
+      padding: 10px 6px;
       text-align: center;
-      box-shadow: var(--tile-shadow);
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.38));
     }
 
-    .detail-stat-val {
-      font-size: 12px;
+    .detail-stat-val,
+    html.white-screen .detail-stat-val,
+    body.white-screen .detail-stat-val {
+      font-size: 12.5px;
       font-weight: 900;
-      color: var(--lime);
+      color: #bef264 !important;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95) !important;
     }
 
-    .detail-stat-lbl {
+    .detail-stat-lbl,
+    html.white-screen .detail-stat-lbl,
+    body.white-screen .detail-stat-lbl {
       font-size: 9.2px;
       font-weight: 800;
-      color: var(--ink-sub);
+      color: #f8fafc !important;
       margin-top: 2px;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95) !important;
     }
 
     .detail-dl-btn {
@@ -2772,7 +2655,7 @@
       return card;
     }
 
-    function buildCompactNewCard(game, directDownload) {
+    function buildCompactNewCard(game, directDownload, compactMode) {
       const card = document.createElement("div");
       card.className = "new-game-card fade-card";
       if (selectedGameName === game.name) card.classList.add("game-glow");
@@ -2791,11 +2674,14 @@
 
       const titleDiv = document.createElement("div");
       titleDiv.className = "new-card-title";
+      titleDiv.title = game.name;
       titleDiv.textContent = game.name;
 
       const bonusDiv = document.createElement("div");
       bonusDiv.className = "new-card-bonus";
-      bonusDiv.textContent = game.bonus;
+      bonusDiv.textContent = compactMode === "row4"
+        ? "Bonus " + game.bonus.replace(/^Sign Up Bonus\s*/i, "")
+        : game.bonus;
 
       const wdDiv = document.createElement("div");
       wdDiv.className = "new-card-wd";
@@ -2829,8 +2715,8 @@
       return card;
     }
 
-    function buildGridCard(game, directDownload) {
-      return buildCompactNewCard(game, directDownload);
+    function buildGridCard(game, directDownload, compactMode) {
+      return buildCompactNewCard(game, directDownload, compactMode);
     }
 
     function buildSingleCard(game, idx, directDownload) {
@@ -2956,13 +2842,13 @@
       populateList("homeNewRow2", newList, function (g) { return buildCompactNewCard(g, false); }, "No Matching New Yono Game Found.", true);
       populateList("homeMegaBonusRow3", megaList, function (g) { return buildMegaTileCard(g); }, "No Matching Highest Bonus App.", true);
 
-      populateList("homeRummyRow4", rummyList.slice(0, 8), function (g) { return buildGridCard(g, false); }, "No Rummy Apps In 4-Per-Line Block.", true);
+      populateList("homeRummyRow4", rummyList.slice(0, 8), function (g) { return buildGridCard(g, false, "row4"); }, "No Rummy Apps In 4-Per-Line Block.", true);
       populateList("homeRummyRow3", rummyList.slice(8, 14), function (g) { return buildGridCard(g, false); }, "No Rummy Apps In 3-Per-Line Block.", true);
       populateList("homeRummyRow1", rummyList.slice(14), function (g, i) { return buildSingleCard(g, i, false); }, q ? 'No Matching Rummy App For "' + q + '".' : "No Extra Rummy Rows.", false);
 
       populateList("homeJaihoRow2", jaihoList, function (g) { return buildCompactNewCard(g, false); }, "No Matching Jaiho App.", true);
 
-      populateList("homeOtherRow4", otherList.slice(0, 8), function (g) { return buildGridCard(g, false); }, "No Matching Yono/Spin/Slots App.", true);
+      populateList("homeOtherRow4", otherList.slice(0, 8), function (g) { return buildGridCard(g, false, "row4"); }, "No Matching Yono/Spin/Slots App.", true);
       populateList("homeOtherRow1", otherList.slice(8), function (g, i) { return buildSingleCard(g, i, false); }, "", false);
 
       populateList("allAppsRow3", allList, function (g) { return buildCompactNewCard(g, true); }, 'No Matching App Found For "' + q + '".', true);
