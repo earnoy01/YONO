@@ -8,7 +8,7 @@
     :root {
       --bg-app: #f3ece1;
       --bg-panel: #fffcf7;
-      --bg-tile: #18090f;
+      --bg-tile: #14080d;
       --bg-elev: #220c15;
       --line: rgba(190, 18, 60, 0.25);
       --ink-main: #14080d;
@@ -30,15 +30,19 @@
     body:not(.champagne-screen) {
       --bg-app: #050508 !important;
       --bg-panel: #111318 !important;
-      --bg-tile: #ffffff !important;
-      --bg-elev: #f8fafc !important;
+      --bg-tile: #092217 !important;
+      --bg-elev: #0c2b1d !important;
       --line: #334155 !important;
       --ink-main: #ffffff !important;
-      --ink-sub: #e2e8f0 !important;
-      --ink-dim: #94a3b8 !important;
+      --ink-sub: #ffffff !important;
+      --ink-dim: #ffffff !important;
       --card-shadow: 0 12px 28px rgba(0, 0, 0, 0.65) !important;
       --tile-shadow: 0 7px 18px rgba(0, 0, 0, 0.45) !important;
       --text-sharp: 0 0.5px 0.5px rgba(0, 0, 0, 0.35);
+    }
+
+    html:not(.champagne-screen) * {
+      color: #ffffff;
     }
 
     * {
@@ -170,7 +174,7 @@
       justify-content: center;
       gap: 3px;
       background: linear-gradient(180deg, #e11d48 0%, #9f1239 62%, #680a24 100%);
-      color: #ffffff;
+      color: #ffffff !important;
       border: 1.5px solid #facc15;
       box-shadow:
         inset 0 1.5px 1px rgba(254, 249, 195, 0.55),
@@ -186,7 +190,7 @@
     .btn-premium-dl::before {
       content: "\2B07";
       font-size: 0.88em;
-      color: #fef08a;
+      color: #ffffff;
       transition: transform 0.16s ease;
     }
 
@@ -252,7 +256,7 @@
     .brand-code {
       font-size: 12px;
       font-weight: 900;
-      color: #fda4af;
+      color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -265,18 +269,14 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      background: linear-gradient(90deg, #ffffff 0%, #fda4af 55%, #facc15 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      text-shadow: none;
+      color: #ffffff !important;
     }
 
     .brand-meta span {
       display: block;
       font-size: 10px;
       font-weight: 800;
-      color: #fda4af !important;
+      color: #ffffff !important;
       letter-spacing: 0.7px;
       text-transform: uppercase;
       margin-top: 1px;
@@ -294,7 +294,7 @@
       height: 34px;
       background: #18070d !important;
       border: 1px solid #be123c !important;
-      color: #fde047 !important;
+      color: #ffffff !important;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
       border-radius: 10px;
       display: inline-flex;
@@ -320,7 +320,7 @@
 
     .tg-top-btn {
       background: linear-gradient(135deg, #9f1239, #e11d48);
-      color: #ffffff;
+      color: #ffffff !important;
       border: 1px solid rgba(254, 205, 211, 0.35);
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
       border-radius: 10px;
@@ -369,12 +369,13 @@
       box-shadow: 0 10px 24px rgba(20, 8, 13, 0.14) !important;
     }
 
-    html:not(.champagne-screen) .hero-panel {
-      background: linear-gradient(145deg, #19050b 0%, #09090d 62%, #240710 100%) !important;
+    html:not(.champagne-screen) .hero-panel,
+    html:not(.champagne-screen) body .hero-panel {
+      background: #09090d !important;
       color: #ffffff !important;
-      border: 1px solid #9f1239 !important;
+      border: 1.5px solid #27272a !important;
       border-left: 5px solid #e11d48 !important;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5) !important;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.85) !important;
     }
 
     .hero-tag {
@@ -396,9 +397,9 @@
     }
 
     html:not(.champagne-screen) .hero-tag {
-      background-color: rgba(225, 29, 72, 0.22);
-      color: #fda4af;
-      border: 1px solid #f43f5e;
+      background-color: #18181b !important;
+      color: #ffffff !important;
+      border: 1px solid #52525b !important;
     }
 
     .hero-panel h2 {
@@ -428,7 +429,7 @@
     }
 
     html:not(.champagne-screen) .hero-panel p {
-      color: #f1f5f9 !important;
+      color: #ffffff !important;
     }
 
     .tg-banner-btn {
@@ -441,7 +442,7 @@
       border-radius: 11px;
       background: linear-gradient(90deg, #7f1d1d, #be123c, #e11d48);
       border: 1px solid rgba(254, 205, 211, 0.28);
-      color: #ffffff;
+      color: #ffffff !important;
       font-size: 12.5px;
       font-weight: 800;
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
@@ -457,6 +458,12 @@
     .search-bar {
       position: relative;
       margin-bottom: 8px;
+      border-radius: 12px;
+    }
+
+    html:not(.champagne-screen) .search-bar {
+      background: #000000 !important;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.96), 0 0 0 3px #000000 !important;
     }
 
     .search-box-inp {
@@ -471,12 +478,24 @@
       outline: none;
       box-shadow: var(--tile-shadow);
       text-shadow: none !important;
-      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.2s ease;
+    }
+
+    html:not(.champagne-screen) .search-box-inp {
+      background-color: #ffffff !important;
+      color: #090b10 !important;
+      border: 2px solid #000000 !important;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.98), 0 0 0 3px #000000 !important;
     }
 
     .search-box-inp:focus {
       border-color: var(--crimson-accent);
       box-shadow: 0 0 0 2px var(--crimson-glow), var(--tile-shadow);
+    }
+
+    html:not(.champagne-screen) .search-box-inp:focus {
+      border-color: #000000 !important;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 1), 0 0 0 3px #000000 !important;
     }
 
     .search-clear-btn {
@@ -495,8 +514,15 @@
       display: none;
     }
 
+    html:not(.champagne-screen) .search-clear-btn {
+      background-color: #09090d !important;
+      border: 1px solid #09090d !important;
+      color: #ffffff !important;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.55);
+    }
+
     .search-suggest-panel {
-      background: #18090f !important;
+      background: #14080d !important;
       color: #ffffff !important;
       border: 1.5px solid #be123c !important;
       border-left: 4px solid #facc15 !important;
@@ -510,7 +536,7 @@
     .search-suggest-title {
       font-size: 10px;
       font-weight: 800;
-      color: #fde047;
+      color: #ffffff !important;
       margin-bottom: 6px;
       letter-spacing: 0.3px;
     }
@@ -523,7 +549,7 @@
 
     .search-suggest-item {
       background: #220c15;
-      color: #ffffff;
+      color: #ffffff !important;
       border: 1px solid #f43f5e;
       border-radius: 999px;
       padding: 5px 11px;
@@ -582,7 +608,7 @@
     html:not(.champagne-screen) .box-card {
       background: #111318 !important;
       color: #ffffff !important;
-      border: 1.5px solid #9f1239 !important;
+      border: 1.5px solid #15803d !important;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65) !important;
     }
 
@@ -598,9 +624,9 @@
     }
 
     html:not(.champagne-screen) .box-card.new-yono-box {
-      background: linear-gradient(180deg, #16070d 0%, #0d0f14 100%) !important;
+      background: linear-gradient(180deg, #091c13 0%, #0d1210 100%) !important;
       color: #ffffff !important;
-      border: 1.5px solid #9f1239 !important;
+      border: 1.5px solid #15803d !important;
     }
 
     /* Highest Bonus Picks Block */
@@ -635,7 +661,7 @@
     }
 
     .mega-tile {
-      background: linear-gradient(165deg, #220c15 0%, #14080d 100%) !important;
+      background: linear-gradient(165deg, #1f0a12 0%, #0d0508 100%) !important;
       color: #ffffff !important;
       border: 1.5px solid rgba(250, 204, 21, 0.78) !important;
       clip-path: polygon(10px 0%, calc(100% - 10px) 0%, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0% calc(100% - 10px), 0% 10px);
@@ -651,10 +677,10 @@
     }
 
     html:not(.champagne-screen) .mega-tile {
-      background: linear-gradient(165deg, #fffcf7 0%, #f6ede0 100%) !important;
-      color: #14080d !important;
-      border: 1.5px solid #d97706 !important;
-      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.22));
+      background: linear-gradient(165deg, #0b2619 0%, #06150e 100%) !important;
+      color: #ffffff !important;
+      border: 1.5px solid #22c55e !important;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
     }
 
     .mega-tile:hover {
@@ -666,29 +692,16 @@
       color: #ffffff !important;
     }
 
-    html:not(.champagne-screen) .mega-tile .app-label {
-      color: #14080d !important;
-    }
-
     .mega-tile .app-offer {
-      color: #fde047 !important;
+      color: #ffffff !important;
       font-weight: 900;
-      background: rgba(250, 204, 21, 0.14);
+      background: rgba(250, 204, 21, 0.18);
       padding: 1px 6px;
       border-radius: 999px;
     }
 
-    html:not(.champagne-screen) .mega-tile .app-offer {
-      color: #92400e !important;
-      background: #fef3c7 !important;
-    }
-
     .mega-tile .app-min-wd {
-      color: #f1f5f9 !important;
-    }
-
-    html:not(.champagne-screen) .mega-tile .app-min-wd {
-      color: #4c333c !important;
+      color: #ffffff !important;
     }
 
     .box-card.all-apps-style {
@@ -723,7 +736,7 @@
 
     .num-pill {
       background-color: #18070d;
-      color: #fda4af;
+      color: #ffffff !important;
       border: 1px solid #be123c;
       font-size: 11px;
       font-weight: 900;
@@ -748,7 +761,8 @@
     }
 
     html:not(.champagne-screen) .sub-band-label {
-      color: #fda4af !important;
+      color: #ffffff !important;
+      border-left-color: #22c55e;
     }
 
     .row-of-2 {
@@ -782,12 +796,14 @@
       width: 100%;
     }
 
-    /* Game Cards: Dark Plum inside Champagne Screen, Champagne inside Dark Screen */
-    .new-game-card {
+    /* Game Cards: Black in Champagne Screen (1st SS), Dark Green in Black Screen (2nd SS) */
+    .new-game-card,
+    html.champagne-screen .new-game-card,
+    body.champagne-screen .new-game-card {
       position: relative;
-      background: linear-gradient(165deg, #220c15 0%, #14080d 100%) !important;
+      background: linear-gradient(165deg, #1b0810 0%, #090608 100%) !important;
       color: #ffffff !important;
-      border: 1.5px solid rgba(225, 29, 72, 0.45) !important;
+      border: 1.5px solid rgba(225, 29, 72, 0.48) !important;
       clip-path: polygon(12px 0%, calc(100% - 12px) 0%, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0% calc(100% - 12px), 0% 12px);
       padding: 9px 8px 10px;
       min-width: 0;
@@ -796,15 +812,15 @@
       justify-content: space-between;
       gap: 6px;
       cursor: pointer;
-      filter: drop-shadow(0 8px 16px rgba(20, 8, 13, 0.24));
+      filter: drop-shadow(0 8px 16px rgba(20, 8, 13, 0.28));
       transition: transform 0.16s ease, border-color 0.2s ease, filter 0.2s ease;
     }
 
     html:not(.champagne-screen) .new-game-card {
-      background: linear-gradient(165deg, #fffcf7 0%, #f6ede0 100%) !important;
-      color: #14080d !important;
-      border: 1.5px solid #be123c !important;
-      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.22));
+      background: linear-gradient(165deg, #0d2b1c 0%, #071810 100%) !important;
+      color: #ffffff !important;
+      border: 1.5px solid #16a34a !important;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
     }
 
     .row-of-3 .new-game-card {
@@ -908,39 +924,35 @@
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95) !important;
     }
 
-    html:not(.champagne-screen) .new-game-card .new-card-title {
-      color: #14080d !important;
-      text-shadow: none !important;
-    }
-
     .new-game-card .new-card-desc,
     .new-game-card .new-card-wd {
-      color: #e5d2d9 !important;
+      color: #ffffff !important;
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9) !important;
     }
 
     html:not(.champagne-screen) .new-game-card .new-card-desc,
     html:not(.champagne-screen) .new-game-card .new-card-wd {
-      color: #4c333c !important;
-      text-shadow: none !important;
+      color: #ffffff !important;
     }
 
     .new-game-card .new-card-bonus {
-      color: #4ade80 !important;
+      color: #ffffff !important;
       font-weight: 900 !important;
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95) !important;
     }
 
     html:not(.champagne-screen) .new-game-card .new-card-bonus {
-      color: #15803d !important;
-      font-weight: 900 !important;
-      text-shadow: none !important;
+      color: #ffffff !important;
     }
 
     .new-game-card:hover {
       transform: translateY(-2px);
       border-color: #f43f5e !important;
       filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.42));
+    }
+
+    html:not(.champagne-screen) .new-game-card:hover {
+      border-color: #4ade80 !important;
     }
 
     .new-card-top {
@@ -1114,7 +1126,7 @@
     }
 
     .mid-note-card strong {
-      color: #fde047 !important;
+      color: #ffffff !important;
       font-weight: 900;
     }
 
@@ -1135,10 +1147,10 @@
     }
 
     html:not(.champagne-screen) .tg-hub-card {
-      background: linear-gradient(155deg, #210710 0%, #111318 60%, #10060a 100%) !important;
+      background: linear-gradient(155deg, #0b2418 0%, #111318 60%, #081710 100%) !important;
       color: #ffffff !important;
-      border: 1.5px solid #be123c !important;
-      border-left: 5px solid #e11d48 !important;
+      border: 1.5px solid #16a34a !important;
+      border-left: 5px solid #22c55e !important;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65) !important;
     }
 
@@ -1159,7 +1171,7 @@
     }
 
     html:not(.champagne-screen) .tg-hub-head p {
-      color: #e2e8f0 !important;
+      color: #ffffff !important;
     }
 
     .tg-perks-grid {
@@ -1170,7 +1182,7 @@
     }
 
     .tg-perk-box {
-      background: linear-gradient(160deg, #220c15 0%, #14080d 100%) !important;
+      background: linear-gradient(165deg, #1b0810 0%, #090608 100%) !important;
       color: #ffffff !important;
       border: 1px solid #9f1239 !important;
       clip-path: polygon(10px 0%, calc(100% - 10px) 0%, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0% calc(100% - 10px), 0% 10px);
@@ -1179,31 +1191,23 @@
     }
 
     html:not(.champagne-screen) .tg-perk-box {
-      background: #fffcf7 !important;
-      color: #14080d !important;
-      border: 1.5px solid #be123c !important;
-      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.16));
+      background: linear-gradient(165deg, #0d2b1c 0%, #071810 100%) !important;
+      color: #ffffff !important;
+      border: 1.5px solid #16a34a !important;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
     }
 
     .tg-perk-title {
       font-size: 12px;
       font-weight: 900;
-      color: #fde047 !important;
+      color: #ffffff !important;
       margin-bottom: 3px;
-    }
-
-    html:not(.champagne-screen) .tg-perk-title {
-      color: #9f1239 !important;
     }
 
     .tg-perk-desc {
       font-size: 10.8px;
-      color: #f8fafc !important;
+      color: #ffffff !important;
       line-height: 1.38;
-    }
-
-    html:not(.champagne-screen) .tg-perk-desc {
-      color: #4c333c !important;
     }
 
     .tg-join-cta {
@@ -1215,7 +1219,7 @@
       border-radius: 999px;
       background: linear-gradient(90deg, #9f1239, #e11d48);
       border: 1.5px solid #facc15;
-      color: #ffffff;
+      color: #ffffff !important;
       font-size: 13px;
       font-weight: 900;
       box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
@@ -1250,6 +1254,10 @@
       color: #b91c1c !important;
     }
 
+    html:not(.champagne-screen) .free-play-banner strong {
+      color: #ffffff !important;
+    }
+
     .free-play-banner span {
       font-size: 11px;
       line-height: 1.42;
@@ -1262,7 +1270,7 @@
     }
 
     html:not(.champagne-screen) .free-play-banner span {
-      color: #e2e8f0 !important;
+      color: #ffffff !important;
     }
 
     /* Game Detail View */
@@ -1291,8 +1299,8 @@
     }
 
     html:not(.champagne-screen) .btn-back-dir {
-      background-color: #111318 !important;
-      border: 1px solid #be123c !important;
+      background-color: #0d2b1c !important;
+      border: 1px solid #16a34a !important;
       color: #ffffff !important;
     }
 
@@ -1312,10 +1320,10 @@
     }
 
     html:not(.champagne-screen) .detail-hero-card {
-      background: linear-gradient(155deg, #210710 0%, #111318 58%, #12060b 100%) !important;
+      background: linear-gradient(155deg, #0b2418 0%, #111318 58%, #081710 100%) !important;
       color: #ffffff !important;
-      border: 1.5px solid #be123c !important;
-      border-left: 5px solid #e11d48 !important;
+      border: 1.5px solid #16a34a !important;
+      border-left: 5px solid #22c55e !important;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65) !important;
     }
 
@@ -1341,8 +1349,8 @@
     .detail-sub-pill {
       display: inline-block;
       margin-top: 4px;
-      background: #18090f !important;
-      color: #4ade80 !important;
+      background: #14080d !important;
+      color: #ffffff !important;
       border: 1px solid #9f1239 !important;
       font-size: 10px;
       font-weight: 900;
@@ -1359,7 +1367,7 @@
     }
 
     .detail-stat-box {
-      background: linear-gradient(165deg, #220c15 0%, #14080d 100%) !important;
+      background: linear-gradient(165deg, #1b0810 0%, #090608 100%) !important;
       color: #ffffff !important;
       border: 1px solid #9f1239 !important;
       clip-path: polygon(10px 0%, calc(100% - 10px) 0%, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0% calc(100% - 10px), 0% 10px);
@@ -1369,31 +1377,23 @@
     }
 
     html:not(.champagne-screen) .detail-stat-box {
-      background: #fffcf7 !important;
-      color: #14080d !important;
-      border: 1.5px solid #be123c !important;
-      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.16));
+      background: linear-gradient(165deg, #0d2b1c 0%, #071810 100%) !important;
+      color: #ffffff !important;
+      border: 1.5px solid #16a34a !important;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
     }
 
     .detail-stat-val {
       font-size: 12.5px;
       font-weight: 900;
-      color: #4ade80 !important;
-    }
-
-    html:not(.champagne-screen) .detail-stat-val {
-      color: #15803d !important;
+      color: #ffffff !important;
     }
 
     .detail-stat-lbl {
       font-size: 9.2px;
       font-weight: 800;
-      color: #f8fafc !important;
+      color: #ffffff !important;
       margin-top: 2px;
-    }
-
-    html:not(.champagne-screen) .detail-stat-lbl {
-      color: #4c333c !important;
     }
 
     .detail-dl-btn {
@@ -1414,7 +1414,7 @@
       width: 100%;
       background: linear-gradient(90deg, #09090d, #881337, #be123c);
       border: 1px solid rgba(254, 205, 211, 0.25);
-      color: #ffffff;
+      color: #ffffff !important;
       font-size: 12px;
       font-weight: 800;
       padding: 9px 14px;
@@ -1440,10 +1440,10 @@
     }
 
     html:not(.champagne-screen) .detail-info-card {
-      background-color: #111318 !important;
+      background-color: #0b2418 !important;
       color: #ffffff !important;
-      border: 1.5px solid #9f1239 !important;
-      border-left: 4px solid #e11d48 !important;
+      border: 1.5px solid #16a34a !important;
+      border-left: 4px solid #22c55e !important;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65) !important;
     }
 
@@ -1466,7 +1466,7 @@
     }
 
     html:not(.champagne-screen) .detail-info-card p {
-      color: #e2e8f0 !important;
+      color: #ffffff !important;
     }
 
     .detail-warn-card {
@@ -1496,6 +1496,10 @@
       color: #b91c1c !important;
     }
 
+    html:not(.champagne-screen) .detail-warn-card h4 {
+      color: #ffffff !important;
+    }
+
     .detail-warn-card p {
       font-size: 11px;
       line-height: 1.45;
@@ -1507,7 +1511,7 @@
     }
 
     html:not(.champagne-screen) .detail-warn-card p {
-      color: #e2e8f0 !important;
+      color: #ffffff !important;
     }
 
     /* Footer */
@@ -1527,10 +1531,10 @@
     }
 
     html:not(.champagne-screen) .site-foot {
-      background: #111318 !important;
+      background: #0b2418 !important;
       color: #ffffff !important;
-      border: 1.5px solid #9f1239 !important;
-      border-top: 3px solid #e11d48 !important;
+      border: 1.5px solid #16a34a !important;
+      border-top: 3px solid #22c55e !important;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65) !important;
     }
 
@@ -1553,6 +1557,10 @@
       color: var(--crimson-accent);
     }
 
+    html:not(.champagne-screen) .foot-brand span {
+      color: #ffffff !important;
+    }
+
     .foot-summary {
       font-size: 11.5px;
       margin-bottom: 10px;
@@ -1564,7 +1572,7 @@
     }
 
     html:not(.champagne-screen) .foot-summary {
-      color: #e2e8f0 !important;
+      color: #ffffff !important;
     }
 
     .foot-links {
@@ -1578,7 +1586,7 @@
     }
 
     .foot-links a {
-      background: #18090f !important;
+      background: #14080d !important;
       color: #ffffff !important;
       border: 1.2px solid #be123c !important;
       border-radius: 10px;
@@ -1591,9 +1599,14 @@
       transition: transform 0.14s ease, border-color 0.14s ease;
     }
 
+    html:not(.champagne-screen) .foot-links a {
+      background: #0d2b1c !important;
+      border: 1.2px solid #16a34a !important;
+    }
+
     .foot-links a:hover {
       border-color: #facc15 !important;
-      color: #fde047 !important;
+      color: #ffffff !important;
     }
 
     .foot-links a:active {
@@ -1619,9 +1632,9 @@
 
     html:not(.champagne-screen) .foot-warning-box {
       background-color: #181b22 !important;
-      color: #e2e8f0 !important;
+      color: #ffffff !important;
       border: 1px solid #334155 !important;
-      border-left-color: #e11d48 !important;
+      border-left-color: #22c55e !important;
     }
 
     .copyright-box {
@@ -1635,7 +1648,7 @@
     }
 
     html:not(.champagne-screen) .copyright-box {
-      color: #94a3b8 !important;
+      color: #ffffff !important;
     }
 
     /* Floating Promo CTA */
@@ -1695,7 +1708,7 @@
       gap: 6px;
       width: 100%;
       background: linear-gradient(90deg, #450a0a 0%, #6b0f0f 50%, #450a0a 100%);
-      color: #fef08a;
+      color: #ffffff !important;
       font-size: 12px;
       font-weight: 900;
       letter-spacing: 0.45px;
@@ -1732,7 +1745,7 @@
       align-items: center;
       justify-content: center;
       gap: 2px;
-      color: #cbd5e1 !important;
+      color: #ffffff !important;
       font-size: 10px;
       font-weight: 800;
       cursor: pointer;
@@ -1781,11 +1794,11 @@
     }
 
     html:not(.champagne-screen) .no-results {
-      color: #e2e8f0 !important;
+      color: #ffffff !important;
     }
   </style>
 </head>
-<body class="champagne-screen">
+<body>
 
   <!-- Header -->
   <header class="top-bar">
@@ -1800,7 +1813,7 @@
       </div>
     </a>
     <div class="top-right">
-      <button type="button" class="theme-switch" id="themeSwitch" aria-label="Toggle Warm Champagne / Dark Screen" title="Toggle Warm Champagne / Dark Screen">
+      <button type="button" class="theme-switch" id="themeSwitch" aria-label="Toggle Light / Dark Screen" title="Toggle Light / Dark Screen">
         <span id="themeIconWrap">
           <svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </span>
@@ -2593,13 +2606,13 @@
     function pickPalette(name) {
       const upper = name.toUpperCase();
       if (upper.startsWith("DIWA")) {
-        return { bg: "linear-gradient(135deg, #be123c, #78350f)", fg: "#fef08a" };
+        return { bg: "linear-gradient(135deg, #be123c, #78350f)", fg: "#ffffff" };
       }
       if (upper.startsWith("JAIHO")) {
-        return { bg: "linear-gradient(135deg, #e11d48, #78350f)", fg: "#fef08a" };
+        return { bg: "linear-gradient(135deg, #e11d48, #78350f)", fg: "#ffffff" };
       }
       if (upper.startsWith("YONO")) {
-        return { bg: "linear-gradient(135deg, #ca8a04, #881337)", fg: "#fef08a" };
+        return { bg: "linear-gradient(135deg, #ca8a04, #881337)", fg: "#ffffff" };
       }
       let sum = 0;
       for (let i = 0; i < name.length; i++) {
