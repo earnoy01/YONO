@@ -741,7 +741,6 @@
       transition: transform 0.16s ease, border-color 0.2s ease, filter 0.2s ease;
     }
 
-    /* 3-Per-Line Centered Stack So Name & Bonus Never Cut Off */
     .row-of-3 .new-game-card,
     html.white-screen .row-of-3 .new-game-card,
     body.white-screen .row-of-3 .new-game-card {
@@ -788,7 +787,6 @@
       padding: 5px 4px;
     }
 
-    /* 4-Per-Line Centered Stack So Full Game Name & Bonus Display Clearly */
     .row-of-4 .new-game-card,
     html.white-screen .row-of-4 .new-game-card,
     body.white-screen .row-of-4 .new-game-card {
@@ -1658,7 +1656,7 @@
       <!-- HOME VIEW -->
       <div id="viewHome">
         <!-- 1. 4 New Games -->
-        <section class="box-card new-yono-box fade-card">
+        <section class="box-card new-yono-box fade-card" id="homeNewBox">
           <div class="box-head">
             <div class="box-title">New Yono Games <span class="num-pill" id="homeNewCount">4</span></div>
           </div>
@@ -1666,32 +1664,38 @@
         </section>
 
         <!-- 2. Highest Bonus Picks (3 Per Line) -->
-        <section class="box-card mega-bonus-box fade-card">
+        <section class="box-card mega-bonus-box fade-card" id="homeMegaBox">
           <div class="box-head">
             <div class="box-title">Highest Bonus Picks <span class="mega-vip-badge">Bonus ₹50-999+</span></div>
           </div>
           <div class="row-of-3" id="homeMegaBonusRow3"></div>
         </section>
 
-        <div class="mid-note-card">
+        <div class="mid-note-card" id="homeMidNote">
           <strong>Earnoy Series Hub:</strong> Games Are Grouped Series-Wise Below. In <strong>All Apps</strong>, Tapping <strong>Download</strong> Takes You Straight To The Game Download Link.
         </div>
 
         <!-- 3. Rummy Series -->
-        <section class="box-card new-yono-box fade-card">
+        <section class="box-card new-yono-box fade-card" id="homeRummyBox">
           <div class="box-head">
             <div class="box-title">Rummy Series <span class="num-pill" id="homeRummyCount">0</span></div>
           </div>
-          <div class="sub-band-label">4 Per Line • Rummy Lineup</div>
-          <div class="row-of-4" id="homeRummyRow4"></div>
-          <div class="sub-band-label">3 Per Line • Classic &amp; Vip Rummy</div>
-          <div class="row-of-3" id="homeRummyRow3"></div>
-          <div class="sub-band-label">1 Per Line • More Rummy Apps</div>
-          <div class="one-per-line" id="homeRummyRow1"></div>
+          <div id="homeRummyBand4">
+            <div class="sub-band-label">4 Per Line • Rummy Lineup</div>
+            <div class="row-of-4" id="homeRummyRow4"></div>
+          </div>
+          <div id="homeRummyBand3">
+            <div class="sub-band-label">3 Per Line • Classic &amp; Vip Rummy</div>
+            <div class="row-of-3" id="homeRummyRow3"></div>
+          </div>
+          <div id="homeRummyBand1">
+            <div class="sub-band-label">1 Per Line • More Rummy Apps</div>
+            <div class="one-per-line" id="homeRummyRow1"></div>
+          </div>
         </section>
 
         <!-- 4. Jaiho Series (Uniform 2 Per Line Across All Jaiho Games) -->
-        <section class="box-card new-yono-box fade-card">
+        <section class="box-card new-yono-box fade-card" id="homeJaihoBox">
           <div class="box-head">
             <div class="box-title">Jaiho Series (All Together) <span class="num-pill" id="homeJaihoCount">0</span></div>
           </div>
@@ -1700,20 +1704,24 @@
         </section>
 
         <!-- 5. Yono, Spin & Slots Series -->
-        <section class="box-card new-yono-box fade-card">
+        <section class="box-card new-yono-box fade-card" id="homeOtherBox">
           <div class="box-head">
             <div class="box-title">Yono, Spin &amp; Slots Series <span class="num-pill" id="homeOtherCount">0</span></div>
           </div>
-          <div class="sub-band-label">4 Per Line • Quick Grid</div>
-          <div class="row-of-4" id="homeOtherRow4"></div>
-          <div class="sub-band-label">1 Per Line • More Yono &amp; Slots Apps</div>
-          <div class="one-per-line" id="homeOtherRow1"></div>
+          <div id="homeOtherBand4">
+            <div class="sub-band-label">4 Per Line • Quick Grid</div>
+            <div class="row-of-4" id="homeOtherRow4"></div>
+          </div>
+          <div id="homeOtherBand1">
+            <div class="sub-band-label">1 Per Line • More Yono &amp; Slots Apps</div>
+            <div class="one-per-line" id="homeOtherRow1"></div>
+          </div>
         </section>
       </div>
 
       <!-- ALL APPS VIEW (3 Per Line Jaiho-Style Dark Cards + Direct Download) -->
       <div id="viewAllApps" style="display:none;">
-        <section class="box-card all-apps-style new-yono-box fade-card">
+        <section class="box-card all-apps-style new-yono-box fade-card" id="allAppsBox">
           <div class="box-head">
             <div class="box-title">All Apps (3 Per Line • Direct Download) <span class="num-pill" id="allGridCount">0</span></div>
           </div>
@@ -1723,14 +1731,14 @@
 
       <!-- ALL DIWA VIEW (Top 4 New Diwa Games + 3 Per Line Black Cards Below) -->
       <div id="viewAllDiwa" style="display:none;">
-        <section class="box-card new-yono-box fade-card">
+        <section class="box-card new-yono-box fade-card" id="diwaTopBox">
           <div class="box-head">
             <div class="box-title">New Diwa Games <span class="num-pill" id="diwaTopCount">4</span></div>
           </div>
           <div class="row-of-2" id="diwaTopRow2"></div>
         </section>
 
-        <section class="box-card new-yono-box fade-card">
+        <section class="box-card new-yono-box fade-card" id="diwaMoreBox">
           <div class="box-head">
             <div class="box-title">More Diwa Games (3 Per Line) <span class="num-pill" id="diwaMoreCount">13</span></div>
           </div>
@@ -2727,6 +2735,7 @@
       const host = document.getElementById(targetId);
       host.innerHTML = "";
       if (!items.length) {
+        if (!emptyMsg) return;
         const div = document.createElement("div");
         div.className = "no-results";
         if (spanAllCols) div.style.gridColumn = "1 / -1";
@@ -2785,6 +2794,11 @@
       });
     }
 
+    function toggleBlockVisibility(elId, show) {
+      const el = document.getElementById(elId);
+      if (el) el.style.display = show ? "" : "none";
+    }
+
     function renderDirectory() {
       const q = document.getElementById("searchInp").value.toLowerCase().trim();
       document.getElementById("clearInpBtn").style.display = q ? "block" : "none";
@@ -2839,22 +2853,46 @@
       document.getElementById("diwaTopCount").textContent = String(diwaTopList.length);
       document.getElementById("diwaMoreCount").textContent = String(diwaMoreList.length);
 
-      populateList("homeNewRow2", newList, function (g) { return buildCompactNewCard(g, false); }, "No Matching New Yono Game Found.", true);
-      populateList("homeMegaBonusRow3", megaList, function (g) { return buildMegaTileCard(g); }, "No Matching Highest Bonus App.", true);
+      // Hide non-matching sections & empty bands cleanly when searching
+      const showSec = function (list) { return !q || list.length > 0; };
+      toggleBlockVisibility("homeNewBox", showSec(newList));
+      toggleBlockVisibility("homeMegaBox", showSec(megaList));
+      toggleBlockVisibility("homeMidNote", !q);
+      toggleBlockVisibility("homeRummyBox", showSec(rummyList));
+      toggleBlockVisibility("homeJaihoBox", showSec(jaihoList));
+      toggleBlockVisibility("homeOtherBox", showSec(otherList));
+      toggleBlockVisibility("allAppsBox", showSec(allList));
+      toggleBlockVisibility("diwaTopBox", showSec(diwaTopList));
+      toggleBlockVisibility("diwaMoreBox", showSec(diwaMoreList));
 
-      populateList("homeRummyRow4", rummyList.slice(0, 8), function (g) { return buildGridCard(g, false, "row4"); }, "No Rummy Apps In 4-Per-Line Block.", true);
-      populateList("homeRummyRow3", rummyList.slice(8, 14), function (g) { return buildGridCard(g, false); }, "No Rummy Apps In 3-Per-Line Block.", true);
-      populateList("homeRummyRow1", rummyList.slice(14), function (g, i) { return buildSingleCard(g, i, false); }, q ? 'No Matching Rummy App For "' + q + '".' : "No Extra Rummy Rows.", false);
+      const r4 = rummyList.slice(0, 8);
+      const r3 = rummyList.slice(8, 14);
+      const r1 = rummyList.slice(14);
+      toggleBlockVisibility("homeRummyBand4", !q || r4.length > 0);
+      toggleBlockVisibility("homeRummyBand3", !q || r3.length > 0);
+      toggleBlockVisibility("homeRummyBand1", !q || r1.length > 0);
 
-      populateList("homeJaihoRow2", jaihoList, function (g) { return buildCompactNewCard(g, false); }, "No Matching Jaiho App.", true);
+      const o4 = otherList.slice(0, 8);
+      const o1 = otherList.slice(8);
+      toggleBlockVisibility("homeOtherBand4", !q || o4.length > 0);
+      toggleBlockVisibility("homeOtherBand1", !q || o1.length > 0);
 
-      populateList("homeOtherRow4", otherList.slice(0, 8), function (g) { return buildGridCard(g, false, "row4"); }, "No Matching Yono/Spin/Slots App.", true);
-      populateList("homeOtherRow1", otherList.slice(8), function (g, i) { return buildSingleCard(g, i, false); }, "", false);
+      populateList("homeNewRow2", newList, function (g) { return buildCompactNewCard(g, false); }, "", true);
+      populateList("homeMegaBonusRow3", megaList, function (g) { return buildMegaTileCard(g); }, "", true);
 
-      populateList("allAppsRow3", allList, function (g) { return buildCompactNewCard(g, true); }, 'No Matching App Found For "' + q + '".', true);
+      populateList("homeRummyRow4", r4, function (g) { return buildGridCard(g, false, "row4"); }, "", true);
+      populateList("homeRummyRow3", r3, function (g) { return buildGridCard(g, false); }, "", true);
+      populateList("homeRummyRow1", r1, function (g, i) { return buildSingleCard(g, i, false); }, "", false);
 
-      populateList("diwaTopRow2", diwaTopList, function (g) { return buildCompactNewCard(g, false); }, "No Matching Top Diwa Game Found.", true);
-      populateList("diwaMoreRow3", diwaMoreList, function (g) { return buildCompactNewCard(g, false); }, "No Matching Diwa Game Found.", true);
+      populateList("homeJaihoRow2", jaihoList, function (g) { return buildCompactNewCard(g, false); }, "", true);
+
+      populateList("homeOtherRow4", o4, function (g) { return buildGridCard(g, false, "row4"); }, "", true);
+      populateList("homeOtherRow1", o1, function (g, i) { return buildSingleCard(g, i, false); }, "", false);
+
+      populateList("allAppsRow3", allList, function (g) { return buildCompactNewCard(g, true); }, "", true);
+
+      populateList("diwaTopRow2", diwaTopList, function (g) { return buildCompactNewCard(g, false); }, "", true);
+      populateList("diwaMoreRow3", diwaMoreList, function (g) { return buildCompactNewCard(g, false); }, "", true);
     }
 
     function setTab(tab, scrollTop) {
