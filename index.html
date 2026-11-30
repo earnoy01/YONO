@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
@@ -110,28 +111,27 @@
       box-shadow: 0 0 0 2px var(--crimson-accent), 0 12px 24px rgba(0, 0, 0, 0.52) !important;
     }
 
-    /* Slanted Crimson Banner Badge Inspired by Reference Shape */
+    /* Original Rounded Bonus Badge */
     .slant-bonus-badge,
     html.white-screen .slant-bonus-badge,
     body.white-screen .slant-bonus-badge {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(90deg, #7f1d1d 0%, #dc2626 52%, #991b1b 100%) !important;
-      color: #fef08a !important;
-      border: 1.5px solid #fca5a5 !important;
-      transform: skewX(-12deg);
-      padding: 3px 10px;
-      font-size: 9.5px;
-      font-weight: 900;
+      background: linear-gradient(90deg, #1b070e 0%, #3b0b1a 100%) !important;
+      color: #a3e635 !important;
+      border: 1px solid #e11d48 !important;
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 9.8px;
+      font-weight: 800;
       letter-spacing: 0.2px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
       max-width: 100%;
     }
 
     .slant-bonus-badge > span {
       display: inline-block;
-      transform: skewX(12deg);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -143,27 +143,26 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(90deg, #7f1d1d 0%, #dc2626 55%, #991b1b 100%) !important;
-      color: #fef08a !important;
-      border: 1px solid #fda4af !important;
-      transform: skewX(-10deg);
-      padding: 2px 7px;
-      font-size: 8.2px;
-      font-weight: 900;
+      background: linear-gradient(90deg, #1a060d 0%, #330a17 100%) !important;
+      color: #a3e635 !important;
+      border: 1px solid #be123c !important;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 8.4px;
+      font-weight: 800;
       line-height: 1.25;
-      max-width: 96%;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.38);
+      max-width: 98%;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.32);
     }
 
     .slant-bonus-mini > span {
       display: inline-block;
-      transform: skewX(10deg);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    /* Slanted Stats Strip for Single-Line Cards */
+    /* Original Rounded Stats/Review Strip */
     .slant-stat-strip,
     html.white-screen .slant-stat-strip,
     body.white-screen .slant-stat-strip {
@@ -172,20 +171,19 @@
       align-items: center;
       gap: 4px;
       margin-top: 5px;
-      background: linear-gradient(90deg, #19060d 0%, #2b0915 100%) !important;
+      background: #14060b !important;
       color: #f8fafc !important;
-      border: 1px solid #be123c !important;
-      transform: skewX(-10deg);
-      padding: 3px 9px;
-      font-size: 9.2px;
+      border: 1px solid #7f1d1d !important;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 9.4px;
       font-weight: 700;
       line-height: 1.25;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
     }
 
     .slant-stat-strip > span {
       display: inline-block;
-      transform: skewX(10deg);
     }
 
     .btn-premium-dl {
@@ -500,17 +498,12 @@
       background: #240812;
       color: #ffffff;
       border: 1px solid #f43f5e;
-      transform: skewX(-10deg);
+      border-radius: 999px;
       padding: 4px 10px;
       font-size: 10.5px;
       font-weight: 800;
       cursor: pointer;
       transition: transform 0.12s ease, background-color 0.15s ease;
-    }
-
-    .suggest-chip-btn > span {
-      display: inline-block;
-      transform: skewX(10deg);
     }
 
     .suggest-chip-btn:hover {
@@ -540,7 +533,7 @@
       color: #ffffff !important;
     }
 
-    /* Section Panels: Dark Crimson Theme Consistent Across Dark & White Screen */
+    /* Section Panels */
     .box-card,
     html.white-screen .box-card,
     body.white-screen .box-card {
@@ -706,7 +699,7 @@
       width: 100%;
     }
 
-    /* New Yono & Jaiho Cards: Game Icon Beside Name + Bonus Line Below Name */
+    /* New Yono & Jaiho Cards */
     .new-game-card,
     html.white-screen .new-game-card,
     body.white-screen .new-game-card {
@@ -714,7 +707,7 @@
       background: linear-gradient(160deg, #1a060d 0%, #09090d 100%) !important;
       color: #ffffff !important;
       border: 1px solid #9f1239 !important;
-      clip-path: polygon(12px 0%, calc(100% - 12px) 0%, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0% calc(100% - 12px), 0% 12px);
+      border-radius: 14px;
       padding: 9px 8px 10px;
       min-width: 0;
       display: flex;
@@ -722,8 +715,8 @@
       justify-content: space-between;
       gap: 6px;
       cursor: pointer;
-      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.38));
-      transition: transform 0.16s ease, border-color 0.2s ease, filter 0.2s ease;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.38);
+      transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .row-of-3 .new-game-card,
@@ -731,7 +724,7 @@
     body.white-screen .row-of-3 .new-game-card {
       padding: 8px 6px 9px;
       gap: 5px;
-      clip-path: polygon(10px 0%, calc(100% - 10px) 0%, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0% calc(100% - 10px), 0% 10px);
+      border-radius: 12px;
     }
 
     .row-of-3 .new-card-top {
@@ -744,6 +737,7 @@
     .row-of-3 .new-card-meta {
       width: 100%;
       text-align: center;
+      align-items: center;
     }
 
     .row-of-3 .new-card-title {
@@ -775,7 +769,7 @@
     .new-game-card:hover {
       transform: translateY(-2px);
       border-color: #f43f5e !important;
-      filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.52));
+      box-shadow: 0 12px 22px rgba(0, 0, 0, 0.52);
     }
 
     .new-card-top {
@@ -790,6 +784,7 @@
       flex: 1;
       display: flex;
       flex-direction: column;
+      align-items: flex-start;
       gap: 3px;
     }
 
@@ -800,10 +795,11 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      max-width: 100%;
     }
 
     .new-card-wd {
-      font-size: 8.2px;
+      font-size: 8.4px;
       font-weight: 700;
       color: #cbd5e1 !important;
       margin-top: 1px;
@@ -830,7 +826,7 @@
       text-align: center;
     }
 
-    /* Dark Grid Tile (Consistent Across Dark & White Screen) */
+    /* Grid Tile */
     .app-tile,
     html.white-screen .app-tile,
     body.white-screen .app-tile {
@@ -925,7 +921,7 @@
     }
 
     .app-min-wd {
-      font-size: 7.8px;
+      font-size: 8px;
       font-weight: 700;
       color: #cbd5e1 !important;
       line-height: 1.2;
@@ -940,7 +936,7 @@
       text-align: center;
     }
 
-    /* Dark Single-Line Card (Consistent Across Dark & White Screen) */
+    /* Single-Line Card */
     .line-card,
     html.white-screen .line-card,
     body.white-screen .line-card {
@@ -1191,7 +1187,7 @@
       color: #ffffff !important;
       border: 1px solid #7f1d1d !important;
       border-top: 2px solid #e11d48 !important;
-      clip-path: polygon(8px 0%, calc(100% - 8px) 0%, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0% calc(100% - 8px), 0% 8px);
+      border-radius: 12px;
       padding: 9px 7px;
       text-align: center;
       box-shadow: var(--tile-shadow);
@@ -1344,10 +1340,10 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: linear-gradient(90deg, #7f1d1d 0%, #9f1239 60%, #4c0519 100%) !important;
+      background: linear-gradient(90deg, #1b060d 0%, #2d0915 100%) !important;
       color: #ffffff !important;
-      border: 1px solid #fda4af !important;
-      transform: skewX(-10deg);
+      border: 1px solid #be123c !important;
+      border-radius: 10px;
       padding: 8px 12px;
       font-size: 12px;
       font-weight: 800;
@@ -1360,7 +1356,6 @@
       align-items: center;
       justify-content: space-between;
       width: 100%;
-      transform: skewX(10deg);
     }
 
     .foot-nav-link:hover {
@@ -2721,9 +2716,7 @@
         const chip = document.createElement("button");
         chip.type = "button";
         chip.className = "suggest-chip-btn";
-        const span = document.createElement("span");
-        span.textContent = g.name;
-        chip.appendChild(span);
+        chip.textContent = g.name;
         chip.addEventListener("click", function () {
           const inp = document.getElementById("searchInp");
           inp.value = g.name;
