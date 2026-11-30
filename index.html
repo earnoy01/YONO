@@ -110,60 +110,82 @@
       box-shadow: 0 0 0 2px var(--crimson-accent), 0 12px 24px rgba(0, 0, 0, 0.52) !important;
     }
 
-    /* Shaped Sign Up Bonus Badge (Works cleanly on both Dark & White Screen) */
-    .bonus-shape-badge,
-    html.white-screen .bonus-shape-badge,
-    body.white-screen .bonus-shape-badge {
+    /* Slanted Crimson Banner Badge Inspired by Reference Shape */
+    .slant-bonus-badge,
+    html.white-screen .slant-bonus-badge,
+    body.white-screen .slant-bonus-badge {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(135deg, #1b070e 0%, #380b19 100%) !important;
-      color: #a3e635 !important;
-      border: 1.5px solid #e11d48 !important;
-      clip-path: polygon(8px 0%, calc(100% - 8px) 0%, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0% calc(100% - 8px), 0% 8px);
-      padding: 4px 10px;
-      font-size: 10px;
-      font-weight: 800;
+      background: linear-gradient(90deg, #7f1d1d 0%, #dc2626 52%, #991b1b 100%) !important;
+      color: #fef08a !important;
+      border: 1.5px solid #fca5a5 !important;
+      transform: skewX(-12deg);
+      padding: 3px 10px;
+      font-size: 9.5px;
+      font-weight: 900;
       letter-spacing: 0.2px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
       max-width: 100%;
     }
 
-    .bonus-shape-mini,
-    html.white-screen .bonus-shape-mini,
-    body.white-screen .bonus-shape-mini {
+    .slant-bonus-badge > span {
       display: inline-block;
-      background: linear-gradient(135deg, #19060d 0%, #2d0915 100%) !important;
-      color: #a3e635 !important;
-      border: 1px solid #be123c !important;
-      clip-path: polygon(6px 0%, calc(100% - 6px) 0%, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0% calc(100% - 6px), 0% 6px);
-      padding: 2px 7px;
-      font-size: 8.6px;
-      font-weight: 800;
-      line-height: 1.25;
-      max-width: 100%;
+      transform: skewX(12deg);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    /* Shaped Stats Box for Single-Line Cards */
-    .stat-shape-strip,
-    html.white-screen .stat-shape-strip,
-    body.white-screen .stat-shape-strip {
+    .slant-bonus-mini,
+    html.white-screen .slant-bonus-mini,
+    body.white-screen .slant-bonus-mini {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(90deg, #7f1d1d 0%, #dc2626 55%, #991b1b 100%) !important;
+      color: #fef08a !important;
+      border: 1px solid #fda4af !important;
+      transform: skewX(-10deg);
+      padding: 2px 7px;
+      font-size: 8.2px;
+      font-weight: 900;
+      line-height: 1.25;
+      max-width: 96%;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.38);
+    }
+
+    .slant-bonus-mini > span {
+      display: inline-block;
+      transform: skewX(10deg);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Slanted Stats Strip for Single-Line Cards */
+    .slant-stat-strip,
+    html.white-screen .slant-stat-strip,
+    body.white-screen .slant-stat-strip {
       display: inline-flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 4px;
       margin-top: 5px;
-      background: linear-gradient(135deg, #14060b 0%, #220710 100%) !important;
-      color: #f1f5f9 !important;
-      border: 1px solid #9f1239 !important;
-      clip-path: polygon(6px 0%, calc(100% - 6px) 0%, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0% calc(100% - 6px), 0% 6px);
-      padding: 4px 8px;
-      font-size: 9.5px;
+      background: linear-gradient(90deg, #19060d 0%, #2b0915 100%) !important;
+      color: #f8fafc !important;
+      border: 1px solid #be123c !important;
+      transform: skewX(-10deg);
+      padding: 3px 9px;
+      font-size: 9.2px;
       font-weight: 700;
       line-height: 1.25;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    .slant-stat-strip > span {
+      display: inline-block;
+      transform: skewX(10deg);
     }
 
     .btn-premium-dl {
@@ -478,17 +500,21 @@
       background: #240812;
       color: #ffffff;
       border: 1px solid #f43f5e;
-      clip-path: polygon(6px 0%, calc(100% - 6px) 0%, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0% calc(100% - 6px), 0% 6px);
-      padding: 4px 9px;
+      transform: skewX(-10deg);
+      padding: 4px 10px;
       font-size: 10.5px;
       font-weight: 800;
       cursor: pointer;
       transition: transform 0.12s ease, background-color 0.15s ease;
     }
 
+    .suggest-chip-btn > span {
+      display: inline-block;
+      transform: skewX(10deg);
+    }
+
     .suggest-chip-btn:hover {
       background: #be123c;
-      transform: translateY(-1px);
     }
 
     /* Top Search Box */
@@ -514,10 +540,13 @@
       color: #ffffff !important;
     }
 
-    /* Section Panels */
-    .box-card {
-      background-color: var(--bg-panel);
-      border: 1px solid var(--line);
+    /* Section Panels: Dark Crimson Theme Consistent Across Dark & White Screen */
+    .box-card,
+    html.white-screen .box-card,
+    body.white-screen .box-card {
+      background: linear-gradient(160deg, #14060b 0%, #09070a 100%) !important;
+      color: #f8fafc !important;
+      border: 1px solid #7f1d1d !important;
       border-radius: 16px;
       padding: 10px;
       margin-bottom: 12px;
@@ -527,21 +556,19 @@
       overflow: hidden;
     }
 
-    html.white-screen .box-card,
-    body.white-screen .box-card {
-      background: #ffffff !important;
-      border-color: #cbd5e1 !important;
+    .box-card .box-head {
+      border-bottom-color: rgba(190, 18, 60, 0.35) !important;
     }
 
-    .box-card.new-yono-box {
-      background: linear-gradient(180deg, #18060c 0%, var(--bg-panel) 100%);
-      border-color: #9f1239;
+    .box-card .box-title {
+      color: #ffffff !important;
     }
 
+    .box-card.new-yono-box,
     html.white-screen .box-card.new-yono-box,
     body.white-screen .box-card.new-yono-box {
-      background: linear-gradient(180deg, #fff1f2 0%, #ffffff 100%) !important;
-      border-color: #e11d48 !important;
+      background: linear-gradient(165deg, #1b060d 0%, #09070a 100%) !important;
+      border-color: #9f1239 !important;
     }
 
     /* Highest Bonus Picks Block */
@@ -555,16 +582,8 @@
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.36) !important;
     }
 
-    .box-card.mega-bonus-box .box-head,
-    html.white-screen .box-card.mega-bonus-box .box-head,
-    body.white-screen .box-card.mega-bonus-box .box-head {
+    .box-card.mega-bonus-box .box-head {
       border-bottom-color: rgba(250, 204, 21, 0.32) !important;
-    }
-
-    .box-card.mega-bonus-box .box-title,
-    html.white-screen .box-card.mega-bonus-box .box-title,
-    body.white-screen .box-card.mega-bonus-box .box-title {
-      color: #ffffff !important;
     }
 
     .mega-vip-badge {
@@ -603,15 +622,11 @@
       border-color: #facc15 !important;
     }
 
-    .mega-tile .app-label,
-    html.white-screen .mega-tile .app-label,
-    body.white-screen .mega-tile .app-label {
+    .mega-tile .app-label {
       color: #ffffff !important;
     }
 
-    .mega-tile .app-min-wd,
-    html.white-screen .mega-tile .app-min-wd,
-    body.white-screen .mega-tile .app-min-wd {
+    .mega-tile .app-min-wd {
       color: #e2e8f0 !important;
     }
 
@@ -647,20 +662,17 @@
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
     }
 
-    .sub-band-label {
+    .sub-band-label,
+    html.white-screen .sub-band-label,
+    body.white-screen .sub-band-label {
       font-size: 10.5px;
       font-weight: 900;
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      color: #fda4af;
+      color: #fda4af !important;
       margin: 10px 0 6px;
       padding-left: 6px;
       border-left: 3px solid #e11d48;
-    }
-
-    html.white-screen .sub-band-label,
-    body.white-screen .sub-band-label {
-      color: #9f1239 !important;
     }
 
     .row-of-2 {
@@ -694,7 +706,7 @@
       width: 100%;
     }
 
-    /* Jaiho-style Dark Crimson Cards */
+    /* New Yono & Jaiho Cards: Game Icon Beside Name + Bonus Line Below Name */
     .new-game-card,
     html.white-screen .new-game-card,
     body.white-screen .new-game-card {
@@ -769,18 +781,22 @@
     .new-card-top {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
       min-width: 0;
     }
 
     .new-card-meta {
       min-width: 0;
       flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
     }
 
     .new-card-title {
-      font-size: 11px;
+      font-size: 11.2px;
       font-weight: 900;
+      color: #ffffff !important;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -789,8 +805,8 @@
     .new-card-wd {
       font-size: 8.2px;
       font-weight: 700;
-      color: var(--ink-sub);
-      margin-top: 2px;
+      color: #cbd5e1 !important;
+      margin-top: 1px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -798,7 +814,7 @@
 
     .new-card-desc {
       font-size: 9px;
-      color: var(--ink-sub);
+      color: #e2e8f0 !important;
       line-height: 1.3;
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -814,9 +830,13 @@
       text-align: center;
     }
 
-    .app-tile {
-      background-color: var(--bg-tile);
-      border: 1px solid var(--line);
+    /* Dark Grid Tile (Consistent Across Dark & White Screen) */
+    .app-tile,
+    html.white-screen .app-tile,
+    body.white-screen .app-tile {
+      background: linear-gradient(165deg, #19060d 0%, #09070a 100%) !important;
+      color: #ffffff !important;
+      border: 1px solid #881337 !important;
       border-radius: 13px;
       padding: 8px 5px;
       min-width: 0;
@@ -829,16 +849,10 @@
       transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    html.white-screen .app-tile,
-    body.white-screen .app-tile {
-      background: #ffffff !important;
-      border-color: #cbd5e1 !important;
-    }
-
     .app-tile:hover {
       transform: translateY(-2px);
-      border-color: var(--crimson-accent);
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.34);
+      border-color: #f43f5e !important;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
     }
 
     .app-thumb {
@@ -858,8 +872,8 @@
     }
 
     .new-game-card .app-thumb {
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       margin-bottom: 0;
     }
 
@@ -902,6 +916,7 @@
     .app-label {
       font-size: 9.8px;
       font-weight: 800;
+      color: #ffffff !important;
       width: 100%;
       white-space: nowrap;
       overflow: hidden;
@@ -912,7 +927,7 @@
     .app-min-wd {
       font-size: 7.8px;
       font-weight: 700;
-      color: var(--ink-sub);
+      color: #cbd5e1 !important;
       line-height: 1.2;
       margin: 4px 0 5px;
     }
@@ -925,10 +940,14 @@
       text-align: center;
     }
 
-    .line-card {
-      background-color: var(--bg-tile);
-      border: 1px solid var(--line);
-      border-left: 3px solid #be123c;
+    /* Dark Single-Line Card (Consistent Across Dark & White Screen) */
+    .line-card,
+    html.white-screen .line-card,
+    body.white-screen .line-card {
+      background: linear-gradient(155deg, #19060d 0%, #09070a 100%) !important;
+      color: #ffffff !important;
+      border: 1px solid #881337 !important;
+      border-left: 3px solid #e11d48 !important;
       border-radius: 14px;
       padding: 9px 11px;
       display: flex;
@@ -940,17 +959,10 @@
       transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    html.white-screen .line-card,
-    body.white-screen .line-card {
-      background: #ffffff !important;
-      border-color: #cbd5e1 !important;
-      border-left-color: #be123c !important;
-    }
-
     .line-card:hover {
       transform: translateX(2px);
-      border-color: var(--crimson-accent);
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.34);
+      border-color: #f43f5e !important;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
     }
 
     .line-left {
@@ -964,7 +976,7 @@
     .line-no {
       font-size: 11px;
       font-weight: 800;
-      color: var(--ink-dim);
+      color: #fda4af !important;
       min-width: 18px;
       text-align: center;
     }
@@ -983,6 +995,7 @@
     .line-name {
       font-size: 13px;
       font-weight: 900;
+      color: #ffffff !important;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -1109,7 +1122,7 @@
       display: block;
     }
 
-    /* Game Detail View (Consistent Dark Crimson Style in Both Modes) */
+    /* Game Detail View */
     .detail-back-bar {
       display: flex;
       align-items: center;
@@ -1161,7 +1174,7 @@
       font-weight: 900;
       letter-spacing: 0.3px;
       color: #ffffff !important;
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
 
     .detail-stats-grid {
@@ -1315,7 +1328,6 @@
       margin-bottom: 10px;
     }
 
-    /* Shaped Page Navigation Links in Footer */
     .foot-links {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1332,10 +1344,10 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: linear-gradient(135deg, #210710 0%, #11060a 100%) !important;
+      background: linear-gradient(90deg, #7f1d1d 0%, #9f1239 60%, #4c0519 100%) !important;
       color: #ffffff !important;
-      border: 1px solid #be123c !important;
-      clip-path: polygon(8px 0%, calc(100% - 8px) 0%, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0% calc(100% - 8px), 0% 8px);
+      border: 1px solid #fda4af !important;
+      transform: skewX(-10deg);
       padding: 8px 12px;
       font-size: 12px;
       font-weight: 800;
@@ -1343,16 +1355,17 @@
       transition: transform 0.14s ease, border-color 0.16s ease;
     }
 
-    .foot-nav-link:hover {
-      transform: translateY(-1px);
-      border-color: #facc15 !important;
-      color: #fde047 !important;
+    .foot-nav-link > span {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      transform: skewX(10deg);
     }
 
-    .foot-nav-link::after {
-      content: "→";
-      color: #fda4af;
-      font-weight: 900;
+    .foot-nav-link:hover {
+      border-color: #facc15 !important;
+      color: #fde047 !important;
     }
 
     .foot-warning-box,
@@ -1551,7 +1564,7 @@
         <button type="button" class="search-clear-btn" id="clearInpBtn">Clear</button>
       </div>
 
-      <!-- Live Name Suggestions Strip (Shows when typing first letters like Y, J, D, R) -->
+      <!-- Live Name Suggestions Strip -->
       <div class="suggest-strip-box fade-card" id="searchSuggestBox" style="display:none;">
         <div class="suggest-head-lbl" id="searchSuggestLabel">Suggested Names</div>
         <div class="suggest-chips-wrap" id="searchSuggestChips"></div>
@@ -1705,7 +1718,7 @@
           <div id="detailIconHost"></div>
           <div class="detail-title-wrap">
             <h2 id="detailGameName">Game Name</h2>
-            <span class="bonus-shape-badge" id="detailBonusPill">Sign Up Bonus</span>
+            <div class="slant-bonus-badge"><span id="detailBonusPill">Sign Up Bonus</span></div>
           </div>
         </div>
 
@@ -1761,10 +1774,10 @@
         Series-Wise Rummy, Yono, Jaiho &amp; All Diwa Games Directory By Earnoy With Full Game Details, Direct All Apps Downloads, And Telegram Free Code/Voucher Info.
       </p>
       <div class="foot-links">
-        <a href="#top" class="foot-nav-link" id="footLinkHome">Home</a>
-        <a href="#top" class="foot-nav-link" id="footLinkAll">All Apps</a>
-        <a href="#top" class="foot-nav-link" id="footLinkDiwa">All Diwa</a>
-        <a href="#top" class="foot-nav-link" id="footLinkTg">Telegram Hub</a>
+        <a href="#top" class="foot-nav-link" id="footLinkHome"><span><span>Home</span><span>&rarr;</span></span></a>
+        <a href="#top" class="foot-nav-link" id="footLinkAll"><span><span>All Apps</span><span>&rarr;</span></span></a>
+        <a href="#top" class="foot-nav-link" id="footLinkDiwa"><span><span>All Diwa</span><span>&rarr;</span></span></a>
+        <a href="#top" class="foot-nav-link" id="footLinkTg"><span><span>Telegram Hub</span><span>&rarr;</span></span></a>
       </div>
       <div class="foot-warning-box">
         <strong>Warning:</strong> Don't Deposit Any Game, Just Play Free And Enjoy. 18+ Only. Offers, Bonus Ranges, And Stats Vary By App And Are Subject To Change.
@@ -1818,6 +1831,11 @@
       return String(str || "")
         .toLowerCase()
         .replace(/\b([a-z0-9])/g, function (ch) { return ch.toUpperCase(); });
+    }
+
+    function shortBonusLabel(bonusText) {
+      const clean = String(bonusText || "").replace(/^Sign Up Bonus\s*/i, "").trim();
+      return "Bonus " + clean;
     }
 
     const DIWA_EN_HIGHLIGHTS = "Includes Jili Games, Slot Games, Rummy, And Casino Modes With High Winning Feel, Instant Withdrawal Support, Minimum Withdrawal ₹100, And Minimum Deposit ₹10.";
@@ -2363,6 +2381,15 @@
       return wrap;
     }
 
+    function makeSlantBadge(text, isMini) {
+      const badge = document.createElement("div");
+      badge.className = isMini ? "slant-bonus-mini" : "slant-bonus-badge";
+      const innerSpan = document.createElement("span");
+      innerSpan.textContent = text;
+      badge.appendChild(innerSpan);
+      return badge;
+    }
+
     function applyGlowSelection(cardEl, gameName) {
       selectedGameName = gameName;
       document.querySelectorAll(".game-glow").forEach(function (el) {
@@ -2472,9 +2499,7 @@
       nameDiv.title = game.name;
       nameDiv.textContent = game.name;
 
-      const bonusBadge = document.createElement("div");
-      bonusBadge.className = "bonus-shape-mini";
-      bonusBadge.textContent = "Bonus ₹50-999+";
+      const bonusBadge = makeSlantBadge("Bonus ₹50-999+", true);
 
       const statDiv = document.createElement("div");
       statDiv.className = "app-min-wd";
@@ -2517,20 +2542,17 @@
       titleDiv.className = "new-card-title";
       titleDiv.textContent = game.name;
 
-      const bonusBadge = document.createElement("div");
-      bonusBadge.className = "bonus-shape-mini";
-      bonusBadge.textContent = game.bonus;
+      const bonusBadge = makeSlantBadge(shortBonusLabel(game.bonus), true);
+
+      meta.appendChild(titleDiv);
+      meta.appendChild(bonusBadge);
+      topRow.appendChild(meta);
 
       const wdDiv = document.createElement("div");
       wdDiv.className = "new-card-wd";
       wdDiv.textContent = game.series === "diwa"
         ? "Min Wd ₹100 • Min Dep ₹10"
         : ((game.downloads || "500K+") + " • " + (game.rating || "4.6★"));
-
-      meta.appendChild(titleDiv);
-      meta.appendChild(bonusBadge);
-      meta.appendChild(wdDiv);
-      topRow.appendChild(meta);
 
       const descDiv = document.createElement("div");
       descDiv.className = "new-card-desc";
@@ -2548,6 +2570,7 @@
       });
 
       card.appendChild(topRow);
+      card.appendChild(wdDiv);
       card.appendChild(descDiv);
       card.appendChild(dlBtn);
       return card;
@@ -2569,9 +2592,7 @@
       nameDiv.title = game.name;
       nameDiv.textContent = game.name;
 
-      const bonusBadge = document.createElement("div");
-      bonusBadge.className = "bonus-shape-mini";
-      bonusBadge.textContent = game.bonus;
+      const bonusBadge = makeSlantBadge(shortBonusLabel(game.bonus), true);
 
       const minWdDiv = document.createElement("div");
       minWdDiv.className = "app-min-wd";
@@ -2619,13 +2640,13 @@
       titleDiv.className = "line-name";
       titleDiv.textContent = game.name;
 
-      const bonusBadge = document.createElement("div");
-      bonusBadge.className = "bonus-shape-mini";
-      bonusBadge.textContent = game.bonus;
+      const bonusBadge = makeSlantBadge(game.bonus, true);
 
       const statStrip = document.createElement("div");
-      statStrip.className = "stat-shape-strip";
-      statStrip.textContent = (game.downloads || "650K+") + " • " + (game.rating || "4.7★") + " • " + (game.minWd || "Min. Withdrawal ₹100");
+      statStrip.className = "slant-stat-strip";
+      const statSpan = document.createElement("span");
+      statSpan.textContent = (game.downloads || "650K+") + " • " + (game.rating || "4.7★") + " • " + (game.minWd || "Min. Withdrawal ₹100");
+      statStrip.appendChild(statSpan);
 
       info.appendChild(titleDiv);
       info.appendChild(bonusBadge);
@@ -2700,7 +2721,9 @@
         const chip = document.createElement("button");
         chip.type = "button";
         chip.className = "suggest-chip-btn";
-        chip.textContent = g.name;
+        const span = document.createElement("span");
+        span.textContent = g.name;
+        chip.appendChild(span);
         chip.addEventListener("click", function () {
           const inp = document.getElementById("searchInp");
           inp.value = g.name;
