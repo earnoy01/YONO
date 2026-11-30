@@ -319,9 +319,9 @@
     }
 
     .tg-top-btn {
-      background: linear-gradient(135deg, #9f1239, #e11d48);
+      background: linear-gradient(135deg, #065f46, #0d9488);
       color: #ffffff !important;
-      border: 1px solid rgba(254, 205, 211, 0.35);
+      border: 1px solid #5eead4;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
       border-radius: 10px;
       padding: 8px 11px;
@@ -353,65 +353,64 @@
       min-width: 0;
     }
 
-    /* Hero Card */
+    /* Hero Card: Champagne = 257610.png style, Dark/Black = 257611.png style */
     .hero-panel {
-      border-radius: 16px;
-      padding: 15px 14px;
+      border-radius: 18px;
+      padding: 16px 15px;
       margin-bottom: 12px;
+      position: relative;
     }
 
     html.champagne-screen .hero-panel,
     body.champagne-screen .hero-panel {
-      background: linear-gradient(155deg, #fffcf7 0%, #f9efe2 62%, #fffcf7 100%) !important;
-      color: #14080d !important;
-      border: 1.5px solid #be123c !important;
-      border-left: 5px solid #e11d48 !important;
-      box-shadow: 0 10px 24px rgba(20, 8, 13, 0.14) !important;
+      background: #fdf8f2 !important;
+      color: #111111 !important;
+      border: 2px solid #be123c !important;
+      box-shadow: 0 8px 20px rgba(20, 8, 13, 0.12) !important;
     }
 
     html:not(.champagne-screen) .hero-panel,
     html:not(.champagne-screen) body .hero-panel {
-      background: #09090d !important;
+      background: radial-gradient(circle at 20% 0%, #2a0712 0%, #090507 65%, #050507 100%) !important;
       color: #ffffff !important;
-      border: 1.5px solid #27272a !important;
-      border-left: 5px solid #e11d48 !important;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.85) !important;
+      border: 2px solid #be123c !important;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.9) !important;
     }
 
     .hero-tag {
       display: inline-block;
       font-size: 10px;
       font-weight: 900;
-      padding: 3px 10px;
+      padding: 4px 12px;
       border-radius: 999px;
-      margin-bottom: 7px;
+      margin-bottom: 8px;
       letter-spacing: 0.5px;
       text-transform: uppercase;
     }
 
     html.champagne-screen .hero-tag,
     body.champagne-screen .hero-tag {
-      background-color: #ffe4e6;
-      color: #9f1239;
-      border: 1px solid #be123c;
+      background-color: #fff5f6;
+      color: #18181b;
+      border: 1.5px solid #be123c;
     }
 
     html:not(.champagne-screen) .hero-tag {
-      background-color: #18181b !important;
+      background-color: rgba(190, 18, 60, 0.18) !important;
       color: #ffffff !important;
-      border: 1px solid #52525b !important;
+      border: 1.5px solid #be123c !important;
     }
 
     .hero-panel h2 {
-      font-size: 20.5px;
+      font-size: 21px;
       font-weight: 900;
-      letter-spacing: 0.3px;
-      margin-bottom: 5px;
+      letter-spacing: 0.2px;
+      margin-bottom: 6px;
     }
 
     html.champagne-screen .hero-panel h2,
     body.champagne-screen .hero-panel h2 {
-      color: #14080d !important;
+      color: #111111 !important;
     }
 
     html:not(.champagne-screen) .hero-panel h2 {
@@ -419,35 +418,53 @@
     }
 
     .hero-panel p {
-      font-size: 12px;
-      margin-bottom: 11px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      margin-bottom: 13px;
     }
 
     html.champagne-screen .hero-panel p,
     body.champagne-screen .hero-panel p {
-      color: #4c333c !important;
+      color: #3f3639 !important;
     }
 
     html:not(.champagne-screen) .hero-panel p {
-      color: #ffffff !important;
+      color: #e4e4e7 !important;
+    }
+
+    /* Unique Slanted/Notched Telegram Banner Button (Not rounded pill, not red) */
+    .tg-banner-wrap {
+      position: relative;
+      width: 100%;
+      filter: drop-shadow(0 8px 18px rgba(13, 148, 136, 0.35));
     }
 
     .tg-banner-btn {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 7px;
       width: 100%;
-      padding: 10px 14px;
-      border-radius: 11px;
-      background: linear-gradient(90deg, #7f1d1d, #be123c, #e11d48);
-      border: 1px solid rgba(254, 205, 211, 0.28);
+      padding: 11px 16px;
+      clip-path: polygon(14px 0%, 100% 0%, calc(100% - 14px) 100%, 0% 100%);
+      background: linear-gradient(125deg, #064e3b 0%, #0d9488 48%, #0284c7 100%);
+      border-top: 2px solid #5eead4;
+      border-bottom: 2px solid #fde047;
       color: #ffffff !important;
-      font-size: 12.5px;
-      font-weight: 800;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.25px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
       cursor: pointer;
-      transition: transform 0.14s ease;
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+
+    .tg-banner-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
     }
 
     .tg-banner-btn:active {
@@ -796,7 +813,7 @@
       width: 100%;
     }
 
-    /* Game Cards: Black in Champagne Screen (1st SS), Dark Green in Black Screen (2nd SS) */
+    /* Game Cards: Black in Champagne Screen, Dark Green in Black Screen */
     .new-game-card,
     html.champagne-screen .new-game-card,
     body.champagne-screen .new-game-card {
@@ -1216,11 +1233,12 @@
       justify-content: center;
       width: 100%;
       padding: 11px 14px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #9f1239, #e11d48);
-      border: 1.5px solid #facc15;
+      clip-path: polygon(14px 0%, 100% 0%, calc(100% - 14px) 100%, 0% 100%);
+      background: linear-gradient(125deg, #064e3b 0%, #0d9488 50%, #0284c7 100%);
+      border-top: 2px solid #5eead4;
+      border-bottom: 2px solid #fde047;
       color: #ffffff !important;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 900;
       box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
       margin-bottom: 10px;
@@ -1412,8 +1430,8 @@
       align-items: center;
       justify-content: center;
       width: 100%;
-      background: linear-gradient(90deg, #09090d, #881337, #be123c);
-      border: 1px solid rgba(254, 205, 211, 0.25);
+      background: linear-gradient(125deg, #064e3b, #0d9488, #0284c7);
+      border: 1px solid #5eead4;
       color: #ffffff !important;
       font-size: 12px;
       font-weight: 800;
@@ -1832,9 +1850,11 @@
         <div class="hero-tag" id="heroTag">Verified 2026 List • Series Wise Hub</div>
         <h2 id="heroHeading">All Yono Games</h2>
         <p id="heroDesc">Series-Wise Rummy, Yono &amp; Jaiho Apps With Highest Bonus Picks (₹50-999+) Right Below New Games And Direct All Apps Downloads.</p>
-        <button type="button" class="tg-banner-btn" id="openTgHubBanner">
-          Explore Earnoy Telegram • Daily Free Code, Voucher &amp; Free Cash
-        </button>
+        <div class="tg-banner-wrap">
+          <button type="button" class="tg-banner-btn" id="openTgHubBanner">
+            ⚡ Get Daily Free Codes, Vouchers &amp; Loot Alerts on Earnoy Telegram →
+          </button>
+        </div>
       </section>
 
       <!-- Search Input -->
@@ -1985,7 +2005,7 @@
         </div>
 
         <a href="https://t.me/earnoy" target="_blank" rel="noopener noreferrer" class="tg-join-cta">
-          Join Earnoy Telegram Channel
+          ⚡ Join Earnoy Telegram • Free Codes &amp; Vouchers →
         </a>
 
         <div class="free-play-banner">
@@ -2030,7 +2050,7 @@
           Download App Now
         </a>
         <button type="button" class="detail-tg-btn" id="detailOpenTgHubBtn">
-          View Daily Free Code, Voucher &amp; Free Cash Info
+          ⚡ Get Daily Free Codes &amp; Vouchers on Telegram →
         </button>
       </div>
 
