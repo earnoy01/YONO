@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="white" class="white-screen">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
@@ -7,22 +7,22 @@
   <style>
     :root {
       --bg-app: #050508;
-      --bg-panel: #0b080b;
-      --bg-tile: #09090d;
-      --bg-elev: #14080e;
-      --line: #3b101d;
-      --ink-main: #ffffff;
-      --ink-sub: #f1f5f9;
-      --ink-dim: #cbd5e1;
-      --lime: #a3e635;
-      --lime-bg: rgba(163, 230, 53, 0.14);
-      --crimson-accent: #e11d48;
+      --bg-panel: #ffffff;
+      --bg-tile: #f8fafc;
+      --bg-elev: #ffffff;
+      --line: #cbd5e1;
+      --ink-main: #090b10;
+      --ink-sub: #1e293b;
+      --ink-dim: #475569;
+      --lime: #15803d;
+      --lime-bg: rgba(21, 128, 61, 0.12);
+      --crimson-accent: #be123c;
       --crimson-deep: #881337;
-      --crimson-glow: rgba(225, 29, 72, 0.34);
+      --crimson-glow: rgba(190, 18, 60, 0.24);
       --gold: #facc15;
-      --card-shadow: 0 12px 28px rgba(0, 0, 0, 0.72);
-      --tile-shadow: 0 7px 18px rgba(0, 0, 0, 0.58);
-      --text-sharp: 0 1px 2px rgba(0, 0, 0, 0.92), 0 0 1px rgba(0, 0, 0, 0.85);
+      --card-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+      --tile-shadow: 0 7px 18px rgba(0, 0, 0, 0.45);
+      --text-sharp: 0 0.5px 0.5px rgba(0, 0, 0, 0.08);
     }
 
     html.white-screen,
@@ -58,6 +58,13 @@
       scroll-behavior: auto;
       background-color: var(--bg-app);
       overflow-x: clip;
+    }
+
+    html:not(.white-screen),
+    html:not(.white-screen) body {
+      background: #050508 !important;
+      background-color: #050508 !important;
+      color: #ffffff !important;
     }
 
     html.white-screen,
@@ -364,6 +371,13 @@
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34) !important;
     }
 
+    html:not(.white-screen) .hero-panel {
+      background: linear-gradient(155deg, #ffffff 0%, #fff1f2 62%, #ffffff 100%) !important;
+      color: #090b10 !important;
+      border: 1.5px solid #be123c !important;
+      border-left: 5px solid #e11d48 !important;
+    }
+
     .hero-tag {
       display: inline-block;
       background-color: rgba(225, 29, 72, 0.22);
@@ -378,6 +392,12 @@
       text-transform: uppercase;
     }
 
+    html:not(.white-screen) .hero-tag {
+      background-color: #ffe4e6;
+      color: #9f1239;
+      border-color: #be123c;
+    }
+
     .hero-panel h2 {
       font-size: 20.5px;
       font-weight: 900;
@@ -386,10 +406,18 @@
       color: #ffffff !important;
     }
 
+    html:not(.white-screen) .hero-panel h2 {
+      color: #090b10 !important;
+    }
+
     .hero-panel p {
       font-size: 12px;
       color: #f1f5f9 !important;
       margin-bottom: 11px;
+    }
+
+    html:not(.white-screen) .hero-panel p {
+      color: #1e293b !important;
     }
 
     .tg-banner-btn {
@@ -435,6 +463,12 @@
       transition: border-color 0.16s ease, box-shadow 0.16s ease;
     }
 
+    html:not(.white-screen) .search-box-inp {
+      background-color: #ffffff !important;
+      border-color: #be123c !important;
+      color: #090b10 !important;
+    }
+
     .search-box-inp:focus {
       border-color: var(--crimson-accent);
       box-shadow: 0 0 0 2px var(--crimson-glow), var(--tile-shadow);
@@ -456,6 +490,12 @@
       display: none;
     }
 
+    html:not(.white-screen) .search-clear-btn {
+      background-color: #f1f5f9 !important;
+      border-color: #94a3b8 !important;
+      color: #090b10 !important;
+    }
+
     .search-suggest-panel,
     html.white-screen .search-suggest-panel,
     body.white-screen .search-suggest-panel {
@@ -470,12 +510,23 @@
       animation: suggestPopIn 0.18s ease both;
     }
 
+    html:not(.white-screen) .search-suggest-panel {
+      background: #ffffff !important;
+      color: #090b10 !important;
+      border: 1.5px solid #be123c !important;
+      border-left: 4px solid #e11d48 !important;
+    }
+
     .search-suggest-title {
       font-size: 10px;
       font-weight: 800;
       color: #fde047;
       margin-bottom: 6px;
       letter-spacing: 0.3px;
+    }
+
+    html:not(.white-screen) .search-suggest-title {
+      color: #9f1239 !important;
     }
 
     .search-suggest-list {
@@ -496,9 +547,16 @@
       transition: transform 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
     }
 
+    html:not(.white-screen) .search-suggest-item {
+      background: #fff1f2 !important;
+      color: #090b10 !important;
+      border-color: #be123c !important;
+    }
+
     .search-suggest-item:hover {
       background: #be123c;
       border-color: #facc15;
+      color: #ffffff !important;
       transform: translateY(-1px);
     }
 
@@ -517,6 +575,13 @@
       box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35) !important;
     }
 
+    html:not(.white-screen) .box-card.search-top-box {
+      background: #ffffff !important;
+      color: #090b10 !important;
+      border: 1.5px solid #be123c !important;
+      border-left: 5px solid #e11d48 !important;
+    }
+
     .box-card.search-top-box .box-head,
     html.white-screen .box-card.search-top-box .box-head,
     body.white-screen .box-card.search-top-box .box-head {
@@ -527,6 +592,10 @@
     html.white-screen .box-card.search-top-box .box-title,
     body.white-screen .box-card.search-top-box .box-title {
       color: #ffffff !important;
+    }
+
+    html:not(.white-screen) .box-card.search-top-box .box-title {
+      color: #090b10 !important;
     }
 
     /* Section Panels */
@@ -548,6 +617,12 @@
       border-color: #cbd5e1 !important;
     }
 
+    html:not(.white-screen) .box-card {
+      background: #ffffff !important;
+      color: #090b10 !important;
+      border: 1.5px solid #be123c !important;
+    }
+
     .box-card.new-yono-box {
       background: linear-gradient(180deg, #14070c 0%, var(--bg-panel) 100%);
       border-color: #9f1239;
@@ -557,6 +632,12 @@
     body.white-screen .box-card.new-yono-box {
       background: #ffffff !important;
       border-color: #cbd5e1 !important;
+    }
+
+    html:not(.white-screen) .box-card.new-yono-box {
+      background: #ffffff !important;
+      color: #090b10 !important;
+      border: 1.5px solid #be123c !important;
     }
 
     /* Highest Bonus Picks Block */
@@ -570,16 +651,31 @@
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.36) !important;
     }
 
+    html:not(.white-screen) .box-card.mega-bonus-box {
+      background: #ffffff !important;
+      color: #090b10 !important;
+      border: 1.5px solid #d97706 !important;
+      border-left: 5px solid #d97706 !important;
+    }
+
     .box-card.mega-bonus-box .box-head,
     html.white-screen .box-card.mega-bonus-box .box-head,
     body.white-screen .box-card.mega-bonus-box .box-head {
       border-bottom-color: rgba(250, 204, 21, 0.32) !important;
     }
 
+    html:not(.white-screen) .box-card.mega-bonus-box .box-head {
+      border-bottom-color: #e2e8f0 !important;
+    }
+
     .box-card.mega-bonus-box .box-title,
     html.white-screen .box-card.mega-bonus-box .box-title,
     body.white-screen .box-card.mega-bonus-box .box-title {
       color: #ffffff !important;
+    }
+
+    html:not(.white-screen) .box-card.mega-bonus-box .box-title {
+      color: #090b10 !important;
     }
 
     .mega-vip-badge {
@@ -614,6 +710,13 @@
       transition: transform 0.16s ease, border-color 0.2s ease;
     }
 
+    html:not(.white-screen) .mega-tile {
+      background: linear-gradient(165deg, #ffffff 0%, #fffbeb 100%) !important;
+      color: #090b10 !important;
+      border: 1.5px solid #d97706 !important;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.22));
+    }
+
     .mega-tile:hover {
       transform: translateY(-2px);
       border-color: #facc15 !important;
@@ -623,6 +726,10 @@
     html.white-screen .mega-tile .app-label,
     body.white-screen .mega-tile .app-label {
       color: #ffffff !important;
+    }
+
+    html:not(.white-screen) .mega-tile .app-label {
+      color: #090b10 !important;
     }
 
     .mega-tile .app-offer,
@@ -635,10 +742,19 @@
       border-radius: 999px;
     }
 
+    html:not(.white-screen) .mega-tile .app-offer {
+      color: #92400e !important;
+      background: #fef3c7 !important;
+    }
+
     .mega-tile .app-min-wd,
     html.white-screen .mega-tile .app-min-wd,
     body.white-screen .mega-tile .app-min-wd {
       color: #f1f5f9 !important;
+    }
+
+    html:not(.white-screen) .mega-tile .app-min-wd {
+      color: #334155 !important;
     }
 
     .box-card.all-apps-style {
@@ -661,6 +777,10 @@
       display: flex;
       align-items: center;
       gap: 6px;
+    }
+
+    html:not(.white-screen) .box-title {
+      color: #090b10 !important;
     }
 
     .num-pill {
@@ -687,6 +807,10 @@
 
     html.white-screen .sub-band-label,
     body.white-screen .sub-band-label {
+      color: #9f1239 !important;
+    }
+
+    html:not(.white-screen) .sub-band-label {
       color: #9f1239 !important;
     }
 
@@ -721,7 +845,7 @@
       width: 100%;
     }
 
-    /* Unified New-Yono Card Style Across 2-Line, 3-Line, 4-Line & Single-Line Series */
+    /* Game Cards: Dark/Black inside White Screen, Light/White inside Dark Screen */
     .new-game-card,
     html.white-screen .new-game-card,
     body.white-screen .new-game-card {
@@ -739,6 +863,13 @@
       cursor: pointer;
       filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.38));
       transition: transform 0.16s ease, border-color 0.2s ease, filter 0.2s ease;
+    }
+
+    html:not(.white-screen) .new-game-card {
+      background: linear-gradient(160deg, #ffffff 0%, #f8fafc 100%) !important;
+      color: #090b10 !important;
+      border: 1.5px solid #be123c !important;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.22));
     }
 
     .row-of-3 .new-game-card,
@@ -848,6 +979,11 @@
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95) !important;
     }
 
+    html:not(.white-screen) .new-game-card .new-card-title {
+      color: #090b10 !important;
+      text-shadow: none !important;
+    }
+
     .new-game-card .new-card-desc,
     .new-game-card .new-card-wd,
     html.white-screen .new-game-card .new-card-desc,
@@ -858,12 +994,24 @@
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95) !important;
     }
 
+    html:not(.white-screen) .new-game-card .new-card-desc,
+    html:not(.white-screen) .new-game-card .new-card-wd {
+      color: #334155 !important;
+      text-shadow: none !important;
+    }
+
     .new-game-card .new-card-bonus,
     html.white-screen .new-game-card .new-card-bonus,
     body.white-screen .new-game-card .new-card-bonus {
       color: #bef264 !important;
       font-weight: 900 !important;
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.98) !important;
+    }
+
+    html:not(.white-screen) .new-game-card .new-card-bonus {
+      color: #15803d !important;
+      font-weight: 900 !important;
+      text-shadow: none !important;
     }
 
     .new-game-card:hover {
@@ -1047,9 +1195,20 @@
       box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28) !important;
     }
 
+    html:not(.white-screen) .mid-note-card {
+      background: #ffffff !important;
+      color: #090b10 !important;
+      border: 1.5px solid #be123c !important;
+      border-left: 4px solid #e11d48 !important;
+    }
+
     .mid-note-card strong {
       color: #fde047 !important;
       font-weight: 900;
+    }
+
+    html:not(.white-screen) .mid-note-card strong {
+      color: #9f1239 !important;
     }
 
     /* Telegram Hub View */
@@ -1069,6 +1228,12 @@
       border-color: #be123c !important;
     }
 
+    html:not(.white-screen) .tg-hub-card {
+      background: #ffffff !important;
+      color: #090b10 !important;
+      border: 1.5px solid #be123c !important;
+    }
+
     .tg-hub-head h2 {
       font-size: 19px;
       font-weight: 900;
@@ -1079,6 +1244,10 @@
       font-size: 12px;
       color: var(--ink-sub);
       margin-bottom: 12px;
+    }
+
+    html:not(.white-screen) .tg-hub-head p {
+      color: #334155 !important;
     }
 
     .tg-perks-grid {
@@ -1099,6 +1268,13 @@
       filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
     }
 
+    html:not(.white-screen) .tg-perk-box {
+      background: #f8fafc !important;
+      color: #090b10 !important;
+      border: 1.5px solid #be123c !important;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.16));
+    }
+
     .tg-perk-title,
     html.white-screen .tg-perk-title,
     body.white-screen .tg-perk-title {
@@ -1108,12 +1284,20 @@
       margin-bottom: 3px;
     }
 
+    html:not(.white-screen) .tg-perk-title {
+      color: #9f1239 !important;
+    }
+
     .tg-perk-desc,
     html.white-screen .tg-perk-desc,
     body.white-screen .tg-perk-desc {
       font-size: 10.8px;
       color: #f8fafc !important;
       line-height: 1.38;
+    }
+
+    html:not(.white-screen) .tg-perk-desc {
+      color: #334155 !important;
     }
 
     .tg-join-cta {
@@ -1146,6 +1330,16 @@
       border-color: #dc2626 !important;
     }
 
+    html:not(.white-screen) .free-play-banner {
+      background: #fef2f2 !important;
+      color: #090b10 !important;
+      border-color: #dc2626 !important;
+    }
+
+    html:not(.white-screen) .free-play-banner span {
+      color: #1e293b !important;
+    }
+
     .free-play-banner strong {
       display: block;
       font-size: 12px;
@@ -1156,6 +1350,10 @@
 
     html.white-screen .free-play-banner strong,
     body.white-screen .free-play-banner strong {
+      color: #b91c1c !important;
+    }
+
+    html:not(.white-screen) .free-play-banner strong {
       color: #b91c1c !important;
     }
 
@@ -1187,6 +1385,12 @@
       box-shadow: var(--tile-shadow);
     }
 
+    html:not(.white-screen) .btn-back-dir {
+      background-color: #ffffff !important;
+      border-color: #be123c !important;
+      color: #090b10 !important;
+    }
+
     .detail-hero-card {
       background: linear-gradient(155deg, #210710 0%, var(--bg-panel) 58%, #12060b 100%);
       border: 1.5px solid #be123c;
@@ -1201,6 +1405,12 @@
     body.white-screen .detail-hero-card {
       background: linear-gradient(160deg, #fff1f2 0%, #ffffff 65%) !important;
       border-color: #be123c !important;
+    }
+
+    html:not(.white-screen) .detail-hero-card {
+      background: #ffffff !important;
+      color: #090b10 !important;
+      border: 1.5px solid #be123c !important;
     }
 
     .detail-app-head {
@@ -1237,7 +1447,14 @@
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
     }
 
-    /* Detail Stats Boxes - Matched To Black Beveled Card Shape & Color */
+    html:not(.white-screen) .detail-sub-pill {
+      background: #dcfce7 !important;
+      color: #15803d !important;
+      border-color: #16a34a !important;
+      text-shadow: none !important;
+    }
+
+    /* Detail Stats Boxes */
     .detail-stats-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -1257,6 +1474,13 @@
       filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.38));
     }
 
+    html:not(.white-screen) .detail-stat-box {
+      background: #f8fafc !important;
+      color: #090b10 !important;
+      border: 1.5px solid #be123c !important;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.16));
+    }
+
     .detail-stat-val,
     html.white-screen .detail-stat-val,
     body.white-screen .detail-stat-val {
@@ -1264,6 +1488,11 @@
       font-weight: 900;
       color: #bef264 !important;
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95) !important;
+    }
+
+    html:not(.white-screen) .detail-stat-val {
+      color: #15803d !important;
+      text-shadow: none !important;
     }
 
     .detail-stat-lbl,
@@ -1274,6 +1503,11 @@
       color: #f8fafc !important;
       margin-top: 2px;
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95) !important;
+    }
+
+    html:not(.white-screen) .detail-stat-lbl {
+      color: #334155 !important;
+      text-shadow: none !important;
     }
 
     .detail-dl-btn {
@@ -1313,6 +1547,13 @@
       box-shadow: var(--card-shadow);
     }
 
+    html:not(.white-screen) .detail-info-card {
+      background-color: #ffffff !important;
+      color: #090b10 !important;
+      border: 1.5px solid #be123c !important;
+      border-left: 4px solid #e11d48 !important;
+    }
+
     .detail-info-card h3 {
       font-size: 14px;
       font-weight: 900;
@@ -1325,6 +1566,10 @@
       color: var(--ink-sub);
       line-height: 1.52;
       white-space: pre-line;
+    }
+
+    html:not(.white-screen) .detail-info-card p {
+      color: #334155 !important;
     }
 
     .detail-warn-card {
@@ -1342,6 +1587,16 @@
       border-color: #fca5a5 !important;
     }
 
+    html:not(.white-screen) .detail-warn-card {
+      background: #fef2f2 !important;
+      color: #090b10 !important;
+      border-color: #fca5a5 !important;
+    }
+
+    html:not(.white-screen) .detail-warn-card p {
+      color: #1e293b !important;
+    }
+
     .detail-warn-card h4 {
       font-size: 12px;
       font-weight: 900;
@@ -1351,6 +1606,10 @@
 
     html.white-screen .detail-warn-card h4,
     body.white-screen .detail-warn-card h4 {
+      color: #b91c1c !important;
+    }
+
+    html:not(.white-screen) .detail-warn-card h4 {
       color: #b91c1c !important;
     }
 
@@ -1377,6 +1636,13 @@
       border-top-color: #be123c !important;
     }
 
+    html:not(.white-screen) .site-foot {
+      background: #ffffff !important;
+      color: #090b10 !important;
+      border: 1.5px solid #be123c !important;
+      border-top: 3px solid #e11d48 !important;
+    }
+
     .foot-brand {
       display: flex;
       align-items: center;
@@ -1400,6 +1666,10 @@
       font-size: 11.5px;
       color: var(--ink-sub);
       margin-bottom: 10px;
+    }
+
+    html:not(.white-screen) .foot-summary {
+      color: #334155 !important;
     }
 
     .foot-links {
@@ -1428,9 +1698,20 @@
       transition: transform 0.14s ease, border-color 0.14s ease;
     }
 
+    html:not(.white-screen) .foot-links a {
+      background: #fff1f2 !important;
+      color: #090b10 !important;
+      border: 1.2px solid #be123c !important;
+    }
+
     .foot-links a:hover {
       border-color: #facc15 !important;
       color: #fde047 !important;
+    }
+
+    html:not(.white-screen) .foot-links a:hover {
+      background: #be123c !important;
+      color: #ffffff !important;
     }
 
     .foot-links a:active {
@@ -1449,10 +1730,21 @@
       line-height: 1.44;
     }
 
+    html:not(.white-screen) .foot-warning-box {
+      background-color: #fef2f2 !important;
+      color: #1e293b !important;
+      border-color: #fca5a5 !important;
+      border-left-color: #dc2626 !important;
+    }
+
     .copyright-box {
       font-size: 10.5px;
       color: var(--ink-dim);
       line-height: 1.48;
+    }
+
+    html:not(.white-screen) .copyright-box {
+      color: #475569 !important;
     }
 
     /* Floating Promo CTA */
@@ -1592,9 +1884,13 @@
       font-size: 12.5px;
       color: #e2e8f0;
     }
+
+    html:not(.white-screen) .no-results {
+      color: #1e293b !important;
+    }
   </style>
 </head>
-<body>
+<body class="white-screen bright-theme">
 
   <!-- Header -->
   <header class="top-bar">
@@ -1611,7 +1907,7 @@
     <div class="top-right">
       <button type="button" class="theme-switch" id="themeSwitch" aria-label="Toggle Light / Dark Screen" title="Toggle Light / Dark Screen">
         <span id="themeIconWrap">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </span>
       </button>
       <button type="button" class="tg-top-btn" id="openTgHubTop">Telegram</button>
@@ -2853,7 +3149,6 @@
       document.getElementById("diwaTopCount").textContent = String(diwaTopList.length);
       document.getElementById("diwaMoreCount").textContent = String(diwaMoreList.length);
 
-      // Hide non-matching sections & empty bands cleanly when searching
       const showSec = function (list) { return !q || list.length > 0; };
       toggleBlockVisibility("homeNewBox", showSec(newList));
       toggleBlockVisibility("homeMegaBox", showSec(megaList));
@@ -2973,9 +3268,9 @@
 
       try {
         const saved = localStorage.getItem("earnoy_theme_mode");
-        applyWhiteScreenMode(saved === "white" || saved === "bright");
+        applyWhiteScreenMode(saved !== "dark");
       } catch (e) {
-        applyWhiteScreenMode(false);
+        applyWhiteScreenMode(true);
       }
 
       syncHeaderAndHeroForTab(activeTab);
