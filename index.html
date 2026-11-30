@@ -29,14 +29,14 @@
     html:not(.champagne-screen) body,
     body:not(.champagne-screen) {
       --bg-app: #050508 !important;
-      --bg-panel: #111318 !important;
+      --bg-panel: #09090d !important;
       --bg-tile: #092217 !important;
       --bg-elev: #0c2b1d !important;
       --line: #334155 !important;
       --ink-main: #ffffff !important;
       --ink-sub: #ffffff !important;
       --ink-dim: #ffffff !important;
-      --card-shadow: 0 12px 28px rgba(0, 0, 0, 0.65) !important;
+      --card-shadow: 0 12px 28px rgba(0, 0, 0, 0.75) !important;
       --tile-shadow: 0 7px 18px rgba(0, 0, 0, 0.45) !important;
       --text-sharp: 0 0.5px 0.5px rgba(0, 0, 0, 0.35);
     }
@@ -353,7 +353,7 @@
       min-width: 0;
     }
 
-    /* Hero Card: Champagne = 257610.png style, Dark/Black = 257611.png style */
+    /* Hero Card */
     .hero-panel {
       border-radius: 18px;
       padding: 16px 15px;
@@ -371,9 +371,9 @@
 
     html:not(.champagne-screen) .hero-panel,
     html:not(.champagne-screen) body .hero-panel {
-      background: radial-gradient(circle at 20% 0%, #2a0712 0%, #090507 65%, #050507 100%) !important;
+      background: #050508 !important;
       color: #ffffff !important;
-      border: 2px solid #be123c !important;
+      border: 1.5px solid #27272a !important;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.9) !important;
     }
 
@@ -396,9 +396,9 @@
     }
 
     html:not(.champagne-screen) .hero-tag {
-      background-color: rgba(190, 18, 60, 0.18) !important;
+      background-color: #111116 !important;
       color: #ffffff !important;
-      border: 1.5px solid #be123c !important;
+      border: 1px solid #3f3f46 !important;
     }
 
     .hero-panel h2 {
@@ -432,32 +432,22 @@
       color: #e4e4e7 !important;
     }
 
-    /* Unique Slanted/Notched Telegram Banner Button (Not rounded pill, not red) */
-    .tg-banner-wrap {
-      position: relative;
-      width: 100%;
-      filter: drop-shadow(0 8px 18px rgba(13, 148, 136, 0.35));
-    }
-
+    /* Clean Short Telegram Banner Button (No clip-path cut, no text clipping) */
     .tg-banner-btn {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 6px;
       width: 100%;
-      padding: 11px 16px;
-      clip-path: polygon(14px 0%, 100% 0%, calc(100% - 14px) 100%, 0% 100%);
-      background: linear-gradient(125deg, #064e3b 0%, #0d9488 48%, #0284c7 100%);
-      border-top: 2px solid #5eead4;
-      border-bottom: 2px solid #fde047;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #065f46 0%, #0d9488 100%);
+      border: 1.5px solid #5eead4;
       color: #ffffff !important;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 900;
-      letter-spacing: 0.25px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
+      letter-spacing: 0.2px;
+      box-shadow: 0 6px 16px rgba(13, 148, 136, 0.35);
       cursor: pointer;
       transition: transform 0.14s ease, filter 0.14s ease;
     }
@@ -813,7 +803,7 @@
       width: 100%;
     }
 
-    /* Game Cards: Black in Champagne Screen, Dark Green in Black Screen */
+    /* Game Cards */
     .new-game-card,
     html.champagne-screen .new-game-card,
     body.champagne-screen .new-game-card {
@@ -1233,10 +1223,9 @@
       justify-content: center;
       width: 100%;
       padding: 11px 14px;
-      clip-path: polygon(14px 0%, 100% 0%, calc(100% - 14px) 100%, 0% 100%);
-      background: linear-gradient(125deg, #064e3b 0%, #0d9488 50%, #0284c7 100%);
-      border-top: 2px solid #5eead4;
-      border-bottom: 2px solid #fde047;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #065f46 0%, #0d9488 100%);
+      border: 1.5px solid #5eead4;
       color: #ffffff !important;
       font-size: 12.5px;
       font-weight: 900;
@@ -1430,13 +1419,13 @@
       align-items: center;
       justify-content: center;
       width: 100%;
-      background: linear-gradient(125deg, #064e3b, #0d9488, #0284c7);
-      border: 1px solid #5eead4;
+      background: linear-gradient(135deg, #065f46 0%, #0d9488 100%);
+      border: 1.5px solid #5eead4;
       color: #ffffff !important;
       font-size: 12px;
       font-weight: 800;
       padding: 9px 14px;
-      border-radius: 999px;
+      border-radius: 12px;
       box-shadow: var(--tile-shadow);
       cursor: pointer;
     }
@@ -1850,11 +1839,9 @@
         <div class="hero-tag" id="heroTag">Verified 2026 List • Series Wise Hub</div>
         <h2 id="heroHeading">All Yono Games</h2>
         <p id="heroDesc">Series-Wise Rummy, Yono &amp; Jaiho Apps With Highest Bonus Picks (₹50-999+) Right Below New Games And Direct All Apps Downloads.</p>
-        <div class="tg-banner-wrap">
-          <button type="button" class="tg-banner-btn" id="openTgHubBanner">
-            ⚡ Get Daily Free Codes, Vouchers &amp; Loot Alerts on Earnoy Telegram →
-          </button>
-        </div>
+        <button type="button" class="tg-banner-btn" id="openTgHubBanner">
+          ⚡ Join Telegram • Free Codes &amp; Loot →
+        </button>
       </section>
 
       <!-- Search Input -->
@@ -2005,7 +1992,7 @@
         </div>
 
         <a href="https://t.me/earnoy" target="_blank" rel="noopener noreferrer" class="tg-join-cta">
-          ⚡ Join Earnoy Telegram • Free Codes &amp; Vouchers →
+          ⚡ Join Telegram • Free Codes &amp; Loot →
         </a>
 
         <div class="free-play-banner">
@@ -2050,7 +2037,7 @@
           Download App Now
         </a>
         <button type="button" class="detail-tg-btn" id="detailOpenTgHubBtn">
-          ⚡ Get Daily Free Codes &amp; Vouchers on Telegram →
+          ⚡ Join Telegram • Free Codes &amp; Loot →
         </button>
       </div>
 
