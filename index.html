@@ -104,6 +104,15 @@
       }
     }
 
+    @keyframes headerAppSlide {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
     @keyframes dlTapPulse {
       0% {
         transform: scale(1);
@@ -205,11 +214,12 @@
       transform: scale(0.94);
     }
 
-    /* Header */
+    /* Header + Low-Opacity Live Sliding App Icons BG */
     .top-bar {
       position: sticky;
       top: 0;
       z-index: 100;
+      overflow: hidden;
       background: linear-gradient(90deg, #070709 0%, #19060d 65%, #09090d 100%) !important;
       border-bottom: 2px solid #be123c !important;
       padding: 10px 14px;
@@ -220,7 +230,61 @@
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48) !important;
     }
 
+    .header-slide-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: 0.22;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    }
+
+    .header-slide-track {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: max-content;
+      height: 100%;
+      padding: 5px 0;
+      animation: headerAppSlide 46s linear infinite;
+      will-change: transform;
+    }
+
+    .header-slide-item {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .header-slide-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .header-scrim-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(
+        90deg,
+        rgba(7, 7, 9, 0.88) 0%,
+        rgba(25, 6, 13, 0.64) 50%,
+        rgba(9, 9, 13, 0.88) 100%
+      );
+    }
+
     .brand-link {
+      position: relative;
+      z-index: 2;
       display: flex;
       align-items: center;
       gap: 10px;
@@ -228,8 +292,8 @@
     }
 
     .brand-frame {
-      width: 44px;
-      height: 44px;
+      width: 46px;
+      height: 46px;
       border-radius: 13px;
       background: #140509;
       border: 1.5px solid #e11d48;
@@ -258,30 +322,39 @@
     }
 
     .brand-meta h1 {
-      font-size: 16.5px;
+      font-size: 17px;
       font-weight: 900;
       letter-spacing: 0.4px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      background: linear-gradient(90deg, #ffffff 0%, #fda4af 55%, #facc15 100%);
+      background: linear-gradient(90deg, #ffffff 0%, #ffe6b3 52%, #facc15 100%);
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
       text-shadow: none;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.9));
     }
 
     .brand-meta span {
-      display: block;
-      font-size: 10px;
+      display: inline-block;
+      width: fit-content;
+      font-size: 9.8px;
       font-weight: 800;
-      color: #fda4af !important;
+      color: #fde047 !important;
+      background: rgba(250, 204, 21, 0.14);
+      border: 1px solid rgba(250, 204, 21, 0.36);
+      padding: 1.5px 7px;
+      border-radius: 999px;
       letter-spacing: 0.7px;
       text-transform: uppercase;
-      margin-top: 1px;
+      margin-top: 2px;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
     }
 
     .top-right {
+      position: relative;
+      z-index: 2;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -336,10 +409,16 @@
     }
 
     .page-wrap {
-      max-width: 680px;
+      max-width: 760px;
       width: 100%;
       margin: 0 auto;
-      padding: 12px;
+      padding: 12px 14px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .header-slide-track {
+        animation: none;
+      }
     }
 
     #directoryContainer,
@@ -379,11 +458,15 @@
     }
 
     .hero-panel h2 {
-      font-size: 20.5px;
+      font-size: 21px;
       font-weight: 900;
       letter-spacing: 0.3px;
       margin-bottom: 5px;
-      color: #ffffff !important;
+      background: linear-gradient(90deg, #ffffff 0%, #ffe6b3 55%, #facc15 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: none;
     }
 
     .hero-panel p {
@@ -721,7 +804,6 @@
       width: 100%;
     }
 
-    /* Unified New-Yono Card Style Across 2-Line, 3-Line, 4-Line & Single-Line Series */
     .new-game-card,
     html.white-screen .new-game-card,
     body.white-screen .new-game-card {
@@ -1237,7 +1319,6 @@
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
     }
 
-    /* Detail Stats Boxes - Matched To Black Beveled Card Shape & Color */
     .detail-stats-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -1598,6 +1679,11 @@
 
   <!-- Header -->
   <header class="top-bar">
+    <div class="header-slide-layer" aria-hidden="true">
+      <div class="header-slide-track" id="headerSlideTrack"></div>
+    </div>
+    <div class="header-scrim-layer" aria-hidden="true"></div>
+
     <a href="#top" class="brand-link" id="topBrandBtn">
       <div class="brand-frame">
         <img id="headerLogo" src="all-yono.jpg" alt="All Yono App" />
@@ -2214,6 +2300,34 @@
         desc: capitalizeFirstLetter(g.desc)
       });
     });
+
+    const HEADER_SLIDE_ASSETS = [
+      "spin-dost.jpg",
+      "yono-rummy.jpg",
+      "yono-games.jpg",
+      "yono-vip.jpg",
+      "diwa-rich.jpg",
+      "diwa-wow.jpg",
+      "diwa-king.jpg",
+      "jaiho-win.jpg",
+      "jaiho-play.jpg",
+      "jaiho-arcade.jpg",
+      "123-rummy.jpg",
+      "rummy77.jpg",
+      "win-rummy.jpg",
+      "567-slots.jpg",
+      "yono-777.jpg",
+      "spin-777.jpg"
+    ];
+
+    function mountHeaderSlider() {
+      const track = document.getElementById("headerSlideTrack");
+      if (!track || !HEADER_SLIDE_ASSETS.length) return;
+      const loopList = HEADER_SLIDE_ASSETS.concat(HEADER_SLIDE_ASSETS);
+      track.innerHTML = loopList.map(function (file) {
+        return '<div class="header-slide-item"><img src="' + file + '" alt="" loading="lazy" onerror="this.parentElement.style.display=\'none\'" /></div>';
+      }).join("");
+    }
 
     const PALETTES = [
       { bg: "linear-gradient(135deg, #e11d48, #881337)", fg: "#ffe4e6" },
@@ -2969,6 +3083,7 @@
     });
 
     (function boot() {
+      mountHeaderSlider();
       wireBrandImg("headerLogo", "headerLogoFallback");
       wireBrandImg("footLogo", "footLogoFallback");
 
