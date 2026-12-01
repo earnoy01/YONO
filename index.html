@@ -43,7 +43,7 @@
       --crimson-glow: rgba(190, 18, 60, 0.24) !important;
       --card-shadow: 0 10px 24px rgba(0, 0, 0, 0.24) !important;
       --tile-shadow: 0 6px 16px rgba(0, 0, 0, 0.18) !important;
-      --text-sharp: 0 0.5px 0.5px rgba(0, 0, 0, 0.12);
+      --text-sharp: 0 1px 1px rgba(0, 0, 0, 0.14);
     }
 
     * {
@@ -52,6 +52,8 @@
       padding: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       -webkit-tap-highlight-color: transparent;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
     html {
@@ -77,6 +79,11 @@
       overflow-x: clip;
       text-shadow: var(--text-sharp);
       transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    ::selection {
+      background: #5c1119;
+      color: #ffffff;
     }
 
     a {
@@ -186,7 +193,7 @@
         0 6px 14px rgba(0, 0, 0, 0.42);
       font-weight: 900;
       letter-spacing: 0.3px;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95);
       cursor: pointer;
       transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease;
     }
@@ -927,7 +934,7 @@
     html.white-screen .new-game-card .new-card-title,
     body.white-screen .new-game-card .new-card-title {
       color: #ffffff !important;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95) !important;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.98) !important;
     }
 
     .new-game-card .new-card-desc,
@@ -937,7 +944,7 @@
     body.white-screen .new-game-card .new-card-desc,
     body.white-screen .new-game-card .new-card-wd {
       color: #f8fafc !important;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95) !important;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.98) !important;
     }
 
     .new-game-card .new-card-bonus,
@@ -1224,8 +1231,9 @@
 
     html.white-screen .free-play-banner,
     body.white-screen .free-play-banner {
-      background: #fef2f2 !important;
-      border-color: #dc2626 !important;
+      background: linear-gradient(95deg, #2b100c 0%, #5c1119 52%, #2b100c 100%) !important;
+      border-color: #7f1d1d !important;
+      color: #ffffff !important;
     }
 
     .free-play-banner strong {
@@ -1238,7 +1246,8 @@
 
     html.white-screen .free-play-banner strong,
     body.white-screen .free-play-banner strong {
-      color: #b91c1c !important;
+      color: #fde047 !important;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95) !important;
     }
 
     .free-play-banner span {
@@ -1246,6 +1255,12 @@
       color: var(--ink-sub);
       line-height: 1.42;
       display: block;
+    }
+
+    html.white-screen .free-play-banner span,
+    body.white-screen .free-play-banner span {
+      color: #ffffff !important;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95) !important;
     }
 
     /* Game Detail View */
@@ -1394,10 +1409,24 @@
       box-shadow: var(--card-shadow);
     }
 
+    html.white-screen .detail-info-card,
+    body.white-screen .detail-info-card {
+      background: linear-gradient(95deg, #2b100c 0%, #5c1119 52%, #2b100c 100%) !important;
+      border: 1.5px solid #7f1d1d !important;
+      border-left: 5px solid #facc15 !important;
+      color: #ffffff !important;
+    }
+
     .detail-info-card h3 {
       font-size: 14px;
       font-weight: 900;
       margin-bottom: 6px;
+    }
+
+    html.white-screen .detail-info-card h3,
+    body.white-screen .detail-info-card h3 {
+      color: #fde047 !important;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95) !important;
     }
 
     .detail-info-card p {
@@ -1406,6 +1435,12 @@
       color: var(--ink-sub);
       line-height: 1.52;
       white-space: pre-line;
+    }
+
+    html.white-screen .detail-info-card p,
+    body.white-screen .detail-info-card p {
+      color: #ffffff !important;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95) !important;
     }
 
     .detail-warn-card {
@@ -1419,8 +1454,10 @@
 
     html.white-screen .detail-warn-card,
     body.white-screen .detail-warn-card {
-      background: #fef2f2 !important;
-      border-color: #fca5a5 !important;
+      background: linear-gradient(95deg, #2b100c 0%, #5c1119 52%, #2b100c 100%) !important;
+      border: 1.5px solid #7f1d1d !important;
+      border-left: 5px solid #facc15 !important;
+      color: #ffffff !important;
     }
 
     .detail-warn-card h4 {
@@ -1432,13 +1469,20 @@
 
     html.white-screen .detail-warn-card h4,
     body.white-screen .detail-warn-card h4 {
-      color: #b91c1c !important;
+      color: #fde047 !important;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95) !important;
     }
 
     .detail-warn-card p {
       font-size: 11px;
       color: var(--ink-sub);
       line-height: 1.45;
+    }
+
+    html.white-screen .detail-warn-card p,
+    body.white-screen .detail-warn-card p {
+      color: #ffffff !important;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95) !important;
     }
 
     /* Footer */
@@ -1493,12 +1537,10 @@
       margin-bottom: 10px;
     }
 
-    .foot-links a,
-    html.white-screen .foot-links a,
-    body.white-screen .foot-links a {
-      background: #09090d !important;
-      color: #ffffff !important;
-      border: 1.2px solid #be123c !important;
+    .foot-links a {
+      background: #09090d;
+      color: #ffffff;
+      border: 1.2px solid #be123c;
       border-radius: 10px;
       padding: 7px 11px;
       font-size: 12px;
@@ -1507,6 +1549,14 @@
       align-items: center;
       justify-content: space-between;
       transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    html.white-screen .foot-links a,
+    body.white-screen .foot-links a {
+      background: linear-gradient(95deg, #2b100c 0%, #5c1119 52%, #2b100c 100%) !important;
+      color: #ffffff !important;
+      border: 1.2px solid #7f1d1d !important;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95) !important;
     }
 
     .foot-links a:hover {
@@ -1528,6 +1578,20 @@
       color: var(--ink-sub);
       margin-bottom: 8px;
       line-height: 1.44;
+    }
+
+    html.white-screen .foot-warning-box,
+    body.white-screen .foot-warning-box {
+      background: linear-gradient(95deg, #2b100c 0%, #5c1119 52%, #2b100c 100%) !important;
+      border: 1.2px solid #7f1d1d !important;
+      border-left: 4px solid #facc15 !important;
+      color: #ffffff !important;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95) !important;
+    }
+
+    html.white-screen .foot-warning-box strong,
+    body.white-screen .foot-warning-box strong {
+      color: #fde047 !important;
     }
 
     .copyright-box {
@@ -1599,7 +1663,7 @@
       letter-spacing: 0.45px;
       padding: 10px 15px;
       border-radius: 999px;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
       cursor: pointer;
     }
 
