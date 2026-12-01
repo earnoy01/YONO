@@ -95,7 +95,7 @@
       }
     }
 
-    @keyframes spinYellowNeon {
+    @keyframes spinNeonBorder {
       0% {
         transform: translate(-50%, -50%) rotate(0deg);
       }
@@ -1536,7 +1536,7 @@
       line-height: 1.48;
     }
 
-    /* Floating Promo CTA (Clean Gold Border Without White Streak) */
+    /* Clean Floating Promo CTA: Chocolate + Dark Red Mix, Rotating Neon Border, Telegram Main Link */
     .sticky-promo-wrap {
       position: fixed;
       bottom: 68px;
@@ -1555,9 +1555,8 @@
       border-radius: 999px;
       padding: 2.5px;
       overflow: hidden;
-      background: #2b0606;
-      border: 1.5px solid rgba(250, 204, 21, 0.72);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.52), 0 0 14px rgba(250, 204, 21, 0.35);
+      background: #2b100c;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65);
       transition: transform 0.14s ease;
     }
 
@@ -1570,18 +1569,18 @@
       position: absolute;
       left: 50%;
       top: 50%;
-      width: 540px;
-      height: 540px;
+      width: 560px;
+      height: 560px;
       background: conic-gradient(
         from 0deg,
         transparent 0deg,
-        rgba(250, 204, 21, 0.14) 130deg,
-        #eab308 210deg,
-        #facc15 270deg,
-        #eab308 320deg,
+        transparent 210deg,
+        #ff1e56 265deg,
+        #ffbe0b 315deg,
+        #ff1e56 355deg,
         transparent 360deg
       );
-      animation: spinYellowNeon 2.4s linear infinite;
+      animation: spinNeonBorder 2.2s linear infinite;
       z-index: 0;
     }
 
@@ -1593,14 +1592,14 @@
       justify-content: center;
       gap: 6px;
       width: 100%;
-      background: linear-gradient(90deg, #450a0a 0%, #6b0f0f 50%, #450a0a 100%);
+      background: linear-gradient(95deg, #2b100c 0%, #5c1119 52%, #2b100c 100%);
       color: #fde047;
       font-size: 12px;
       font-weight: 900;
       letter-spacing: 0.45px;
       padding: 10px 15px;
       border-radius: 999px;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
       cursor: pointer;
     }
 
@@ -1964,9 +1963,9 @@
   <!-- Floating Promo CTA -->
   <div class="sticky-promo-wrap">
     <div class="sticky-promo-ring">
-      <button type="button" class="sticky-promo-btn" id="openTgHubSticky">
-        Free Promo Code &amp; Voucher
-      </button>
+      <a href="https://t.me/earnoy" target="_blank" rel="noopener noreferrer" class="sticky-promo-btn" id="openTgHubSticky">
+        ⚡ FREE PROMO CODE &amp; VOUCHER ⚡
+      </a>
     </div>
   </div>
 
@@ -1990,12 +1989,12 @@
       </span>
       <span>All Diwa</span>
     </button>
-    <button type="button" class="dock-item" id="tab-telegram">
+    <a href="https://t.me/earnoysupport" target="_blank" rel="noopener noreferrer" class="dock-item" id="tab-support">
       <span class="dock-ico">
-        <svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
       </span>
-      <span>Telegram</span>
-    </button>
+      <span>24/7 Support</span>
+    </a>
   </nav>
 
   <script>
@@ -2617,8 +2616,6 @@
       document.querySelectorAll(".dock-item").forEach(function (el) {
         el.classList.remove("active");
       });
-      const tgDock = document.getElementById("tab-telegram");
-      if (tgDock) tgDock.classList.add("active");
 
       window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     }
@@ -3040,11 +3037,9 @@
     document.getElementById("tab-home").addEventListener("click", function () { setTab("home", true); });
     document.getElementById("tab-all").addEventListener("click", function () { setTab("all", true); });
     document.getElementById("tab-diwa").addEventListener("click", function () { setTab("diwa", true); });
-    document.getElementById("tab-telegram").addEventListener("click", openTelegramHubView);
 
     document.getElementById("openTgHubTop").addEventListener("click", openTelegramHubView);
     document.getElementById("openTgHubBanner").addEventListener("click", openTelegramHubView);
-    document.getElementById("openTgHubSticky").addEventListener("click", openTelegramHubView);
     document.getElementById("detailOpenTgHubBtn").addEventListener("click", openTelegramHubView);
     document.getElementById("backFromTgBtn").addEventListener("click", closeSubView);
     document.getElementById("backToListBtn").addEventListener("click", closeSubView);
