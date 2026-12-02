@@ -28,22 +28,23 @@
     html.white-screen,
     body.white-screen,
     body.bright-theme {
-      --bg-app: #eef0f4 !important;
-      --bg-panel: #ffffff !important;
-      --bg-tile: #ffffff !important;
-      --bg-elev: #111318 !important;
-      --line: #cbd5e1 !important;
-      --ink-main: #090b10 !important;
-      --ink-sub: #1e293b !important;
-      --ink-dim: #475569 !important;
-      --lime: #15803d !important;
-      --lime-bg: rgba(21, 128, 61, 0.12) !important;
-      --crimson-accent: #be123c !important;
-      --crimson-deep: #881337 !important;
-      --crimson-glow: rgba(190, 18, 60, 0.24) !important;
-      --card-shadow: 0 10px 24px rgba(0, 0, 0, 0.24) !important;
-      --tile-shadow: 0 6px 16px rgba(0, 0, 0, 0.18) !important;
-      --text-sharp: 0 1px 1px rgba(0, 0, 0, 0.14);
+      --bg-app: #eef0f4;
+      --bg-panel: #0b080b;
+      --bg-tile: #09090d;
+      --bg-elev: #14080e;
+      --line: #3b101d;
+      --ink-main: #ffffff;
+      --ink-sub: #f1f5f9;
+      --ink-dim: #cbd5e1;
+      --lime: #bef264;
+      --lime-bg: rgba(163, 230, 53, 0.16);
+      --crimson-accent: #e11d48;
+      --crimson-deep: #881337;
+      --crimson-glow: rgba(225, 29, 72, 0.36);
+      --gold: #facc15;
+      --card-shadow: 0 12px 28px rgba(0, 0, 0, 0.52);
+      --tile-shadow: 0 7px 18px rgba(0, 0, 0, 0.44);
+      --text-sharp: 0 1px 2px rgba(0, 0, 0, 0.92), 0 0 1px rgba(0, 0, 0, 0.85);
     }
 
     * {
@@ -66,9 +67,8 @@
     html.white-screen body,
     body.white-screen,
     body.bright-theme {
-      background: #eef0f4 !important;
-      background-color: #eef0f4 !important;
-      color: #090b10 !important;
+      background-color: #eef0f4;
+      color: #090b10;
     }
 
     body {
@@ -91,47 +91,33 @@
       color: inherit;
     }
 
+    /* Animations */
     @keyframes enterCard {
       from {
         opacity: 0;
-        transform: translateY(8px);
+        transform: translateY(10px) scale(0.985);
       }
       to {
         opacity: 1;
-        transform: translateY(0);
+        transform: translateY(0) scale(1);
       }
     }
 
     @keyframes spinNeonBorder {
-      0% {
-        transform: translate(-50%, -50%) rotate(0deg);
-      }
-      100% {
-        transform: translate(-50%, -50%) rotate(360deg);
-      }
-    }
-
-    @keyframes headerAppSlide {
-      0% {
-        transform: translateX(0);
-      }
-      100% {
-        transform: translateX(-50%);
-      }
+      0% { transform: translate(-50%, -50%) rotate(0deg); }
+      100% { transform: translate(-50%, -50%) rotate(360deg); }
     }
 
     @keyframes dlTapPulse {
       0% {
         transform: scale(1);
-        box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.8), 0 6px 14px rgba(0, 0, 0, 0.45);
+        box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.85), 0 6px 14px rgba(0, 0, 0, 0.45);
       }
       45% {
         transform: scale(0.91);
         box-shadow: 0 0 0 10px rgba(250, 204, 21, 0), 0 3px 8px rgba(0, 0, 0, 0.5);
       }
-      75% {
-        transform: scale(1.04);
-      }
+      75% { transform: scale(1.05); }
       100% {
         transform: scale(1);
         box-shadow: 0 0 0 0 rgba(250, 204, 21, 0), 0 6px 14px rgba(0, 0, 0, 0.42);
@@ -139,30 +125,79 @@
     }
 
     @keyframes targetJumpFlash {
-      0%, 100% {
-        transform: scale(1);
-      }
-      35% {
-        transform: scale(1.03);
-      }
-      70% {
-        transform: scale(0.99);
-      }
+      0%, 100% { transform: scale(1); }
+      35% { transform: scale(1.02); }
+      70% { transform: scale(0.99); }
     }
 
     @keyframes suggestPopIn {
-      from {
-        opacity: 0;
-        transform: translateY(-4px);
+      from { opacity: 0; transform: translateY(-5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulseBorderA {
+      0%, 100% { box-shadow: 0 0 6px rgba(255, 42, 95, 0.35), 0 0 0 0 rgba(255, 42, 95, 0.25); }
+      50% { box-shadow: 0 0 16px rgba(255, 42, 95, 0.72), 0 0 22px 2px rgba(255, 42, 95, 0.48); }
+    }
+
+    @keyframes pulseBorderB {
+      0%, 100% { box-shadow: 0 0 6px rgba(0, 245, 212, 0.34), 0 0 0 0 rgba(0, 245, 212, 0.24); }
+      50% { box-shadow: 0 0 16px rgba(0, 245, 212, 0.7), 0 0 22px 2px rgba(0, 245, 212, 0.46); }
+    }
+
+    @keyframes pulseBorderC {
+      0%, 100% { box-shadow: 0 0 6px rgba(250, 204, 21, 0.35), 0 0 0 0 rgba(250, 204, 21, 0.25); }
+      50% { box-shadow: 0 0 16px rgba(250, 204, 21, 0.72), 0 0 22px 2px rgba(250, 204, 21, 0.48); }
+    }
+
+    @keyframes pulseBorderD {
+      0%, 100% { box-shadow: 0 0 6px rgba(217, 70, 239, 0.34), 0 0 0 0 rgba(217, 70, 239, 0.24); }
+      50% { box-shadow: 0 0 16px rgba(217, 70, 239, 0.7), 0 0 22px 2px rgba(217, 70, 239, 0.46); }
+    }
+
+    @keyframes iconSpinPulse {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.12) rotate(6deg); }
+    }
+
+    @keyframes softGlowBadge {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.18); }
+    }
+
+    @keyframes launchLogoOrbit {
+      0%, 100% {
+        transform: translateY(0px) scale(1);
+        box-shadow: 0 0 14px rgba(250, 204, 21, 0.45);
       }
-      to {
-        opacity: 1;
-        transform: translateY(0);
+      50% {
+        transform: translateY(-4px) scale(1.06);
+        box-shadow: 0 0 22px rgba(56, 189, 248, 0.75);
+      }
+    }
+
+    @keyframes launchBadgeScan {
+      0%, 100% {
+        transform: scale(1);
+        border-color: #facc15;
+      }
+      50% {
+        transform: scale(1.05);
+        border-color: #38bdf8;
+      }
+    }
+
+    @keyframes yellowLightGlow {
+      0%, 100% {
+        filter: drop-shadow(0 0 4px rgba(250, 204, 21, 0.55));
+      }
+      50% {
+        filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.82));
       }
     }
 
     .fade-card {
-      animation: enterCard 0.24s ease both;
+      animation: enterCard 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .game-glow {
@@ -171,11 +206,11 @@
     }
 
     .jump-target-anim {
-      animation: targetJumpFlash 0.55s ease;
+      animation: targetJumpFlash 0.45s ease;
     }
 
     .dl-tap-anim {
-      animation: dlTapPulse 0.38s cubic-bezier(0.22, 1, 0.36, 1) !important;
+      animation: dlTapPulse 0.4s cubic-bezier(0.22, 1, 0.36, 1) !important;
     }
 
     .btn-premium-dl {
@@ -195,113 +230,96 @@
       letter-spacing: 0.3px;
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95);
       cursor: pointer;
-      transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease;
+      transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
     }
 
     .btn-premium-dl::before {
       content: "\2B07";
       font-size: 0.88em;
       color: #fef08a;
-      transition: transform 0.16s ease;
+      transition: transform 0.18s ease;
     }
 
     .btn-premium-dl:hover {
-      filter: brightness(1.08);
-      transform: translateY(-1px);
-      box-shadow:
-        inset 0 1.5px 1px rgba(254, 249, 195, 0.78),
-        0 8px 18px rgba(0, 0, 0, 0.52);
-    }
-
-    .btn-premium-dl:hover::before {
-      transform: translateY(2px);
+      filter: brightness(1.1);
+      transform: translateY(-1.5px);
     }
 
     .btn-premium-dl:active {
       transform: scale(0.94);
     }
 
-    /* Header + Live Sliding App Icons BG */
+    /* Static Clean Header */
     .top-bar {
       position: sticky;
       top: 0;
       z-index: 100;
       overflow: hidden;
-      background: linear-gradient(90deg, #070709 0%, #19060d 65%, #09090d 100%) !important;
-      border-bottom: 2px solid #be123c !important;
-      padding: 10px 14px;
+      background: linear-gradient(90deg, #070709 0%, #19060d 65%, #09090d 100%);
+      border-bottom: 2px solid #be123c;
+      padding: 10px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48) !important;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48);
     }
 
-    .header-slide-layer {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-      opacity: 0.36;
-      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
-      mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
-    }
-
-    .header-slide-track {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      width: max-content;
-      height: 100%;
-      padding: 5px 0;
-      animation: headerAppSlide 46s linear infinite;
-      will-change: transform;
-    }
-
-    .header-slide-item {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      overflow: hidden;
-      flex-shrink: 0;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(255, 255, 255, 0.06);
-    }
-
-    .header-slide-item img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .header-scrim-layer {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      background: linear-gradient(
-        90deg,
-        rgba(7, 7, 9, 0.82) 0%,
-        rgba(25, 6, 13, 0.56) 50%,
-        rgba(9, 9, 13, 0.82) 100%
-      );
-    }
-
-    .brand-link {
+    .header-left-group {
       position: relative;
       z-index: 2;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .three-line-btn {
+      width: 36px;
+      height: 36px;
+      background: #18070d;
+      border: 1.2px solid #facc15;
+      color: #fde047;
+      border-radius: 10px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .three-line-btn span {
+      display: block;
+      width: 16px;
+      height: 2px;
+      border-radius: 999px;
+      background: #fde047;
+    }
+
+    .three-line-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 12px rgba(250, 204, 21, 0.35);
+    }
+
+    .three-line-btn:active {
+      transform: scale(0.92);
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       min-width: 0;
     }
 
     .brand-frame {
-      width: 46px;
-      height: 46px;
-      border-radius: 13px;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
       background: #140509;
       border: 1.5px solid #e11d48;
       box-shadow: 0 6px 14px rgba(0, 0, 0, 0.55);
@@ -310,6 +328,8 @@
       justify-content: center;
       overflow: hidden;
       flex-shrink: 0;
+      transform: none !important;
+      animation: none !important;
     }
 
     .brand-frame img {
@@ -317,6 +337,8 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      transform: none !important;
+      animation: none !important;
     }
 
     .brand-code {
@@ -328,10 +350,16 @@
       justify-content: center;
     }
 
+    .brand-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
     .brand-meta h1 {
-      font-size: 17px;
+      font-size: 15.5px;
       font-weight: 900;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.35px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -346,14 +374,15 @@
     .brand-meta span {
       display: inline-block;
       width: fit-content;
-      font-size: 9.8px;
+      white-space: nowrap;
+      font-size: 9px;
       font-weight: 800;
-      color: #fde047 !important;
+      color: #fde047;
       background: rgba(250, 204, 21, 0.14);
       border: 1px solid rgba(250, 204, 21, 0.36);
-      padding: 1.5px 7px;
+      padding: 1px 7px;
       border-radius: 999px;
-      letter-spacing: 0.7px;
+      letter-spacing: 0.45px;
       text-transform: uppercase;
       margin-top: 2px;
       text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
@@ -371,20 +400,20 @@
     .theme-switch {
       width: 34px;
       height: 34px;
-      background: #18070d !important;
-      border: 1px solid #be123c !important;
-      color: #fde047 !important;
+      background: #18070d;
+      border: 1px solid #be123c;
+      color: #fde047;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
       border-radius: 10px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: transform 0.16s ease;
+      transition: transform 0.18s ease;
     }
 
     .theme-switch:active {
-      transform: scale(0.9) rotate(15deg);
+      transform: scale(0.9) rotate(18deg);
     }
 
     .theme-switch svg {
@@ -403,16 +432,599 @@
       border: 1px solid #7f1d1d;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
       border-radius: 10px;
-      padding: 8px 11px;
-      font-size: 11.5px;
+      padding: 8px 10px;
+      font-size: 11px;
       font-weight: 800;
       white-space: nowrap;
       cursor: pointer;
-      transition: transform 0.14s ease;
+      transition: transform 0.16s ease, border-color 0.16s ease;
     }
 
-    .tg-top-btn:active {
-      transform: scale(0.95);
+    .tg-top-btn:hover {
+      border-color: #facc15;
+      transform: translateY(-1px);
+    }
+
+    /* Drawer Menu */
+    .dash-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(2px);
+      z-index: 160;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease;
+    }
+
+    .dash-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .dash-drawer {
+      position: fixed;
+      top: 0;
+      left: -100%;
+      width: 86%;
+      max-width: 345px;
+      height: 100vh;
+      background: linear-gradient(180deg, #1d060e 0%, #09090d 100%);
+      border-right: 1.5px solid #e11d48;
+      box-shadow: 12px 0 32px rgba(0, 0, 0, 0.72);
+      z-index: 170;
+      padding: 16px 14px;
+      transition: left 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-y: auto;
+      color: #ffffff;
+    }
+
+    .dash-drawer.open {
+      left: 0;
+    }
+
+    .dash-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #4c1122;
+    }
+
+    .dash-title {
+      font-size: 14.5px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      color: #fde047;
+    }
+
+    .dash-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: #280913;
+      color: #ffffff;
+      border: 1px solid #be123c;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .dash-nav-btn,
+    .dash-nav-link {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(145deg, #19060d 0%, #0d090c 100%);
+      border: 1px solid #531325;
+      color: #ffffff;
+      padding: 11px 13px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      font-size: 12.5px;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .dash-nav-btn:hover,
+    .dash-nav-link:hover {
+      border-color: #facc15;
+      transform: translateX(4px);
+      box-shadow: 0 6px 14px rgba(225, 29, 72, 0.25);
+    }
+
+    .dash-arrow {
+      color: #fde047;
+      font-size: 13px;
+    }
+
+    .about-drawer-panel {
+      display: none;
+      background: #14050b;
+      border: 1px solid #be123c;
+      border-left: 4px solid #facc15;
+      border-radius: 12px;
+      padding: 11px;
+      margin-bottom: 10px;
+      font-size: 11.2px;
+      color: #f8fafc;
+      line-height: 1.48;
+      animation: suggestPopIn 0.2s ease both;
+    }
+
+    .about-drawer-panel.open {
+      display: block;
+    }
+
+    .about-drawer-panel h4 {
+      color: #fde047;
+      font-size: 12px;
+      font-weight: 900;
+      margin-bottom: 5px;
+    }
+
+    .about-drawer-panel p {
+      margin-bottom: 7px;
+      color: #f1f5f9;
+    }
+
+    .about-drawer-warn {
+      background: rgba(225, 29, 72, 0.18);
+      border: 1px solid #f43f5e;
+      border-radius: 9px;
+      padding: 8px 9px;
+      color: #fef08a !important;
+      font-weight: 800;
+      margin-bottom: 0 !important;
+    }
+
+    /* All Yono Apps / New Launches Switcher */
+    .switcher-bar-card {
+      background: linear-gradient(145deg, #19060d 0%, #09090d 62%, #220710 100%);
+      border: 1.5px solid #be123c;
+      border-radius: 16px;
+      padding: 8px;
+      margin-bottom: 10px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.36);
+    }
+
+    .switcher-pill-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .switch-tab-btn {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.2px solid #680a24;
+      background: #12050a;
+      color: #f8fafc;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+
+    .switch-tab-btn.active {
+      background: linear-gradient(95deg, #e11d48 0%, #9f1239 100%);
+      border-color: #facc15;
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(225, 29, 72, 0.38);
+      transform: translateY(-1px);
+    }
+
+    /* Base Card Style */
+    .box-card {
+      background: linear-gradient(160deg, #12080d 0%, #09090d 100%);
+      color: #ffffff;
+      border: 1.2px solid #4c1122;
+      border-radius: 16px;
+      padding: 10px;
+      margin-bottom: 12px;
+      box-shadow: var(--card-shadow);
+      width: 100%;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    /* New Launches */
+    .launches-card {
+      background: linear-gradient(155deg, #0b1324 0%, #170712 52%, #09090d 100%);
+      color: #ffffff;
+      border: 1.5px solid #38bdf8;
+      border-left: 5px solid #facc15;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
+    }
+
+    .launch-live-tag {
+      background: linear-gradient(90deg, #38bdf8, #facc15);
+      color: #09090d;
+      font-size: 9px;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      text-shadow: none;
+      animation: launchBadgeScan 2.2s ease-in-out infinite;
+    }
+
+    .launch-19-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .launch-19-tile {
+      background: linear-gradient(150deg, #10192d 0%, #160711 100%);
+      color: #ffffff;
+      border: 1.2px solid rgba(56, 189, 248, 0.65);
+      border-radius: 13px;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      min-width: 0;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .launch-19-tile:hover {
+      border-color: #facc15;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(56, 189, 248, 0.28);
+    }
+
+    .launch-19-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .launch-19-tile .app-thumb {
+      width: 36px;
+      height: 36px;
+      margin-bottom: 0;
+      flex-shrink: 0;
+      animation: launchLogoOrbit 2.8s ease-in-out infinite;
+    }
+
+    .launch-19-name {
+      font-size: 11px;
+      font-weight: 900;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .launch-19-sub {
+      font-size: 8.8px;
+      font-weight: 800;
+      color: #7dd3fc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .launch-19-btn {
+      background: linear-gradient(180deg, #0284c7, #0f172a);
+      color: #fde047;
+      border: 1px solid #38bdf8;
+      border-radius: 8px;
+      padding: 5px 7px;
+      font-size: 9px;
+      font-weight: 900;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+
+    .launch-19-btn:hover {
+      background: linear-gradient(180deg, #e11d48, #881337);
+      color: #ffffff;
+      border-color: #facc15;
+    }
+
+    .launch-19-btn:active {
+      transform: scale(0.92);
+    }
+
+    .launch-showcase-box {
+      background: linear-gradient(140deg, #0f1b33 0%, #1d0916 55%, #0b1324 100%);
+      border: 1.5px solid #38bdf8;
+      border-radius: 15px;
+      padding: 12px;
+      color: #ffffff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .launch-showcase-top {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 9px;
+    }
+
+    .launch-anim-logo-ring {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      padding: 2px;
+      background: linear-gradient(135deg, #38bdf8, #facc15, #e11d48);
+      flex-shrink: 0;
+      animation: launchLogoOrbit 2.4s ease-in-out infinite;
+    }
+
+    .launch-anim-logo-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #09090d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .launch-anim-logo-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .launch-showcase-title {
+      font-size: 12.8px;
+      font-weight: 900;
+      color: #7dd3fc;
+      letter-spacing: 0.35px;
+    }
+
+    .launch-showcase-sub {
+      font-size: 10px;
+      font-weight: 800;
+      color: #fde047;
+      margin-top: 1px;
+    }
+
+    .launch-showcase-copy {
+      font-size: 11.4px;
+      font-weight: 600;
+      color: #ffffff;
+      line-height: 1.52;
+      margin-bottom: 9px;
+    }
+
+    .launch-quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .launch-chip-pill {
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(125, 211, 252, 0.65);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 9.8px;
+      font-weight: 800;
+    }
+
+    /* 4 Hub Guide Cards */
+    .how-hub-box {
+      background: linear-gradient(155deg, #19060d 0%, #09090d 65%, #1d0710 100%);
+      color: #ffffff;
+      border: 1.5px solid #9f1239;
+    }
+
+    .how-2col-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      width: 100%;
+    }
+
+    .how-step-tile {
+      position: relative;
+      border-radius: 14px;
+      padding: 11px 10px;
+      cursor: pointer;
+      color: #ffffff;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .how-step-tile:hover {
+      transform: translateY(-2px);
+    }
+
+    .how-step-tile.active-tile {
+      box-shadow: 0 0 0 2px #facc15, 0 10px 20px rgba(0, 0, 0, 0.65) !important;
+    }
+
+    .how-step-tile.s1 {
+      background: linear-gradient(160deg, #1b060d 0%, #08080c 100%);
+      border: 1.5px solid #ff2a5f;
+      animation: pulseBorderA 3s infinite ease-in-out;
+    }
+
+    .how-step-tile.s2 {
+      background: linear-gradient(160deg, #071f1d 0%, #08080c 100%);
+      border: 1.5px solid #00f5d4;
+      animation: pulseBorderB 3.4s infinite ease-in-out;
+    }
+
+    .how-step-tile.s3 {
+      background: linear-gradient(160deg, #1f1505 0%, #08080c 100%);
+      border: 1.5px solid #facc15;
+      animation: pulseBorderC 3.2s infinite ease-in-out;
+    }
+
+    .how-step-tile.s4 {
+      background: linear-gradient(160deg, #1b0722 0%, #08080c 100%);
+      border: 1.5px solid #d946ef;
+      animation: pulseBorderD 3.6s infinite ease-in-out;
+    }
+
+    .how-tile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .how-tile-ico {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      background: rgba(255, 255, 255, 0.12);
+      animation: iconSpinPulse 2.6s ease-in-out infinite;
+    }
+
+    .how-tile-num {
+      font-size: 10px;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fde047;
+    }
+
+    .how-step-tile h4 {
+      font-size: 12px;
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 3px;
+    }
+
+    .how-step-tile p {
+      font-size: 10.3px;
+      color: #f1f5f9;
+      line-height: 1.35;
+    }
+
+    .guide-detail-drawer {
+      display: none;
+      margin-top: 10px;
+      background: #09090d;
+      border: 1.5px solid #facc15;
+      border-radius: 14px;
+      padding: 12px;
+      color: #ffffff;
+      animation: suggestPopIn 0.2s ease both;
+    }
+
+    .guide-detail-drawer.open {
+      display: block;
+    }
+
+    .guide-drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(250, 204, 21, 0.22);
+    }
+
+    .guide-drawer-heading {
+      font-size: 12.5px;
+      font-weight: 900;
+      color: #fde047;
+    }
+
+    .guide-hide-btn {
+      background: #280913;
+      border: 1px solid #f43f5e;
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 10.5px;
+      font-weight: 900;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .guide-hide-btn:hover {
+      background: #be123c;
+      border-color: #facc15;
+    }
+
+    .cat-option-pills {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .cat-opt-btn {
+      background: #1b060d;
+      border: 1px solid #f43f5e;
+      color: #fde047;
+      border-radius: 10px;
+      padding: 9px 8px;
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+
+    .cat-opt-btn:hover,
+    .cat-opt-btn.active-opt {
+      background: linear-gradient(95deg, #e11d48 0%, #9f1239 100%);
+      color: #ffffff;
+      border-color: #facc15;
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.35);
+    }
+
+    /* Inline Games Area Inside Choose Category */
+    .inline-cat-games-box {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1.5px solid rgba(250, 204, 21, 0.35);
+      animation: suggestPopIn 0.2s ease both;
+    }
+
+    .inline-cat-games-box.open {
+      display: block;
+    }
+
+    .inline-cat-games-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+
+    .inline-cat-games-title {
+      font-size: 12.5px;
+      font-weight: 900;
+      color: #bef264;
     }
 
     .page-wrap {
@@ -420,12 +1032,6 @@
       width: 100%;
       margin: 0 auto;
       padding: 12px 14px;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .header-slide-track {
-        animation: none;
-      }
     }
 
     #directoryContainer,
@@ -440,14 +1046,14 @@
 
     /* Hero Card */
     .hero-panel {
-      background: linear-gradient(145deg, #19050b 0%, #09090d 62%, #240710 100%) !important;
-      color: #ffffff !important;
-      border: 1px solid #9f1239 !important;
-      border-left: 5px solid #e11d48 !important;
+      background: linear-gradient(145deg, #19050b 0%, #09090d 62%, #240710 100%);
+      color: #ffffff;
+      border: 1px solid #9f1239;
+      border-left: 5px solid #e11d48;
       border-radius: 16px;
       padding: 15px 14px;
       margin-bottom: 12px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34) !important;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
     }
 
     .hero-tag {
@@ -462,6 +1068,7 @@
       margin-bottom: 7px;
       letter-spacing: 0.5px;
       text-transform: uppercase;
+      animation: softGlowBadge 2.6s ease-in-out infinite;
     }
 
     .hero-panel h2 {
@@ -478,7 +1085,7 @@
 
     .hero-panel p {
       font-size: 12px;
-      color: #f1f5f9 !important;
+      color: #f1f5f9;
       margin-bottom: 11px;
     }
 
@@ -497,11 +1104,6 @@
       font-weight: 800;
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.42);
       cursor: pointer;
-      transition: transform 0.14s ease;
-    }
-
-    .tg-banner-btn:active {
-      transform: scale(0.97);
     }
 
     /* Search & Live Suggestions */
@@ -512,17 +1114,19 @@
 
     .search-box-inp {
       width: 100%;
-      background-color: var(--bg-panel);
-      border: 1.5px solid var(--line);
-      color: var(--ink-main);
+      background-color: #0b080b;
+      border: 1.5px solid #4c1122;
+      color: #ffffff;
       font-weight: 700;
       padding: 10px 48px 10px 14px;
       border-radius: 12px;
       font-size: 13px;
       outline: none;
       box-shadow: var(--tile-shadow);
-      text-shadow: var(--text-sharp);
-      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .search-box-inp::placeholder {
+      color: #cbd5e1;
     }
 
     .search-box-inp:focus {
@@ -535,9 +1139,9 @@
       right: 8px;
       top: 50%;
       transform: translateY(-50%);
-      background-color: var(--bg-tile);
-      border: 1px solid var(--line);
-      color: var(--ink-main);
+      background-color: #19060d;
+      border: 1px solid #9f1239;
+      color: #ffffff;
       padding: 3px 8px;
       border-radius: 7px;
       font-size: 11px;
@@ -546,17 +1150,14 @@
       display: none;
     }
 
-    .search-suggest-panel,
-    html.white-screen .search-suggest-panel,
-    body.white-screen .search-suggest-panel {
-      background: #09090d !important;
-      color: #ffffff !important;
-      border: 1.5px solid #be123c !important;
-      border-left: 4px solid #facc15 !important;
+    .search-suggest-panel {
+      background: #09090d;
+      color: #ffffff;
+      border: 1.5px solid #be123c;
+      border-left: 4px solid #facc15;
       border-radius: 12px;
       padding: 8px 10px;
       margin-bottom: 12px;
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.32) !important;
       animation: suggestPopIn 0.18s ease both;
     }
 
@@ -565,7 +1166,6 @@
       font-weight: 800;
       color: #fde047;
       margin-bottom: 6px;
-      letter-spacing: 0.3px;
     }
 
     .search-suggest-list {
@@ -583,98 +1183,30 @@
       font-size: 11px;
       font-weight: 800;
       cursor: pointer;
-      transition: transform 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
     }
 
-    .search-suggest-item:hover {
-      background: #be123c;
-      border-color: #facc15;
-      transform: translateY(-1px);
-    }
-
-    .search-suggest-item:active {
-      transform: scale(0.94);
-    }
-
-    /* Top Search Box */
-    .box-card.search-top-box,
-    html.white-screen .box-card.search-top-box,
-    body.white-screen .box-card.search-top-box {
-      background: linear-gradient(150deg, #1b060d 0%, #09090d 62%, #240710 100%) !important;
-      color: #ffffff !important;
-      border: 1.5px solid #f43f5e !important;
-      border-left: 5px solid #facc15 !important;
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35) !important;
-    }
-
-    .box-card.search-top-box .box-head,
-    html.white-screen .box-card.search-top-box .box-head,
-    body.white-screen .box-card.search-top-box .box-head {
-      border-bottom-color: rgba(244, 63, 94, 0.35) !important;
-    }
-
-    .box-card.search-top-box .box-title,
-    html.white-screen .box-card.search-top-box .box-title,
-    body.white-screen .box-card.search-top-box .box-title {
-      color: #ffffff !important;
-    }
-
-    /* Section Panels */
-    .box-card {
-      background-color: var(--bg-panel);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 10px;
-      margin-bottom: 12px;
-      box-shadow: var(--card-shadow);
-      width: 100%;
-      min-width: 0;
-      overflow: hidden;
-    }
-
-    html.white-screen .box-card,
-    body.white-screen .box-card {
-      background: #ffffff !important;
-      border-color: #cbd5e1 !important;
+    .box-card.search-top-box {
+      background: linear-gradient(150deg, #1b060d 0%, #09090d 62%, #240710 100%);
+      color: #ffffff;
+      border: 1.5px solid #f43f5e;
+      border-left: 5px solid #facc15;
     }
 
     .box-card.new-yono-box {
-      background: linear-gradient(180deg, #14070c 0%, var(--bg-panel) 100%);
-      border-color: #9f1239;
+      background: linear-gradient(180deg, #14070c 0%, #09090d 100%);
+      border: 1.2px solid #9f1239;
     }
 
-    html.white-screen .box-card.new-yono-box,
-    body.white-screen .box-card.new-yono-box {
-      background: #ffffff !important;
-      border-color: #cbd5e1 !important;
-    }
-
-    /* Highest Bonus Picks Block */
-    .box-card.mega-bonus-box,
-    html.white-screen .box-card.mega-bonus-box,
-    body.white-screen .box-card.mega-bonus-box {
-      background: linear-gradient(145deg, #1a060d 0%, #09090d 58%, #220710 100%) !important;
-      color: #ffffff !important;
-      border: 1.5px solid #facc15 !important;
-      border-left: 5px solid #facc15 !important;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.36) !important;
-    }
-
-    .box-card.mega-bonus-box .box-head,
-    html.white-screen .box-card.mega-bonus-box .box-head,
-    body.white-screen .box-card.mega-bonus-box .box-head {
-      border-bottom-color: rgba(250, 204, 21, 0.32) !important;
-    }
-
-    .box-card.mega-bonus-box .box-title,
-    html.white-screen .box-card.mega-bonus-box .box-title,
-    body.white-screen .box-card.mega-bonus-box .box-title {
-      color: #ffffff !important;
+    .box-card.mega-bonus-box {
+      background: linear-gradient(145deg, #1a060d 0%, #09090d 58%, #220710 100%);
+      color: #ffffff;
+      border: 1.5px solid #facc15;
+      border-left: 5px solid #facc15;
     }
 
     .mega-vip-badge {
       background: linear-gradient(90deg, #facc15, #f59e0b);
-      color: #09090d !important;
+      color: #09090d;
       font-size: 9.5px;
       font-weight: 900;
       padding: 2px 8px;
@@ -682,16 +1214,12 @@
       letter-spacing: 0.4px;
       text-transform: uppercase;
       text-shadow: none;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
-      white-space: nowrap;
     }
 
-    .mega-tile,
-    html.white-screen .mega-tile,
-    body.white-screen .mega-tile {
-      background: linear-gradient(165deg, #17060c 0%, #08080c 100%) !important;
-      color: #ffffff !important;
-      border: 1.5px solid rgba(250, 204, 21, 0.78) !important;
+    .mega-tile {
+      background: linear-gradient(165deg, #17060c 0%, #08080c 100%);
+      color: #ffffff;
+      border: 1.5px solid rgba(250, 204, 21, 0.78);
       clip-path: polygon(10px 0%, calc(100% - 10px) 0%, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0% calc(100% - 10px), 0% 10px);
       padding: 8px 6px;
       min-width: 0;
@@ -700,39 +1228,14 @@
       align-items: center;
       text-align: center;
       cursor: pointer;
-      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.48));
-      transition: transform 0.16s ease, border-color 0.2s ease;
     }
 
-    .mega-tile:hover {
-      transform: translateY(-2px);
-      border-color: #facc15 !important;
-    }
-
-    .mega-tile .app-label,
-    html.white-screen .mega-tile .app-label,
-    body.white-screen .mega-tile .app-label {
-      color: #ffffff !important;
-    }
-
-    .mega-tile .app-offer,
-    html.white-screen .mega-tile .app-offer,
-    body.white-screen .mega-tile .app-offer {
-      color: #fde047 !important;
+    .mega-tile .app-offer {
+      color: #fde047;
       font-weight: 900;
       background: rgba(250, 204, 21, 0.14);
       padding: 1px 6px;
       border-radius: 999px;
-    }
-
-    .mega-tile .app-min-wd,
-    html.white-screen .mega-tile .app-min-wd,
-    body.white-screen .mega-tile .app-min-wd {
-      color: #f1f5f9 !important;
-    }
-
-    .box-card.all-apps-style {
-      border-top: 3px solid var(--crimson-accent);
     }
 
     .box-head {
@@ -741,27 +1244,16 @@
       justify-content: space-between;
       padding-bottom: 8px;
       margin-bottom: 10px;
-      border-bottom: 1px solid var(--line);
+      border-bottom: 1px solid #3b101d;
     }
 
     .box-title {
       font-size: 14.5px;
       font-weight: 900;
-      color: var(--ink-main);
+      color: #ffffff;
       display: flex;
       align-items: center;
       gap: 6px;
-    }
-
-    .num-pill {
-      background-color: #18070d;
-      color: #fda4af;
-      border: 1px solid #be123c;
-      font-size: 11px;
-      font-weight: 900;
-      padding: 1px 8px;
-      border-radius: 999px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
     }
 
     .sub-band-label {
@@ -773,11 +1265,6 @@
       margin: 10px 0 6px;
       padding-left: 6px;
       border-left: 3px solid #e11d48;
-    }
-
-    html.white-screen .sub-band-label,
-    body.white-screen .sub-band-label {
-      color: #9f1239 !important;
     }
 
     .row-of-2 {
@@ -811,13 +1298,11 @@
       width: 100%;
     }
 
-    .new-game-card,
-    html.white-screen .new-game-card,
-    body.white-screen .new-game-card {
+    .new-game-card {
       position: relative;
-      background: linear-gradient(160deg, #1a060d 0%, #09090d 100%) !important;
-      color: #ffffff !important;
-      border: 1px solid #9f1239 !important;
+      background: linear-gradient(160deg, #1a060d 0%, #09090d 100%);
+      color: #ffffff;
+      border: 1px solid #9f1239;
       clip-path: polygon(12px 0%, calc(100% - 12px) 0%, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0% calc(100% - 12px), 0% 12px);
       padding: 9px 8px 10px;
       min-width: 0;
@@ -827,12 +1312,15 @@
       gap: 6px;
       cursor: pointer;
       filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.38));
-      transition: transform 0.16s ease, border-color 0.2s ease, filter 0.2s ease;
+      transition: transform 0.18s ease, border-color 0.2s ease;
     }
 
-    .row-of-3 .new-game-card,
-    html.white-screen .row-of-3 .new-game-card,
-    body.white-screen .row-of-3 .new-game-card {
+    .new-game-card:hover {
+      transform: translateY(-2.5px);
+      border-color: #f43f5e;
+    }
+
+    .row-of-3 .new-game-card {
       padding: 8px 5px 9px;
       gap: 4px;
       clip-path: polygon(10px 0%, calc(100% - 10px) 0%, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0% calc(100% - 10px), 0% 10px);
@@ -845,40 +1333,13 @@
       gap: 4px;
     }
 
-    .row-of-3 .new-card-meta {
-      width: 100%;
-      text-align: center;
-    }
+    .row-of-3 .new-card-title { font-size: 10px; text-align: center; }
+    .row-of-3 .new-card-bonus { font-size: 8.3px; text-align: center; }
+    .row-of-3 .new-card-wd { font-size: 7.8px; text-align: center; }
+    .row-of-3 .new-card-desc { font-size: 8.3px; text-align: center; -webkit-line-clamp: 2; }
+    .row-of-3 .btn-dl-compact { font-size: 9px; padding: 5px 4px; }
 
-    .row-of-3 .new-card-title {
-      font-size: 10px;
-      text-align: center;
-    }
-
-    .row-of-3 .new-card-bonus {
-      font-size: 8.3px;
-      text-align: center;
-    }
-
-    .row-of-3 .new-card-wd {
-      font-size: 7.8px;
-      text-align: center;
-    }
-
-    .row-of-3 .new-card-desc {
-      font-size: 8.3px;
-      text-align: center;
-      -webkit-line-clamp: 2;
-    }
-
-    .row-of-3 .btn-dl-compact {
-      font-size: 9px;
-      padding: 5px 4px;
-    }
-
-    .row-of-4 .new-game-card,
-    html.white-screen .row-of-4 .new-game-card,
-    body.white-screen .row-of-4 .new-game-card {
+    .row-of-4 .new-game-card {
       padding: 7px 3px 8px;
       gap: 3px;
       clip-path: polygon(8px 0%, calc(100% - 8px) 0%, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0% calc(100% - 8px), 0% 8px);
@@ -891,172 +1352,40 @@
       gap: 3px;
     }
 
-    .row-of-4 .new-card-meta {
-      width: 100%;
-      text-align: center;
-    }
+    .row-of-4 .new-card-title { font-size: 9.2px; text-align: center; }
+    .row-of-4 .new-card-bonus { font-size: 8px; text-align: center; }
+    .row-of-4 .new-card-wd { font-size: 7.2px; text-align: center; }
+    .row-of-4 .new-card-desc { display: none; }
+    .row-of-4 .btn-dl-compact { font-size: 8.2px; padding: 4px 2px; }
 
-    .row-of-4 .new-card-title {
-      font-size: 9.2px;
-      line-height: 1.18;
-      white-space: normal;
-      display: -webkit-box;
-      -webkit-line-clamp: 1;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      text-align: center;
-    }
+    .new-game-card .new-card-bonus { color: #bef264; font-weight: 900; }
 
-    .row-of-4 .new-card-bonus {
-      font-size: 8px;
-      line-height: 1.18;
-      white-space: normal;
-      text-align: center;
-      margin-top: 1px;
-    }
+    .new-card-top { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .new-card-meta { min-width: 0; flex: 1; }
+    .new-card-title { font-size: 11px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .new-card-bonus { font-size: 8.8px; font-weight: 900; color: var(--lime); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .new-card-wd { font-size: 8.2px; font-weight: 800; color: var(--ink-sub); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .new-card-desc { font-size: 9px; font-weight: 600; color: var(--ink-sub); line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
-    .row-of-4 .new-card-wd {
-      font-size: 7.2px;
-      text-align: center;
-    }
+    .btn-dl-compact { width: 100%; font-size: 10px; padding: 6px 6px; border-radius: 999px; text-align: center; }
 
-    .row-of-4 .new-card-desc {
-      display: none;
-    }
-
-    .row-of-4 .btn-dl-compact {
-      font-size: 8.2px;
-      padding: 4px 2px;
-      margin-top: 2px;
-    }
-
-    .new-game-card .new-card-title,
-    html.white-screen .new-game-card .new-card-title,
-    body.white-screen .new-game-card .new-card-title {
-      color: #ffffff !important;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.98) !important;
-    }
-
-    .new-game-card .new-card-desc,
-    .new-game-card .new-card-wd,
-    html.white-screen .new-game-card .new-card-desc,
-    html.white-screen .new-game-card .new-card-wd,
-    body.white-screen .new-game-card .new-card-desc,
-    body.white-screen .new-game-card .new-card-wd {
-      color: #f8fafc !important;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.98) !important;
-    }
-
-    .new-game-card .new-card-bonus,
-    html.white-screen .new-game-card .new-card-bonus,
-    body.white-screen .new-game-card .new-card-bonus {
-      color: #bef264 !important;
-      font-weight: 900 !important;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.98) !important;
-    }
-
-    .new-game-card:hover {
-      transform: translateY(-2px);
-      border-color: #f43f5e !important;
-      filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.52));
-    }
-
-    .new-card-top {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      min-width: 0;
-    }
-
-    .new-card-meta {
-      min-width: 0;
-      flex: 1;
-    }
-
-    .new-card-title {
-      font-size: 11px;
-      font-weight: 900;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .new-card-bonus {
-      font-size: 8.8px;
-      font-weight: 900;
-      color: var(--lime);
-      margin-top: 1px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .new-card-wd {
-      font-size: 8.2px;
-      font-weight: 800;
-      color: var(--ink-sub);
-      margin-top: 1px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .new-card-desc {
-      font-size: 9px;
-      font-weight: 600;
-      color: var(--ink-sub);
-      line-height: 1.3;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .btn-dl-compact {
-      width: 100%;
-      font-size: 10px;
-      padding: 6px 6px;
-      border-radius: 999px;
-      text-align: center;
-    }
-
-    /* App Thumbnails */
     .app-thumb {
       width: 44px;
       height: 44px;
       clip-path: polygon(18% 0%, 82% 0%, 100% 18%, 100% 82%, 82% 100%, 18% 100%, 0% 82%, 0% 18%);
       background: linear-gradient(145deg, #f43f5e 0%, #be123c 48%, #09090d 100%);
       padding: 2px;
-      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.52));
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
       margin-bottom: 4px;
       flex-shrink: 0;
-      position: relative;
-      transition: transform 0.16s ease;
     }
 
-    .new-game-card:hover .app-thumb {
-      transform: scale(1.04);
-    }
-
-    .new-game-card .app-thumb {
-      width: 40px;
-      height: 40px;
-      margin-bottom: 0;
-    }
-
-    .row-of-3 .new-game-card .app-thumb {
-      width: 38px;
-      height: 38px;
-    }
-
-    .row-of-4 .new-game-card .app-thumb {
-      width: 36px;
-      height: 36px;
-    }
+    .new-game-card .app-thumb { width: 40px; height: 40px; margin-bottom: 0; }
+    .row-of-3 .new-game-card .app-thumb { width: 38px; height: 38px; }
+    .row-of-4 .new-game-card .app-thumb { width: 36px; height: 36px; }
 
     .app-thumb-inner {
       width: 100%;
@@ -1067,15 +1396,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      position: relative;
     }
 
-    .app-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .app-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .badge-glyph {
       width: 100%;
@@ -1085,65 +1408,31 @@
       justify-content: center;
       font-size: 11px;
       font-weight: 900;
-      letter-spacing: 0.4px;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
     }
 
-    .app-label {
-      font-size: 9.8px;
-      font-weight: 900;
-      width: 100%;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      margin-bottom: 2px;
-    }
-
-    .app-offer {
-      font-size: 8.2px;
-      font-weight: 900;
-      color: var(--lime);
-      line-height: 1.2;
-      margin-bottom: 2px;
-    }
-
-    .app-min-wd {
-      font-size: 7.8px;
-      font-weight: 800;
-      color: var(--ink-sub);
-      line-height: 1.2;
-      margin-bottom: 5px;
-    }
-
-    .btn-dl-mini {
-      width: 100%;
-      font-size: 9px;
-      padding: 5px 2px;
-      border-radius: 999px;
-      text-align: center;
-    }
+    .app-label { font-size: 9.8px; font-weight: 900; width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 2px; }
+    .app-offer { font-size: 8.2px; font-weight: 900; color: var(--lime); line-height: 1.2; margin-bottom: 2px; }
+    .app-min-wd { font-size: 7.8px; font-weight: 800; color: var(--ink-sub); line-height: 1.2; margin-bottom: 5px; }
+    .btn-dl-mini { width: 100%; font-size: 9px; padding: 5px 2px; border-radius: 999px; text-align: center; }
 
     .mid-note-card {
-      background: linear-gradient(95deg, #18050b 0%, #09090d 100%) !important;
-      color: #ffffff !important;
-      border: 1px solid #881337 !important;
-      border-left: 4px solid #e11d48 !important;
+      background: linear-gradient(95deg, #18050b 0%, #09090d 100%);
+      color: #ffffff;
+      border: 1px solid #881337;
+      border-left: 4px solid #e11d48;
       border-radius: 13px;
       padding: 11px 12px;
       margin-bottom: 12px;
       font-size: 11px;
       font-weight: 600;
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28) !important;
     }
 
-    .mid-note-card strong {
-      color: #fde047 !important;
-      font-weight: 900;
-    }
+    .mid-note-card strong { color: #fde047; font-weight: 900; }
 
     /* Telegram Hub View */
     .tg-hub-card {
-      background: linear-gradient(155deg, #210710 0%, var(--bg-panel) 60%, #10060a 100%);
+      background: linear-gradient(155deg, #210710 0%, #09090d 60%, #10060a 100%);
+      color: #ffffff;
       border: 1.5px solid #be123c;
       border-left: 5px solid #e11d48;
       border-radius: 18px;
@@ -1152,58 +1441,21 @@
       box-shadow: var(--card-shadow);
     }
 
-    html.white-screen .tg-hub-card,
-    body.white-screen .tg-hub-card {
-      background: linear-gradient(160deg, #fff1f2 0%, #ffffff 65%) !important;
-      border-color: #be123c !important;
-    }
+    .tg-hub-head h2 { font-size: 19px; font-weight: 900; margin-bottom: 4px; color: #ffffff; }
+    .tg-hub-head p { font-size: 12px; color: #f1f5f9; margin-bottom: 12px; }
 
-    .tg-hub-head h2 {
-      font-size: 19px;
-      font-weight: 900;
-      margin-bottom: 4px;
-    }
+    .tg-perks-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
 
-    .tg-hub-head p {
-      font-size: 12px;
-      color: var(--ink-sub);
-      margin-bottom: 12px;
-    }
-
-    .tg-perks-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .tg-perk-box,
-    html.white-screen .tg-perk-box,
-    body.white-screen .tg-perk-box {
-      background: linear-gradient(160deg, #1a060d 0%, #09090d 100%) !important;
-      color: #ffffff !important;
-      border: 1px solid #9f1239 !important;
+    .tg-perk-box {
+      background: linear-gradient(160deg, #1a060d 0%, #09090d 100%);
+      color: #ffffff;
+      border: 1px solid #9f1239;
       clip-path: polygon(10px 0%, calc(100% - 10px) 0%, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0% calc(100% - 10px), 0% 10px);
       padding: 10px;
-      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
     }
 
-    .tg-perk-title,
-    html.white-screen .tg-perk-title,
-    body.white-screen .tg-perk-title {
-      font-size: 12px;
-      font-weight: 900;
-      color: #fde047 !important;
-      margin-bottom: 3px;
-    }
-
-    .tg-perk-desc,
-    html.white-screen .tg-perk-desc,
-    body.white-screen .tg-perk-desc {
-      font-size: 10.8px;
-      color: #f8fafc !important;
-      line-height: 1.38;
-    }
+    .tg-perk-title { font-size: 12px; font-weight: 900; color: #fde047; margin-bottom: 3px; }
+    .tg-perk-desc { font-size: 10.8px; color: #f8fafc; line-height: 1.38; }
 
     .tg-join-cta {
       display: flex;
@@ -1217,75 +1469,37 @@
       color: #ffffff;
       font-size: 13px;
       font-weight: 900;
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
       margin-bottom: 10px;
     }
 
     .free-play-banner {
-      background: rgba(127, 29, 29, 0.28);
+      background: linear-gradient(95deg, #2b100c 0%, #5c1119 52%, #2b100c 100%);
       border: 1.5px solid #f43f5e;
       border-radius: 13px;
       padding: 11px 12px;
-      box-shadow: var(--tile-shadow);
+      color: #ffffff;
     }
 
-    html.white-screen .free-play-banner,
-    body.white-screen .free-play-banner {
-      background: linear-gradient(95deg, #2b100c 0%, #5c1119 52%, #2b100c 100%) !important;
-      border-color: #7f1d1d !important;
-      color: #ffffff !important;
-    }
-
-    .free-play-banner strong {
-      display: block;
-      font-size: 12px;
-      font-weight: 900;
-      color: #fda4af;
-      margin-bottom: 3px;
-    }
-
-    html.white-screen .free-play-banner strong,
-    body.white-screen .free-play-banner strong {
-      color: #fde047 !important;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95) !important;
-    }
-
-    .free-play-banner span {
-      font-size: 11px;
-      color: var(--ink-sub);
-      line-height: 1.42;
-      display: block;
-    }
-
-    html.white-screen .free-play-banner span,
-    body.white-screen .free-play-banner span {
-      color: #ffffff !important;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95) !important;
-    }
+    .free-play-banner strong { display: block; font-size: 12px; font-weight: 900; color: #fde047; margin-bottom: 3px; }
+    .free-play-banner span { font-size: 11px; color: #ffffff; line-height: 1.42; display: block; }
 
     /* Game Detail View */
-    .detail-back-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
+    .detail-back-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
 
     .btn-back-dir {
-      background-color: var(--bg-panel);
-      border: 1px solid var(--line);
-      color: var(--ink-main);
+      background-color: #0b080b;
+      border: 1.2px solid #9f1239;
+      color: #ffffff;
       font-size: 11.5px;
       font-weight: 800;
       padding: 7px 12px;
       border-radius: 10px;
       cursor: pointer;
-      box-shadow: var(--tile-shadow);
     }
 
     .detail-hero-card {
-      background: linear-gradient(155deg, #210710 0%, var(--bg-panel) 58%, #12060b 100%);
+      background: linear-gradient(155deg, #210710 0%, #09090d 58%, #12060b 100%);
+      color: #ffffff;
       border: 1.5px solid #be123c;
       border-left: 5px solid #e11d48;
       border-radius: 18px;
@@ -1294,253 +1508,133 @@
       box-shadow: var(--card-shadow);
     }
 
-    html.white-screen .detail-hero-card,
-    body.white-screen .detail-hero-card {
-      background: linear-gradient(160deg, #fff1f2 0%, #ffffff 65%) !important;
-      border-color: #be123c !important;
+    .detail-upper-zone {
+      background: linear-gradient(135deg, #07261a 0%, #24120b 100%);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      border-radius: 14px;
+      padding: 10px;
+      margin-bottom: 11px;
+      color: #ffffff;
     }
 
-    .detail-app-head {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .detail-app-head .app-thumb {
-      width: 68px;
-      height: 68px;
-      margin-bottom: 0;
-    }
-
+    .detail-app-head { display: flex; align-items: center; gap: 12px; }
+    .detail-app-head .app-thumb { width: 68px; height: 68px; margin-bottom: 0; }
     .detail-title-wrap h2 {
       font-size: 19.5px;
       font-weight: 900;
       letter-spacing: 0.3px;
+      color: #ffffff;
     }
 
-    .detail-sub-pill,
-    html.white-screen .detail-sub-pill,
-    body.white-screen .detail-sub-pill {
+    .detail-sub-pill {
       display: inline-block;
       margin-top: 4px;
-      background: #09090d !important;
-      color: #bef264 !important;
-      border: 1px solid #9f1239 !important;
+      background: #09090d;
+      color: #bef264;
+      border: 1px solid #9f1239;
       font-size: 10px;
       font-weight: 900;
       padding: 2px 9px;
       border-radius: 999px;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
     }
 
-    .detail-stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 13px;
-    }
+    .detail-stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 13px; }
 
-    .detail-stat-box,
-    html.white-screen .detail-stat-box,
-    body.white-screen .detail-stat-box {
-      background: linear-gradient(160deg, #1a060d 0%, #09090d 100%) !important;
-      color: #ffffff !important;
-      border: 1px solid #9f1239 !important;
+    .detail-stat-box {
+      background: #09090d;
+      color: #ffffff;
+      border: 1.5px solid #facc15;
       clip-path: polygon(10px 0%, calc(100% - 10px) 0%, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0% calc(100% - 10px), 0% 10px);
       padding: 10px 6px;
       text-align: center;
-      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.38));
+      animation: yellowLightGlow 2.4s ease-in-out infinite;
     }
 
-    .detail-stat-val,
-    html.white-screen .detail-stat-val,
-    body.white-screen .detail-stat-val {
-      font-size: 12.5px;
-      font-weight: 900;
-      color: #bef264 !important;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95) !important;
-    }
+    .detail-stat-val { font-size: 12.5px; font-weight: 900; color: #bef264; }
+    .detail-stat-lbl { font-size: 9.2px; font-weight: 800; color: #f8fafc; margin-top: 2px; }
 
-    .detail-stat-lbl,
-    html.white-screen .detail-stat-lbl,
-    body.white-screen .detail-stat-lbl {
-      font-size: 9.2px;
-      font-weight: 800;
-      color: #f8fafc !important;
-      margin-top: 2px;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95) !important;
-    }
-
-    .detail-dl-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      font-size: 13px;
-      padding: 11px 14px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
+    .detail-dl-btn { display: flex; align-items: center; justify-content: center; width: 100%; font-size: 13px; padding: 11px 14px; border-radius: 999px; margin-bottom: 8px; }
 
     .detail-tg-btn {
       display: flex;
       align-items: center;
       justify-content: center;
       width: 100%;
-      background: linear-gradient(95deg, #2b100c 0%, #5c1119 52%, #2b100c 100%);
-      border: 1px solid #7f1d1d;
-      color: #ffffff;
+      background: #14080c;
+      border: 1px solid rgba(250, 204, 21, 0.52);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+      color: #fde047;
       font-size: 12px;
       font-weight: 800;
       padding: 9px 14px;
       border-radius: 999px;
-      box-shadow: var(--tile-shadow);
       cursor: pointer;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .detail-tg-btn:hover {
+      background: #1d0a11;
+      border-color: #facc15;
     }
 
     .detail-info-card {
-      background-color: var(--bg-panel);
-      border: 1px solid var(--line);
-      border-left: 4px solid #be123c;
+      background: #09090d;
+      border: 1px solid #4c1122;
+      border-left: 5px solid #facc15;
       border-radius: 16px;
       padding: 13px 14px;
       margin-bottom: 12px;
-      box-shadow: var(--card-shadow);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
     }
 
-    html.white-screen .detail-info-card,
-    body.white-screen .detail-info-card {
-      background: linear-gradient(95deg, #2b100c 0%, #5c1119 52%, #2b100c 100%) !important;
-      border: 1.5px solid #7f1d1d !important;
-      border-left: 5px solid #facc15 !important;
-      color: #ffffff !important;
-    }
-
-    .detail-info-card h3 {
-      font-size: 14px;
-      font-weight: 900;
-      margin-bottom: 6px;
-    }
-
-    html.white-screen .detail-info-card h3,
-    body.white-screen .detail-info-card h3 {
-      color: #fde047 !important;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95) !important;
-    }
-
-    .detail-info-card p {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--ink-sub);
-      line-height: 1.52;
-      white-space: pre-line;
-    }
-
-    html.white-screen .detail-info-card p,
-    body.white-screen .detail-info-card p {
-      color: #ffffff !important;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95) !important;
-    }
+    .detail-info-card h3 { font-size: 14px; font-weight: 900; margin-bottom: 6px; color: #fde047; }
+    .detail-info-card p { font-size: 12.2px; font-weight: 600; color: #ffffff; line-height: 1.56; white-space: pre-line; }
 
     .detail-warn-card {
-      background-color: rgba(127, 29, 29, 0.25);
-      border: 1px solid rgba(248, 113, 113, 0.45);
+      background: #09090d;
+      border: 1px solid #4c1122;
+      border-left: 5px solid #facc15;
       border-radius: 14px;
       padding: 12px 13px;
       margin-bottom: 12px;
-      box-shadow: var(--tile-shadow);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
     }
 
-    html.white-screen .detail-warn-card,
-    body.white-screen .detail-warn-card {
-      background: linear-gradient(95deg, #2b100c 0%, #5c1119 52%, #2b100c 100%) !important;
-      border: 1.5px solid #7f1d1d !important;
-      border-left: 5px solid #facc15 !important;
-      color: #ffffff !important;
-    }
-
-    .detail-warn-card h4 {
-      font-size: 12px;
-      font-weight: 900;
-      color: #f87171;
-      margin-bottom: 4px;
-    }
-
-    html.white-screen .detail-warn-card h4,
-    body.white-screen .detail-warn-card h4 {
-      color: #fde047 !important;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95) !important;
-    }
-
-    .detail-warn-card p {
-      font-size: 11px;
-      color: var(--ink-sub);
-      line-height: 1.45;
-    }
-
-    html.white-screen .detail-warn-card p,
-    body.white-screen .detail-warn-card p {
-      color: #ffffff !important;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95) !important;
-    }
+    .detail-warn-card h4 { font-size: 12px; font-weight: 900; color: #fde047; margin-bottom: 4px; }
+    .detail-warn-card p { font-size: 11.4px; font-weight: 600; color: #f8fafc; line-height: 1.48; }
 
     /* Footer */
     .site-foot {
-      background-color: var(--bg-panel);
-      border: 1px solid var(--line);
-      border-top: 3px solid var(--crimson-accent);
+      background: linear-gradient(160deg, #14070c 0%, #09090d 100%);
+      color: #ffffff;
+      border: 1.2px solid #4c1122;
+      border-top: 3px solid #e11d48;
       border-radius: 16px;
       padding: 14px;
       box-shadow: var(--card-shadow);
     }
 
-    html.white-screen .site-foot,
-    body.white-screen .site-foot {
-      background: #ffffff !important;
-      border-color: #cbd5e1 !important;
-      border-top-color: #be123c !important;
-    }
-
-    .foot-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 8px;
-    }
-
-    .foot-brand strong {
-      font-size: 14px;
-      font-weight: 900;
-      display: block;
-    }
-
-    .foot-brand span {
-      font-size: 10.5px;
-      font-weight: 800;
-      color: var(--crimson-accent);
-    }
-
-    .foot-summary {
-      font-size: 11.5px;
-      color: var(--ink-sub);
-      margin-bottom: 10px;
-    }
+    .foot-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .foot-brand strong { font-size: 14px; font-weight: 900; display: block; color: #ffffff; }
+    .foot-brand span { font-size: 10.5px; font-weight: 800; color: #fda4af; }
+    .foot-summary { font-size: 11.5px; color: #f1f5f9; margin-bottom: 10px; }
 
     .foot-links {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
       padding: 10px 0;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
+      border-top: 1px solid #3b101d;
+      border-bottom: 1px solid #3b101d;
       margin-bottom: 10px;
     }
 
     .foot-links a {
-      background: #09090d;
+      background: linear-gradient(95deg, #2b100c 0%, #5c1119 52%, #2b100c 100%);
       color: #ffffff;
-      border: 1.2px solid #be123c;
+      border: 1.2px solid #9f1239;
       border-radius: 10px;
       padding: 7px 11px;
       font-size: 12px;
@@ -1548,59 +1642,25 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      transition: transform 0.14s ease, border-color 0.14s ease;
-    }
-
-    html.white-screen .foot-links a,
-    body.white-screen .foot-links a {
-      background: linear-gradient(95deg, #2b100c 0%, #5c1119 52%, #2b100c 100%) !important;
-      color: #ffffff !important;
-      border: 1.2px solid #7f1d1d !important;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95) !important;
-    }
-
-    .foot-links a:hover {
-      border-color: #facc15 !important;
-      color: #fde047 !important;
-    }
-
-    .foot-links a:active {
-      transform: scale(0.96);
     }
 
     .foot-warning-box {
-      background-color: var(--bg-tile);
-      border: 1px solid var(--line);
-      border-left: 3px solid var(--crimson-accent);
+      background: #09090d;
+      border: 1px solid #4c1122;
+      border-left: 4px solid #facc15;
       border-radius: 11px;
       padding: 9px 10px;
       font-size: 10.5px;
-      color: var(--ink-sub);
+      color: #ffffff;
       margin-bottom: 8px;
       line-height: 1.44;
     }
 
-    html.white-screen .foot-warning-box,
-    body.white-screen .foot-warning-box {
-      background: linear-gradient(95deg, #2b100c 0%, #5c1119 52%, #2b100c 100%) !important;
-      border: 1.2px solid #7f1d1d !important;
-      border-left: 4px solid #facc15 !important;
-      color: #ffffff !important;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95) !important;
-    }
+    .foot-warning-box strong { color: #fde047; }
 
-    html.white-screen .foot-warning-box strong,
-    body.white-screen .foot-warning-box strong {
-      color: #fde047 !important;
-    }
+    .copyright-box { font-size: 10.5px; color: #cbd5e1; line-height: 1.48; }
 
-    .copyright-box {
-      font-size: 10.5px;
-      color: var(--ink-dim);
-      line-height: 1.48;
-    }
-
-    /* Clean Floating Promo CTA: Chocolate + Dark Red Mix, Rotating Neon Border, Telegram Main Link */
+    /* Sticky Promo */
     .sticky-promo-wrap {
       position: fixed;
       bottom: 68px;
@@ -1621,11 +1681,6 @@
       overflow: hidden;
       background: #2b100c;
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65);
-      transition: transform 0.14s ease;
-    }
-
-    .sticky-promo-ring:active {
-      transform: scale(0.96);
     }
 
     .sticky-promo-ring::before {
@@ -1663,101 +1718,130 @@
       letter-spacing: 0.45px;
       padding: 10px 15px;
       border-radius: 999px;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
       cursor: pointer;
     }
 
-    /* 4-Item Bottom Dock */
+    /* Bottom Dock */
     .nav-dock {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
       height: 60px;
-      background: linear-gradient(90deg, #070709 0%, #16060b 50%, #070709 100%) !important;
-      border-top: 2px solid #be123c !important;
+      background: linear-gradient(90deg, #070709 0%, #16060b 50%, #070709 100%);
+      border-top: 2px solid #be123c;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       align-items: center;
       gap: 5px;
       padding: 4px 8px;
       z-index: 100;
-      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.45) !important;
     }
 
     .dock-item {
-      background: #09090d !important;
-      border: 1px solid #2a0d16 !important;
+      background: #09090d;
+      border: 1px solid #2a0d16;
       border-radius: 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 2px;
-      color: #cbd5e1 !important;
+      color: #cbd5e1;
       font-size: 10px;
       font-weight: 800;
       cursor: pointer;
       padding: 4px 2px;
-      transition: all 0.16s ease;
-    }
-
-    .dock-item:active {
-      transform: scale(0.93);
     }
 
     .dock-item.active {
-      color: #ffffff !important;
-      background: linear-gradient(135deg, #9f1239, #e11d48) !important;
-      border-color: #fda4af !important;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+      color: #ffffff;
+      background: linear-gradient(135deg, #9f1239, #e11d48);
+      border-color: #fda4af;
     }
 
-    .dock-ico {
-      width: 20px;
-      height: 20px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
+    .dock-ico { width: 20px; height: 20px; display: inline-flex; align-items: center; justify-content: center; }
+    .dock-ico svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
-    .dock-ico svg {
-      width: 17px;
-      height: 17px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 2.2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .no-results {
-      text-align: center;
-      padding: 18px;
-      font-size: 12.5px;
-      color: #e2e8f0;
-    }
+    .no-results { text-align: center; padding: 18px; font-size: 12.5px; color: #e2e8f0; }
   </style>
 </head>
 <body class="white-screen bright-theme">
 
-  <!-- Header -->
-  <header class="top-bar">
-    <div class="header-slide-layer" aria-hidden="true">
-      <div class="header-slide-track" id="headerSlideTrack"></div>
+  <!-- Drawer Menu -->
+  <div class="dash-backdrop" id="dashBackdrop"></div>
+  <aside class="dash-drawer" id="dashDrawer" aria-label="Navigation Menu">
+    <div class="dash-head">
+      <span class="dash-title">Earnoy Menu</span>
+      <button type="button" class="dash-close" id="closeDashBtn">✕</button>
     </div>
-    <div class="header-scrim-layer" aria-hidden="true"></div>
 
-    <a href="#top" class="brand-link" id="topBrandBtn">
-      <div class="brand-frame">
-        <img id="headerLogo" src="all-yono.jpg" alt="ALL YONO GAMES App" />
-        <span class="brand-code" id="headerLogoFallback" style="display:none;">Yono</span>
-      </div>
-      <div class="brand-meta">
-        <h1 id="topBrandHeading">ALL YONO GAMES</h1>
-        <span>By Earnoy • Earn &amp; Grow</span>
-      </div>
+    <button type="button" class="dash-nav-btn" id="drawerHomeBtn">
+      <span>Home</span>
+      <span class="dash-arrow">&rsaquo;</span>
+    </button>
+
+    <button type="button" class="dash-nav-btn" id="drawerAllYonoBtn">
+      <span>All Yono Games</span>
+      <span class="dash-arrow">&rsaquo;</span>
+    </button>
+
+    <button type="button" class="dash-nav-btn" id="drawerNewYonoBtn">
+      <span>New Yono Games</span>
+      <span class="dash-arrow">&rsaquo;</span>
+    </button>
+
+    <button type="button" class="dash-nav-btn" id="drawerAllDiwaBtn">
+      <span>All Diwa</span>
+      <span class="dash-arrow">&rsaquo;</span>
+    </button>
+
+    <button type="button" class="dash-nav-btn" id="drawerDirectDownloadBtn">
+      <span>All Game Direct Download</span>
+      <span class="dash-arrow">&rsaquo;</span>
+    </button>
+
+    <a href="https://t.me/earnoysupport" target="_blank" rel="noopener noreferrer" class="dash-nav-link" id="drawerContactLink">
+      <span>Contact Us</span>
+      <span class="dash-arrow">&rsaquo;</span>
     </a>
+
+    <button type="button" class="dash-nav-btn" id="drawerAboutToggleBtn">
+      <span>About Us</span>
+      <span class="dash-arrow" id="aboutArrow">&#9662;</span>
+    </button>
+
+    <div class="about-drawer-panel" id="aboutDrawerPanel">
+      <h4>Vip Level Hub Overview — All Yono, New Yono &amp; Diwa</h4>
+      <p><strong>All Yono Games:</strong> Complete curated collection of Yono, Rummy, Jaiho, Spin, Slots, Arcade &amp; mobile apps with quick directory navigation.</p>
+      <p><strong>New Yono Games &amp; New Launches:</strong> Freshly added titles and launches highlighted with sign-up bonus ranges and quick info cards.</p>
+      <p><strong>All Diwa Games:</strong> Dedicated Diwa series featuring Jili Games, Slot Games, Rummy, and Casino style lobby options.</p>
+      <p><strong>Bonus &amp; Withdrawal Info:</strong> Bonus ranges vary by app and event; minimum withdrawal is generally ₹100 subject to each app's rules. Android supported (not for iPhone).</p>
+      <p class="about-drawer-warn">Warning: Don't Deposit Any Game, Just Play Free And Enjoy. 18+ Only.</p>
+    </div>
+  </aside>
+
+  <!-- Static Header -->
+  <header class="top-bar">
+    <div class="header-left-group">
+      <button type="button" class="three-line-btn" id="openDashBtn" aria-label="Open Menu" title="Open Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <a href="#top" class="brand-link" id="topBrandBtn">
+        <div class="brand-frame">
+          <img id="headerLogo" src="all-yono.jpg" alt="All Yono Games App" />
+          <span class="brand-code" id="headerLogoFallback" style="display:none;">Yono</span>
+        </div>
+        <div class="brand-meta">
+          <h1 id="topBrandHeading">All Yono Games</h1>
+          <span>By Earnoy • Earn &amp; Grow</span>
+        </div>
+      </a>
+    </div>
+
     <div class="top-right">
       <button type="button" class="theme-switch" id="themeSwitch" aria-label="Toggle Light / Dark Screen" title="Toggle Light / Dark Screen">
         <span id="themeIconWrap">
@@ -1770,130 +1854,249 @@
 
   <main class="page-wrap" id="top">
 
-    <!-- Directory Views -->
     <div id="directoryContainer">
 
       <!-- Hero Card -->
-      <section class="hero-panel fade-card">
-        <div class="hero-tag" id="heroTag">Verified 2026 List • Series Wise Hub</div>
-        <h2 id="heroHeading">ALL YONO GAMES</h2>
-        <p id="heroDesc">Series-Wise Rummy, Yono &amp; Jaiho Apps With Highest Bonus Picks (₹50-999+) Right Below New Games And Direct All Apps Downloads.</p>
+      <section class="hero-panel fade-card" id="heroMainCard">
+        <div class="hero-tag" id="heroTag">Verified 2026 List • Android Hub</div>
+        <h2 id="heroHeading">All Yono Games</h2>
+        <p id="heroDesc">Explore All Yono Apps &amp; New Launches, Highest Bonus Picks, Rummy, Jaiho, Spin, Slots, Arcade &amp; All Diwa Games With Clear Bonus, Withdrawal &amp; Android Info.</p>
         <button type="button" class="tg-banner-btn" id="openTgHubBanner">
           Explore Telegram • Free Promo Code &amp; Offers
         </button>
       </section>
 
-      <!-- Search Input -->
-      <div class="search-bar" id="searchSection">
-        <input type="text" id="searchInp" class="search-box-inp" placeholder="Search &#128269;" autocomplete="off" />
-        <button type="button" class="search-clear-btn" id="clearInpBtn">Clear</button>
-      </div>
-
-      <!-- Live App Name Suggestions Strip -->
-      <div class="search-suggest-panel" id="searchSuggestBox" style="display:none;">
-        <div class="search-suggest-title" id="searchSuggestTitle">Suggested Apps (Tap To Jump Directly):</div>
-        <div class="search-suggest-list" id="searchSuggestList"></div>
-      </div>
-
-      <!-- Top Search Results Block (Shows right at the top when searching) -->
-      <section class="box-card search-top-box fade-card" id="searchTopBox" style="display:none;">
-        <div class="box-head">
-          <div class="box-title">Search Results <span class="num-pill" id="searchTopCount">0</span></div>
+      <!-- All Yono Apps / New Launches Switcher -->
+      <section class="switcher-bar-card fade-card" id="appModeSwitcherCard">
+        <div class="switcher-pill-row">
+          <button type="button" class="switch-tab-btn active" id="btnSwitchAllYonoApps">
+            <span>All Yono Apps</span>
+          </button>
+          <button type="button" class="switch-tab-btn" id="btnSwitchNewLaunches">
+            <span>New Launches</span>
+          </button>
         </div>
-        <div class="row-of-3" id="searchTopGrid"></div>
       </section>
 
-      <!-- HOME VIEW -->
-      <div id="viewHome">
-        <!-- 1. 4 New Games -->
-        <section class="box-card new-yono-box fade-card" id="homeNewBox">
-          <div class="box-head">
-            <div class="box-title">New Yono Games <span class="num-pill" id="homeNewCount">4</span></div>
-          </div>
-          <div class="row-of-2" id="homeNewRow2"></div>
-        </section>
-
-        <!-- 2. Highest Bonus Picks (3 Per Line) -->
-        <section class="box-card mega-bonus-box fade-card" id="homeMegaBox">
-          <div class="box-head">
-            <div class="box-title">Highest Bonus Picks <span class="mega-vip-badge">Bonus ₹50-999+</span></div>
-          </div>
-          <div class="row-of-3" id="homeMegaBonusRow3"></div>
-        </section>
-
-        <div class="mid-note-card" id="homeMidNote">
-          <strong>Earnoy Series Hub:</strong> Games Are Grouped Series-Wise Below. In <strong>All Apps</strong>, Tapping <strong>Download</strong> Takes You Straight To The Game Download Link.
+      <!-- NEW LAUNCHES EXCLUSIVE VIEW -->
+      <section class="box-card launches-card fade-card" id="newLaunches19Section" style="display:none;">
+        <div class="box-head">
+          <div class="box-title">New Launches</div>
+          <span class="launch-live-tag">New Drops</span>
         </div>
 
-        <!-- 3. Rummy Series -->
-        <section class="box-card new-yono-box fade-card" id="homeRummyBox">
+        <div class="launch-19-grid" id="launch19Grid"></div>
+
+        <div class="launch-showcase-box">
+          <div class="launch-showcase-top">
+            <div class="launch-anim-logo-ring">
+              <div class="launch-anim-logo-inner">
+                <img id="launchShowcaseLogo" src="all-yono.jpg" alt="New Launches Icon" onerror="this.style.display='none'" />
+              </div>
+            </div>
+            <div>
+              <div class="launch-showcase-title">New Launches Radar • Verified Picks</div>
+              <div class="launch-showcase-sub">Freshly Curated For Android • Instant Details Access</div>
+            </div>
+          </div>
+          <p class="launch-showcase-copy">
+            Is New Launches Tab Mein Sirf Wahi Fresh New Launch Titles Rakhe Gaye Hain Taaki Bina Clutter Ke Bonus Range, Lobby Feel Aur App Details Check Ho Sakein. Minimum Withdrawal Aam Taur Par ₹100 Rehta Hai, Android Support Milta Hai (IPhone Ke Liye Nahi), Aur Sirf Free Play Enjoy Karein — Kisi Bhi Game Mein Deposit Na Karein (18+ Only).
+          </p>
+          <div class="launch-quick-chips">
+            <span class="launch-chip-pill">Fresh Titles Only</span>
+            <span class="launch-chip-pill">Android Supported</span>
+            <span class="launch-chip-pill">Min. Withdrawal ₹100</span>
+            <span class="launch-chip-pill">Play Free • 18+</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Directory Wrapper -->
+      <div id="mainDirectoryContent">
+
+        <!-- Search Input -->
+        <div class="search-bar" id="searchSection">
+          <input type="text" id="searchInp" class="search-box-inp" placeholder="Search &#128269;" autocomplete="off" />
+          <button type="button" class="search-clear-btn" id="clearInpBtn">Clear</button>
+        </div>
+
+        <!-- Live App Name Suggestions -->
+        <div class="search-suggest-panel" id="searchSuggestBox" style="display:none;">
+          <div class="search-suggest-title" id="searchSuggestTitle">Suggested Apps (Tap To Jump Directly):</div>
+          <div class="search-suggest-list" id="searchSuggestList"></div>
+        </div>
+
+        <!-- Search Results Block -->
+        <section class="box-card search-top-box fade-card" id="searchTopBox" style="display:none;">
           <div class="box-head">
-            <div class="box-title">Rummy Series <span class="num-pill" id="homeRummyCount">0</span></div>
+            <div class="box-title">Search Results</div>
           </div>
-          <div id="homeRummyBand4">
-            <div class="sub-band-label">4 Per Line • Rummy Lineup</div>
-            <div class="row-of-4" id="homeRummyRow4"></div>
-          </div>
-          <div id="homeRummyBand3">
-            <div class="sub-band-label">3 Per Line • Classic &amp; Vip Rummy</div>
-            <div class="row-of-3" id="homeRummyRow3"></div>
-          </div>
-          <div id="homeRummyBand1">
-            <div class="sub-band-label">1 Per Line • More Rummy Apps</div>
-            <div class="one-per-line" id="homeRummyRow1"></div>
-          </div>
+          <div class="row-of-3" id="searchTopGrid"></div>
         </section>
 
-        <!-- 4. Jaiho Series (Uniform 2 Per Line Across All Jaiho Games) -->
-        <section class="box-card new-yono-box fade-card" id="homeJaihoBox">
-          <div class="box-head">
-            <div class="box-title">Jaiho Series (All Together) <span class="num-pill" id="homeJaihoCount">0</span></div>
+        <!-- HOME VIEW -->
+        <div id="viewHome">
+          <!-- New Yono Games -->
+          <section class="box-card new-yono-box fade-card" id="homeNewBox">
+            <div class="box-head">
+              <div class="box-title">New Yono Games</div>
+            </div>
+            <div class="row-of-2" id="homeNewRow2"></div>
+          </section>
+
+          <!-- Highest Bonus Picks -->
+          <section class="box-card mega-bonus-box fade-card" id="homeMegaBox">
+            <div class="box-head">
+              <div class="box-title">Highest Bonus Picks <span class="mega-vip-badge">Bonus ₹50-999+</span></div>
+            </div>
+            <div class="row-of-3" id="homeMegaBonusRow3"></div>
+          </section>
+
+          <div class="mid-note-card" id="homeMidNote">
+            <strong>Earnoy Hub Note:</strong> Tap Any Game Card To Read Full Details Or Use <strong>All Game Direct Download</strong> For Quick Access. Supported On <strong>Android</strong> (Not For IPhone).
           </div>
-          <div class="sub-band-label">2 Per Line • Jaiho Collection</div>
-          <div class="row-of-2" id="homeJaihoRow2"></div>
+
+          <!-- Rummy Series -->
+          <section class="box-card new-yono-box fade-card" id="homeRummyBox">
+            <div class="box-head">
+              <div class="box-title">Rummy Series</div>
+            </div>
+            <div id="homeRummyBand4">
+              <div class="sub-band-label">4 Per Line • Rummy Lineup</div>
+              <div class="row-of-4" id="homeRummyRow4"></div>
+            </div>
+            <div id="homeRummyBand3">
+              <div class="sub-band-label">3 Per Line • Classic &amp; Vip Rummy</div>
+              <div class="row-of-3" id="homeRummyRow3"></div>
+            </div>
+            <div id="homeRummyBand1">
+              <div class="sub-band-label">1 Per Line • More Rummy Apps</div>
+              <div class="one-per-line" id="homeRummyRow1"></div>
+            </div>
+          </section>
+
+          <!-- Jaiho Series -->
+          <section class="box-card new-yono-box fade-card" id="homeJaihoBox">
+            <div class="box-head">
+              <div class="box-title">Jaiho Series</div>
+            </div>
+            <div class="sub-band-label">2 Per Line • Jaiho Collection</div>
+            <div class="row-of-2" id="homeJaihoRow2"></div>
+          </section>
+
+          <!-- Spin Series (Alag) -->
+          <section class="box-card new-yono-box fade-card" id="homeSpinBox">
+            <div class="box-head">
+              <div class="box-title">Spin Series</div>
+            </div>
+            <div class="row-of-3" id="homeSpinRow3"></div>
+          </section>
+
+          <!-- Slots Series (Alag) -->
+          <section class="box-card new-yono-box fade-card" id="homeSlotsBox">
+            <div class="box-head">
+              <div class="box-title">Slots Series</div>
+            </div>
+            <div class="row-of-3" id="homeSlotsRow3"></div>
+          </section>
+
+          <!-- Arcade Series (Alag) -->
+          <section class="box-card new-yono-box fade-card" id="homeArcadeBox">
+            <div class="box-head">
+              <div class="box-title">Arcade Series</div>
+            </div>
+            <div class="row-of-3" id="homeArcadeRow3"></div>
+          </section>
+
+          <!-- Yono & 777 / Vip Series (Alag) -->
+          <section class="box-card new-yono-box fade-card" id="homeYonoVipBox">
+            <div class="box-head">
+              <div class="box-title">Yono, 777 &amp; Vip Series</div>
+            </div>
+            <div id="homeYonoVipBand4">
+              <div class="sub-band-label">4 Per Line • Quick Grid</div>
+              <div class="row-of-4" id="homeYonoVipRow4"></div>
+            </div>
+            <div id="homeYonoVipBand1">
+              <div class="sub-band-label">1 Per Line • More Editions</div>
+              <div class="one-per-line" id="homeYonoVipRow1"></div>
+            </div>
+          </section>
+        </div>
+
+        <!-- ALL APPS VIEW -->
+        <div id="viewAllApps" style="display:none;">
+          <section class="box-card all-apps-style new-yono-box fade-card" id="allAppsBox">
+            <div class="box-head">
+              <div class="box-title">All Yono Games (Direct Download)</div>
+            </div>
+            <div class="row-of-3" id="allAppsRow3"></div>
+          </section>
+        </div>
+
+        <!-- ALL DIWA VIEW -->
+        <div id="viewAllDiwa" style="display:none;">
+          <section class="box-card new-yono-box fade-card" id="diwaTopBox">
+            <div class="box-head">
+              <div class="box-title">New Diwa Games</div>
+            </div>
+            <div class="row-of-2" id="diwaTopRow2"></div>
+          </section>
+
+          <section class="box-card new-yono-box fade-card" id="diwaMoreBox">
+            <div class="box-head">
+              <div class="box-title">More Diwa Games</div>
+            </div>
+            <div class="row-of-3" id="diwaMoreRow3"></div>
+          </section>
+        </div>
+
+        <!-- 4 Interactive Hub Guide Cards -->
+        <section class="box-card how-hub-box fade-card" id="howToEarnoyHubSection">
+          <div class="box-head">
+            <div class="box-title">Earnoy Hub Guide</div>
+          </div>
+          <div class="how-2col-grid">
+            <div class="how-step-tile s1" id="tileChooseCategory" data-guide-key="category">
+              <div class="how-tile-top">
+                <span class="how-tile-ico">🎯</span>
+                <span class="how-tile-num">01</span>
+              </div>
+              <h4>Choose Category</h4>
+              <p>Tap To Open Or Hide Series Wise Games Inline.</p>
+            </div>
+
+            <div class="how-step-tile s2" id="tileReadAppDetails" data-guide-key="details">
+              <div class="how-tile-top">
+                <span class="how-tile-ico">📘</span>
+                <span class="how-tile-num">02</span>
+              </div>
+              <h4>Read App Details</h4>
+              <p>Tap To Open Or Hide Bonus, Withdrawal &amp; Android Info.</p>
+            </div>
+
+            <div class="how-step-tile s3" id="tileVerifyDownload" data-guide-key="download">
+              <div class="how-tile-top">
+                <span class="how-tile-ico">⚡</span>
+                <span class="how-tile-num">03</span>
+              </div>
+              <h4>Verify &amp; Download</h4>
+              <p>Tap To Open Or Hide How To Download &amp; Setup Steps.</p>
+            </div>
+
+            <div class="how-step-tile s4" id="tileSafeToPlay" data-guide-key="safe">
+              <div class="how-tile-top">
+                <span class="how-tile-ico">🛡️</span>
+                <span class="how-tile-num">04</span>
+              </div>
+              <h4>Safe To Play</h4>
+              <p>Tap To Open Or Hide Free Play &amp; Safety Rules.</p>
+            </div>
+          </div>
+
+          <div class="guide-detail-drawer" id="guideDetailDrawer"></div>
         </section>
 
-        <!-- 5. Yono, Spin & Slots Series -->
-        <section class="box-card new-yono-box fade-card" id="homeOtherBox">
-          <div class="box-head">
-            <div class="box-title">Yono, Spin &amp; Slots Series <span class="num-pill" id="homeOtherCount">0</span></div>
-          </div>
-          <div id="homeOtherBand4">
-            <div class="sub-band-label">4 Per Line • Quick Grid</div>
-            <div class="row-of-4" id="homeOtherRow4"></div>
-          </div>
-          <div id="homeOtherBand1">
-            <div class="sub-band-label">1 Per Line • More Yono &amp; Slots Apps</div>
-            <div class="one-per-line" id="homeOtherRow1"></div>
-          </div>
-        </section>
-      </div>
-
-      <!-- ALL APPS VIEW (3 Per Line Jaiho-Style Dark Cards + Direct Download) -->
-      <div id="viewAllApps" style="display:none;">
-        <section class="box-card all-apps-style new-yono-box fade-card" id="allAppsBox">
-          <div class="box-head">
-            <div class="box-title">All Apps (3 Per Line • Direct Download) <span class="num-pill" id="allGridCount">0</span></div>
-          </div>
-          <div class="row-of-3" id="allAppsRow3"></div>
-        </section>
-      </div>
-
-      <!-- ALL DIWA VIEW (Top 4 New Diwa Games + 3 Per Line Black Cards Below) -->
-      <div id="viewAllDiwa" style="display:none;">
-        <section class="box-card new-yono-box fade-card" id="diwaTopBox">
-          <div class="box-head">
-            <div class="box-title">New Diwa Games <span class="num-pill" id="diwaTopCount">4</span></div>
-          </div>
-          <div class="row-of-2" id="diwaTopRow2"></div>
-        </section>
-
-        <section class="box-card new-yono-box fade-card" id="diwaMoreBox">
-          <div class="box-head">
-            <div class="box-title">More Diwa Games (3 Per Line) <span class="num-pill" id="diwaMoreCount">13</span></div>
-          </div>
-          <div class="row-of-3" id="diwaMoreRow3"></div>
-        </section>
       </div>
 
     </div>
@@ -1902,7 +2105,7 @@
     <section id="viewTelegramHub" style="display:none;" class="fade-card">
       <div class="detail-back-bar">
         <button type="button" class="btn-back-dir" id="backFromTgBtn">&larr; Back To Games</button>
-        <span class="num-pill">Earnoy Telegram Hub</span>
+        <span class="mega-vip-badge">Earnoy Telegram Hub</span>
       </div>
 
       <div class="tg-hub-card">
@@ -1945,15 +2148,17 @@
     <section id="viewGameDetail" style="display:none;" class="fade-card">
       <div class="detail-back-bar">
         <button type="button" class="btn-back-dir" id="backToListBtn">&larr; Back To Directory</button>
-        <span class="num-pill" id="detailCategoryBadge">Diwa Series</span>
+        <span class="mega-vip-badge" id="detailCategoryBadge">Series App</span>
       </div>
 
       <div class="detail-hero-card">
-        <div class="detail-app-head">
-          <div id="detailIconHost"></div>
-          <div class="detail-title-wrap">
-            <h2 id="detailGameName">Game Name</h2>
-            <span class="detail-sub-pill" id="detailBonusPill">Bonus Offer</span>
+        <div class="detail-upper-zone">
+          <div class="detail-app-head">
+            <div id="detailIconHost"></div>
+            <div class="detail-title-wrap">
+              <h2 id="detailGameName">Game Name</h2>
+              <span class="detail-sub-pill" id="detailBonusPill">Bonus Offer</span>
+            </div>
           </div>
         </div>
 
@@ -1981,14 +2186,14 @@
       </div>
 
       <div class="detail-info-card">
-        <h3>About This Game</h3>
+        <h3>About This Game (Android Only)</h3>
         <p id="detailGameDesc"></p>
       </div>
 
       <div class="detail-warn-card">
         <h4>Warning • Free Play Reminder</h4>
         <p id="detailWarningText">
-          Don't Deposit Any Game, Just Play Free And Enjoy. 18+ Only. Always Enjoy Free Modes/Bonuses Responsibly And Check Local Guidelines Before Playing.
+          Don't Deposit Any Game, Just Play Free And Enjoy. Supported On Android Only (Not For IPhone). 18+ Only.
         </p>
       </div>
     </section>
@@ -1997,38 +2202,38 @@
     <footer class="site-foot">
       <div class="foot-brand">
         <div class="brand-frame" style="width:38px;height:38px;">
-          <img id="footLogo" src="all-yono.jpg" alt="ALL YONO GAMES App" />
+          <img id="footLogo" src="all-yono.jpg" alt="All Yono Games App" />
           <span class="brand-code" id="footLogoFallback" style="display:none;font-size:11px;">Yono</span>
         </div>
         <div>
-          <strong>Earnoy • ALL YONO GAMES</strong>
-          <span>Earn • Grow • Series Directory</span>
+          <strong>Earnoy • All Yono Games</strong>
+          <span>Earn • Grow • Android Directory</span>
         </div>
       </div>
       <p class="foot-summary">
-        Series-Wise Rummy, Yono, Jaiho &amp; All Diwa Games Directory By Earnoy With Full Game Details, Direct All Apps Downloads, And Telegram Free Code/Voucher Info.
+        Series-Wise Rummy, Jaiho, Spin, Slots, Arcade, Yono &amp; All Diwa Games Directory By Earnoy For Android Devices (Not For IPhone) With Bonus &amp; Withdrawal Info.
       </p>
       <div class="foot-links">
         <a href="#top" id="footLinkHome"><span>Home</span><span>&rarr;</span></a>
-        <a href="#top" id="footLinkAll"><span>All Apps</span><span>&rarr;</span></a>
+        <a href="#top" id="footLinkAll"><span>All Yono Games</span><span>&rarr;</span></a>
         <a href="#top" id="footLinkDiwa"><span>All Diwa</span><span>&rarr;</span></a>
-        <a href="#top" id="footLinkTg"><span>Telegram Hub</span><span>&rarr;</span></a>
+        <a href="https://t.me/earnoysupport" target="_blank" rel="noopener noreferrer"><span>Contact Us</span><span>&rarr;</span></a>
       </div>
       <div class="foot-warning-box">
-        <strong>Warning:</strong> Don't Deposit Any Game, Just Play Free And Enjoy. 18+ Only. Offers, Bonus Ranges, And Stats Vary By App And Are Subject To Change.
+        <strong>Warning:</strong> Don't Deposit Any Game, Just Play Free And Enjoy. Android Only (Not For IPhone). 18+ Only.
       </div>
       <div class="copyright-box">
-        <strong>Copyright Disclaimer:</strong> © 2026 Earnoy. All Rights Reserved. Original Layout, Directory Structure, And Editorial Text Belong To Earnoy. Third-Party App Names, Logos, Trademarks, And Promotional Offers Belong To Their Respective Owners And Are Shown For Informational Directory Purposes.
+        <strong>Copyright Disclaimer:</strong> © 2026 Earnoy. All Rights Reserved. Original Layout, Directory Structure, And Editorial Text Belong To Earnoy. Third-Party App Names, Logos, And Offers Belong To Their Respective Owners.
       </div>
     </footer>
 
   </main>
 
-  <!-- Floating Promo CTA -->
+  <!-- Sticky Promo -->
   <div class="sticky-promo-wrap">
     <div class="sticky-promo-ring">
       <a href="https://t.me/earnoy" target="_blank" rel="noopener noreferrer" class="sticky-promo-btn" id="openTgHubSticky">
-        ⚡ FREE PROMO CODE &amp; VOUCHER ⚡
+        ⚡ Free Promo Code &amp; Voucher ⚡
       </a>
     </div>
   </div>
@@ -2062,6 +2267,10 @@
   </nav>
 
   <script>
+    if (window.history && "scrollRestoration" in window.history) {
+      try { window.history.scrollRestoration = "manual"; } catch (e) {}
+    }
+
     function capitalizeFirstLetter(str) {
       const s = String(str || "").trim();
       if (!s) return "";
@@ -2074,288 +2283,107 @@
         .replace(/\b([a-z0-9])/g, function (ch) { return ch.toUpperCase(); });
     }
 
-    const DIWA_HIGHLIGHTS = "Includes Jili Games, Slot Games, Rummy, And Casino Modes With High Winning Feel, Instant Withdrawal Support, Minimum Withdrawal ₹100, And Minimum Deposit ₹10.";
+    const DIWA_HIGHLIGHTS = "Includes Jili Games, Slot Games, Rummy, And Casino Modes With High Winning Feel, Instant Withdrawal Support, Minimum Withdrawal ₹100, And Minimum Deposit ₹10. Android Only (Not For IPhone).";
 
     const GAMES = [
-      // Top 4 New Diwa Games (Diwa Rich, Diwa Wow, Diwa Ace, Diwa Lucky)
-      {
-        name: "Diwa Rich",
-        series: "diwa",
-        diwaTop: true,
-        bonus: "Sign Up Bonus ₹25-250",
-        minWd: "Min. Withdrawal ₹100",
-        downloads: "1.2 Lakh+",
-        rating: "4.7★",
-        url: "https://diwarichshare.xyz?pid=376437567&channel=2010701&pkg=com.diwarich701.app",
-        logo: "diwa-rich.jpg",
-        desc: "Diwa Rich Is A Fast And Smooth Mobile Gaming App Offering Jili Games, Slot Games, Rummy, And Casino Style Modes In One Place. It Features Quick Round Flow, Responsive Touch Controls, And A Clean Lobby Experience For New And Regular Users. " + DIWA_HIGHLIGHTS
-      },
-      {
-        name: "Diwa Wow",
-        series: "diwa",
-        diwaTop: true,
-        bonus: "Sign Up Bonus ₹20-210",
-        minWd: "Min. Withdrawal ₹100",
-        downloads: "740K+",
-        rating: "4.6★",
-        url: "https://diwawowshare.info?pid=518238001&channel=2050001&pkg=com.diwawow.h5",
-        logo: "diwa-wow.jpg",
-        desc: "Diwa Wow Is A Lightweight And Instant-Start Gaming App Built For Fans Of Jili Games, Slot Games, Rummy, And Casino Modes. Bright Visuals, Fast Loading, And Simple Menus Make Switching Between Modes Effortless. " + DIWA_HIGHLIGHTS
-      },
-      {
-        name: "Diwa Ace",
-        series: "diwa",
-        diwaTop: true,
-        bonus: "Sign Up Bonus ₹25-250",
-        minWd: "Min. Withdrawal ₹100",
-        downloads: "610K+",
-        rating: "4.6★",
-        url: "https://diwaaceshare.top?pid=526643154&channel=2010003&pkg=com.diwaace003.app",
-        logo: "diwa-ace.jpg",
-        desc: "Diwa Ace Is A Crisp And Structured Mobile Game Combining Jili Games, Slot Games, Rummy, And Casino Formats. Its Clean Interface Keeps Tables, Rooms, And Wallet Options Easy To Understand Even On Budget Devices. " + DIWA_HIGHLIGHTS
-      },
-      {
-        name: "Diwa Lucky",
-        series: "diwa",
-        diwaTop: true,
-        bonus: "Sign Up Bonus ₹20-240",
-        minWd: "Min. Withdrawal ₹100",
-        downloads: "830K+",
-        rating: "4.6★",
-        url: "https://share1diwaluck.vip?pid=428438662&channel=2010002&pkg=com.diwalucky2.app",
-        logo: "diwa-lucky.jpg",
-        desc: "Diwa Lucky Delivers Smooth Animations And Fast Loading Across Jili Games, Slot Games, Rummy, And Casino Modes. Quick Entry, Easy Navigation, And Regular Events Keep Every Session Engaging. " + DIWA_HIGHLIGHTS
-      },
+      // Top 4 New Diwa Games
+      { name: "Diwa Rich", series: "diwa", gameType: "diwa", diwaTop: true, bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", downloads: "1.2 Lakh+", rating: "4.7★", url: "https://diwarichshare.xyz?pid=376437567&channel=2010701&pkg=com.diwarich701.app", logo: "diwa-rich.jpg", desc: "Diwa Rich Is A Fast And Smooth Mobile Gaming App Offering Jili Games, Slot Games, Rummy, And Casino Style Modes In One Place. " + DIWA_HIGHLIGHTS },
+      { name: "Diwa Wow", series: "diwa", gameType: "diwa", diwaTop: true, bonus: "Sign Up Bonus ₹20-210", minWd: "Min. Withdrawal ₹100", downloads: "740K+", rating: "4.6★", url: "https://diwawowshare.info?pid=518238001&channel=2050001&pkg=com.diwawow.h5", logo: "diwa-wow.jpg", desc: "Diwa Wow Is A Lightweight And Instant-Start Gaming App Built For Fans Of Jili Games, Slot Games, Rummy, And Casino Modes. " + DIWA_HIGHLIGHTS },
+      { name: "Diwa Ace", series: "diwa", gameType: "diwa", diwaTop: true, bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", downloads: "610K+", rating: "4.6★", url: "https://diwaaceshare.top?pid=526643154&channel=2010003&pkg=com.diwaace003.app", logo: "diwa-ace.jpg", desc: "Diwa Ace Is A Crisp And Structured Mobile Game Combining Jili Games, Slot Games, Rummy, And Casino Formats. " + DIWA_HIGHLIGHTS },
+      { name: "Diwa Lucky", series: "diwa", gameType: "diwa", diwaTop: true, bonus: "Sign Up Bonus ₹20-240", minWd: "Min. Withdrawal ₹100", downloads: "830K+", rating: "4.6★", url: "https://share1diwaluck.vip?pid=428438662&channel=2010002&pkg=com.diwalucky2.app", logo: "diwa-lucky.jpg", desc: "Diwa Lucky Delivers Smooth Animations And Fast Loading Across Jili Games, Slot Games, Rummy, And Casino Modes. " + DIWA_HIGHLIGHTS },
 
-      // Remaining Diwa Games (Shown 3 Per Line Below Top 4)
-      {
-        name: "Diwa Fun",
-        series: "diwa",
-        diwaTop: false,
-        bonus: "Sign Up Bonus ₹20-220",
-        minWd: "Min. Withdrawal ₹100",
-        downloads: "950K+",
-        rating: "4.6★",
-        url: "https://diwafunshare.cyou?pid=417628049&channel=2010002&pkg=com.diwafunwhl.app",
-        logo: "diwa-fun.jpg",
-        desc: "Diwa Fun Is A Quick And User-Friendly Mobile App Bringing Together Jili Games, Slot Games, Rummy, And Casino Modes. Low Data Usage And Fast Speed Provide Quick Rounds And Clear Menus. " + DIWA_HIGHLIGHTS
-      },
-      {
-        name: "Diwa Game",
-        series: "diwa",
-        diwaTop: false,
-        bonus: "Sign Up Bonus ₹25-240",
-        minWd: "Min. Withdrawal ₹100",
-        downloads: "1.8 Lakh+",
-        rating: "4.7★",
-        url: "https://diwagameshare.im?pid=377521469&channel=2010003&pkg=com.diwagamedlx.app",
-        logo: "diwa-game.jpg",
-        desc: "Diwa Game Is A Full-Featured Mobile Platform Combining Jili Games, Slot Games, Rummy, And Casino Options In One Lobby. Clean Buttons, Steady Speed, And Organized Categories Make Game Selection Simple. " + DIWA_HIGHLIGHTS
-      },
-      {
-        name: "Diwa King",
-        series: "diwa",
-        diwaTop: false,
-        bonus: "Sign Up Bonus ₹30-280",
-        minWd: "Min. Withdrawal ₹100",
-        downloads: "2.4 Lakh+",
-        rating: "4.8★",
-        url: "https://diwakingshare.app?pid=418698644&channel=2010002&pkg=com.diwaking0002.com",
-        logo: "diwa-king.jpg",
-        desc: "Diwa King Is A Popular Mobile App Featuring Jili Games, Slot Games, Rummy, And Casino Modes. Smooth Animations, Fast Room Entry, And A Clear Dashboard Keep Extended Play Comfortable. " + DIWA_HIGHLIGHTS
-      },
-      {
-        name: "Diwa Rummy",
-        series: "diwa",
-        diwaTop: false,
-        bonus: "Sign Up Bonus ₹25-250",
-        minWd: "Min. Withdrawal ₹100",
-        downloads: "1.5 Lakh+",
-        rating: "4.7★",
-        url: "https://diwarummyshare.biz?pid=487616719&channel=2050001&pkg=com.diwarummy.h5",
-        logo: "diwa-rummy.jpg",
-        desc: "Diwa Rummy Pairs Classic Rummy Tables With Jili Games, Slot Games, And Casino Modes. Fast Card Sorting, Clean Table Views, And Quick Rounds Support Smooth Gameplay. " + DIWA_HIGHLIGHTS
-      },
-      {
-        name: "Diwa Spin",
-        series: "diwa",
-        diwaTop: false,
-        bonus: "Sign Up Bonus ₹15-199",
-        minWd: "Min. Withdrawal ₹100",
-        downloads: "680K+",
-        rating: "4.6★",
-        url: "https://diwaspinshare.vip?pid=435923749&channel=2050002&pkg=com.diwaspin002.h5",
-        logo: "diwa-spin.jpg",
-        desc: "Diwa Spin Offers Fast Spin Rounds Alongside Jili Games, Slot Games, Rummy, And Casino Style Games. A Compact Layout And Smooth Touch Controls Make Mobile Play Easy. " + DIWA_HIGHLIGHTS
-      },
-      {
-        name: "Diwa Win",
-        series: "diwa",
-        diwaTop: false,
-        bonus: "Sign Up Bonus ₹25-260",
-        minWd: "Min. Withdrawal ₹100",
-        downloads: "1.1 Lakh+",
-        rating: "4.7★",
-        url: "https://diwawinshare.org?pid=463968908&channel=2010002&pkg=com.diwawin002.app",
-        logo: "diwa-win.jpg",
-        desc: "Diwa Win Is A Fast-Response Gaming App Built For Jili Games, Slot Games, Rummy, And Casino Fans. Quick Round Start, Clean Stats, And Responsive Ui Keep Every Action Smooth. " + DIWA_HIGHLIGHTS
-      },
-      {
-        name: "Diwa Top",
-        series: "diwa",
-        diwaTop: false,
-        bonus: "Sign Up Bonus ₹20-230",
-        minWd: "Min. Withdrawal ₹100",
-        downloads: "590K+",
-        rating: "4.5★",
-        url: "https://diwatopshare.games?pid=323822895&channel=2010002&pkg=com.diwatopwhl.app",
-        logo: "diwa-top.jpg",
-        desc: "Diwa Top Provides Clean And Fast Switching Across Jili Games, Slot Games, Rummy, And Casino Modes. Simple Menus And Quick Loading Keep Navigation Hassle-Free. " + DIWA_HIGHLIGHTS
-      },
-      {
-        name: "Diwa Slot",
-        series: "diwa",
-        diwaTop: false,
-        bonus: "Sign Up Bonus ₹20-220",
-        minWd: "Min. Withdrawal ₹100",
-        downloads: "770K+",
-        rating: "4.6★",
-        url: "https://sharediwaslots3.vip?pid=347410836&channel=2010002&pkg=com.diwaslotwhl.app",
-        logo: "diwa-slot.jpg",
-        desc: "Diwa Slot Brings Vibrant Slot Reels Together With Jili Games, Rummy, And Casino Options. Smooth Reel Effects, Light App Size, And Easy One-Hand Controls Fit Mobile Play. " + DIWA_HIGHLIGHTS
-      },
-      {
-        name: "Diwa 777",
-        series: "diwa",
-        diwaTop: false,
-        bonus: "Sign Up Bonus ₹30-299",
-        minWd: "Min. Withdrawal ₹100",
-        downloads: "2.1 Lakh+",
-        rating: "4.8★",
-        url: "https://sharediwa777.xyz?pid=493174101&channel=2010002&pkg=com.diwa777wh.com",
-        logo: "diwa-777.jpg",
-        desc: "Diwa 777 Features A Classic 777 Theme Combined With Jili Games, Slot Games, Rummy, And Casino Modes. Fast Rounds, Clear Visual Cues, And Smooth Lobby Transitions Stand Out. " + DIWA_HIGHLIGHTS
-      },
-      {
-        name: "Diwa Ok",
-        series: "diwa",
-        diwaTop: false,
-        bonus: "Sign Up Bonus ₹15-190",
-        minWd: "Min. Withdrawal ₹100",
-        downloads: "520K+",
-        rating: "4.5★",
-        url: "https://diwaokshare.biz?pid=359639671&channel=2010001&pkg=com.diwaok.app",
-        logo: "diwa-ok.jpg",
-        desc: "Diwa Ok Offers A Simple And Straightforward Lobby For Jili Games, Slot Games, Rummy, And Casino Modes. Its Light Layout And Fast Table Entry Suit First-Time Users. " + DIWA_HIGHLIGHTS
-      },
-      {
-        name: "Diwa Bonus",
-        series: "diwa",
-        diwaTop: false,
-        bonus: "Sign Up Bonus ₹25-270",
-        minWd: "Min. Withdrawal ₹100",
-        downloads: "890K+",
-        rating: "4.7★",
-        url: "https://diwabonusshare.co?pid=455810688&channel=2010002&pkg=com.diwabonus002.com",
-        logo: "diwa-bonus.jpg",
-        desc: "Diwa Bonus Is A Feature-Packed Mobile Game Hub Combining Jili Games, Slot Games, Rummy, And Casino Modes With Regular Offer Updates. Smooth Screen Transitions And Fast Loading Enhance Play. " + DIWA_HIGHLIGHTS
-      },
-      {
-        name: "Diwax",
-        series: "diwa",
-        diwaTop: false,
-        bonus: "Sign Up Bonus ₹25-260",
-        minWd: "Min. Withdrawal ₹100",
-        downloads: "940K+",
-        rating: "4.7★",
-        url: "https://diwaxshare.games?pid=502070063&channel=2010002&pkg=com.diwax002.app",
-        logo: "diwax.jpg",
-        desc: "Diwax Is A Modern And Fast-Loading Gaming App Bringing Jili Games, Slot Games, Rummy, And Casino Modes Together. Sharp Graphics, Quick Room Entry, And Smooth Touch Controls Deliver A Clean Experience. " + DIWA_HIGHLIGHTS
-      },
-      {
-        name: "Diwa Play",
-        series: "diwa",
-        diwaTop: false,
-        bonus: "Sign Up Bonus ₹20-235",
-        minWd: "Min. Withdrawal ₹100",
-        downloads: "810K+",
-        rating: "4.6★",
-        url: "https://diwaplayshare.net?pid=368012929&channel=2010002&pkg=com.diwaplaywhl.app",
-        logo: "diwa-play.jpg",
-        desc: "Diwa Play Is A Clean And Instant-Play Mobile Game App Offering Jili Games, Slot Games, Rummy, And Casino Options. Fast Navigation, Light Footprint, And Clear Menus Make Switching Easy. " + DIWA_HIGHLIGHTS
-      },
+      // Remaining Diwa Games
+      { name: "Diwa Fun", series: "diwa", gameType: "diwa", diwaTop: false, bonus: "Sign Up Bonus ₹20-220", minWd: "Min. Withdrawal ₹100", downloads: "950K+", rating: "4.6★", url: "https://diwafunshare.cyou?pid=417628049&channel=2010002&pkg=com.diwafunwhl.app", logo: "diwa-fun.jpg", desc: "Diwa Fun Is A Quick And User-Friendly Mobile App Bringing Together Jili Games, Slot Games, Rummy, And Casino Modes. " + DIWA_HIGHLIGHTS },
+      { name: "Diwa Game", series: "diwa", gameType: "diwa", diwaTop: false, bonus: "Sign Up Bonus ₹25-240", minWd: "Min. Withdrawal ₹100", downloads: "1.8 Lakh+", rating: "4.7★", url: "https://diwagameshare.im?pid=377521469&channel=2010003&pkg=com.diwagamedlx.app", logo: "diwa-game.jpg", desc: "Diwa Game Is A Full-Featured Mobile Platform Combining Jili Games, Slot Games, Rummy, And Casino Options. " + DIWA_HIGHLIGHTS },
+      { name: "Diwa King", series: "diwa", gameType: "diwa", diwaTop: false, bonus: "Sign Up Bonus ₹30-280", minWd: "Min. Withdrawal ₹100", downloads: "2.4 Lakh+", rating: "4.8★", url: "https://diwakingshare.app?pid=418698644&channel=2010002&pkg=com.diwaking0002.com", logo: "diwa-king.jpg", desc: "Diwa King Is A Popular Mobile App Featuring Jili Games, Slot Games, Rummy, And Casino Modes. " + DIWA_HIGHLIGHTS },
+      { name: "Diwa Rummy", series: "diwa", gameType: "diwa", diwaTop: false, bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", downloads: "1.5 Lakh+", rating: "4.7★", url: "https://diwarummyshare.biz?pid=487616719&channel=2050001&pkg=com.diwarummy.h5", logo: "diwa-rummy.jpg", desc: "Diwa Rummy Pairs Classic Rummy Tables With Jili Games, Slot Games, And Casino Modes. " + DIWA_HIGHLIGHTS },
+      { name: "Diwa Spin", series: "diwa", gameType: "diwa", diwaTop: false, bonus: "Sign Up Bonus ₹15-199", minWd: "Min. Withdrawal ₹100", downloads: "680K+", rating: "4.6★", url: "https://diwaspinshare.vip?pid=435923749&channel=2050002&pkg=com.diwaspin002.h5", logo: "diwa-spin.jpg", desc: "Diwa Spin Offers Fast Spin Rounds Alongside Jili Games, Slot Games, Rummy, And Casino Style Games. " + DIWA_HIGHLIGHTS },
+      { name: "Diwa Win", series: "diwa", gameType: "diwa", diwaTop: false, bonus: "Sign Up Bonus ₹25-260", minWd: "Min. Withdrawal ₹100", downloads: "1.1 Lakh+", rating: "4.7★", url: "https://diwawinshare.org?pid=463968908&channel=2010002&pkg=com.diwawin002.app", logo: "diwa-win.jpg", desc: "Diwa Win Is A Fast-Response Gaming App Built For Jili Games, Slot Games, Rummy, And Casino Fans. " + DIWA_HIGHLIGHTS },
+      { name: "Diwa Top", series: "diwa", gameType: "diwa", diwaTop: false, bonus: "Sign Up Bonus ₹20-230", minWd: "Min. Withdrawal ₹100", downloads: "590K+", rating: "4.5★", url: "https://diwatopshare.games?pid=323822895&channel=2010002&pkg=com.diwatopwhl.app", logo: "diwa-top.jpg", desc: "Diwa Top Provides Clean And Fast Switching Across Jili Games, Slot Games, Rummy, And Casino Modes. " + DIWA_HIGHLIGHTS },
+      { name: "Diwa Slot", series: "diwa", gameType: "diwa", diwaTop: false, bonus: "Sign Up Bonus ₹20-220", minWd: "Min. Withdrawal ₹100", downloads: "770K+", rating: "4.6★", url: "https://sharediwaslots3.vip?pid=347410836&channel=2010002&pkg=com.diwaslotwhl.app", logo: "diwa-slot.jpg", desc: "Diwa Slot Brings Vibrant Slot Reels Together With Jili Games, Rummy, And Casino Options. " + DIWA_HIGHLIGHTS },
+      { name: "Diwa 777", series: "diwa", gameType: "diwa", diwaTop: false, bonus: "Sign Up Bonus ₹30-299", minWd: "Min. Withdrawal ₹100", downloads: "2.1 Lakh+", rating: "4.8★", url: "https://sharediwa777.xyz?pid=493174101&channel=2010002&pkg=com.diwa777wh.com", logo: "diwa-777.jpg", desc: "Diwa 777 Features A Classic 777 Theme Combined With Jili Games, Slot Games, Rummy, And Casino Modes. " + DIWA_HIGHLIGHTS },
+      { name: "Diwa Ok", series: "diwa", gameType: "diwa", diwaTop: false, bonus: "Sign Up Bonus ₹15-190", minWd: "Min. Withdrawal ₹100", downloads: "520K+", rating: "4.5★", url: "https://diwaokshare.biz?pid=359639671&channel=2010001&pkg=com.diwaok.app", logo: "diwa-ok.jpg", desc: "Diwa Ok Offers A Simple And Straightforward Lobby For Jili Games, Slot Games, Rummy, And Casino Modes. " + DIWA_HIGHLIGHTS },
+      { name: "Diwa Bonus", series: "diwa", gameType: "diwa", diwaTop: false, bonus: "Sign Up Bonus ₹25-270", minWd: "Min. Withdrawal ₹100", downloads: "890K+", rating: "4.7★", url: "https://diwabonusshare.co?pid=455810688&channel=2010002&pkg=com.diwabonus002.com", logo: "diwa-bonus.jpg", desc: "Diwa Bonus Is A Feature-Packed Mobile Game Hub Combining Jili Games, Slot Games, Rummy, And Casino Modes. " + DIWA_HIGHLIGHTS },
+      { name: "Diwax", series: "diwa", gameType: "diwa", diwaTop: false, bonus: "Sign Up Bonus ₹25-260", minWd: "Min. Withdrawal ₹100", downloads: "940K+", rating: "4.7★", url: "https://diwaxshare.games?pid=502070063&channel=2010002&pkg=com.diwax002.app", logo: "diwax.jpg", desc: "Diwax Is A Modern And Fast-Loading Gaming App Bringing Jili Games, Slot Games, Rummy, And Casino Modes Together. " + DIWA_HIGHLIGHTS },
+      { name: "Diwa Play", series: "diwa", gameType: "diwa", diwaTop: false, bonus: "Sign Up Bonus ₹20-235", minWd: "Min. Withdrawal ₹100", downloads: "810K+", rating: "4.6★", url: "https://diwaplayshare.net?pid=368012929&channel=2010002&pkg=com.diwaplaywhl.app", logo: "diwa-play.jpg", desc: "Diwa Play Is A Clean And Instant-Play Mobile Game App Offering Jili Games, Slot Games, Rummy, And Casino Options. " + DIWA_HIGHLIGHTS },
 
-      // 4 New Yono Games (Home) - Spin Dost at 1st
-      { name: "Spin Dost", series: "new", bonus: "Sign Up Bonus ₹20-200", minWd: "Min. Withdrawal ₹100", downloads: "450K+", rating: "4.6★", url: "https://spindostagent.one/?code=HVSEFENH517&t=1796108191", logo: "spin-dost.jpg", desc: "Fast-Paced Spin & Card Lobby With Quick Table Switching, Smooth Controls, And Easy Mobile Navigation." },
-      { name: "Rush Gala", series: "new", bonus: "Sign Up Bonus ₹10-100", minWd: "Min. Withdrawal ₹100", downloads: "640K+", rating: "4.6★", url: "https://rushgala.club/?code=E74NNSHCL2W&t=1795713975", logo: "rush-gala.jpg", desc: "Fast-Paced Card & Rummy Lobby With Quick Table Switching, Daily Rewards, And Smooth Mobile Controls." },
-      { name: "Spin Rummy", series: "new", bonus: "Sign Up Bonus ₹15-199", minWd: "Min. Withdrawal ₹100", downloads: "1.4 Lakh+", rating: "4.7★", url: "https://spinrummy.vip/?code=7K9KAZ2GJXA&t=1795751695", logo: "spin-rummy.jpg", desc: "Blends Classic Rummy Rooms With Spin Mini Modes And Clean Touch Navigation On Android." },
-      { name: "Vip Rummy", series: "new", bonus: "Sign Up Bonus ₹30-260", minWd: "Min. Withdrawal ₹100", downloads: "320K+", rating: "4.5★", url: "https://viprummy1.com/?code=XSDPKE9GB3N&t=1795715526", logo: "vip-rummy.jpg", desc: "Vip-Themed Rummy Tables Offering Structured Lobby Tiers And Quick Round Transitions." },
+      // 4 New Yono Games (Home)
+      { name: "Spin Dost", series: "new", gameType: "spin", bonus: "Sign Up Bonus ₹20-200", minWd: "Min. Withdrawal ₹100", downloads: "450K+", rating: "4.6★", url: "https://spindostagent.one/?code=HVSEFENH517&t=1796108191", logo: "spin-dost.jpg", desc: "Fast-Paced Spin Lobby With Quick Table Switching And Easy Android Navigation (Not For IPhone)." },
+      { name: "Rush Gala", series: "new", gameType: "arcade", bonus: "Sign Up Bonus ₹10-100", minWd: "Min. Withdrawal ₹100", downloads: "640K+", rating: "4.6★", url: "https://rushgala.club/?code=E74NNSHCL2W&t=1795713975", logo: "rush-gala.jpg", desc: "Fast-Paced Arcade Lobby With Quick Table Switching And Smooth Android Controls." },
+      { name: "Spin Rummy", series: "new", gameType: "spin", bonus: "Sign Up Bonus ₹15-199", minWd: "Min. Withdrawal ₹100", downloads: "1.4 Lakh+", rating: "4.7★", url: "https://spinrummy.vip/?code=7K9KAZ2GJXA&t=1795751695", logo: "spin-rummy.jpg", desc: "Spin Mini Modes With Clean Touch Navigation On Android." },
+      { name: "Vip Rummy", series: "new", gameType: "vip777", bonus: "Sign Up Bonus ₹30-260", minWd: "Min. Withdrawal ₹100", downloads: "320K+", rating: "4.5★", url: "https://viprummy1.com/?code=XSDPKE9GB3N&t=1795715526", logo: "vip-rummy.jpg", desc: "Vip-Themed Tables Offering Structured Lobby Tiers And Quick Round Transitions On Android." },
 
-      // Highest Bonus Picks (3 Per Line: Yono Rummy, Yono Games, Yono Vip)
-      { name: "Yono Rummy", series: "mega", bonus: "Sign Up Bonus ₹50-999+", minWd: "Min. Withdrawal ₹100", downloads: "140 Million+", rating: "4.9★", url: "https://yonorummy070.com/?code=VIP4ELJ3NT9&t=1795866014", logo: "yono-rummy.jpg", desc: "Top-Listed Yono Rummy Edition Featured In Earnoy's Highest Bonus Showcase (₹50-999+) With Quick Tables And Smooth Ui." },
-      { name: "Yono Games", series: "mega", bonus: "Sign Up Bonus ₹50-999+", minWd: "Min. Withdrawal ₹100", downloads: "150 Million+", rating: "4.9★", url: "https://www.youonogameearn.com/?code=GK1N3SE4LU1&t=1795866548", logo: "yono-games.jpg", desc: "Top-Listed Yono Games Hub Featured In Earnoy's Highest Bonus Showcase (₹50-999+) With Multi-Mode Game Access." },
-      { name: "Yono Vip", series: "mega", bonus: "Sign Up Bonus ₹50-999+", minWd: "Min. Withdrawal ₹100", downloads: "64 Lakh+", rating: "4.8★", url: "https://yonovipga.me/?code=3CRS7EVCQ9Q&t=1795714623", logo: "yono-vip.jpg", desc: "Featured Vip Yono Pick In Earnoy's Top Bonus Row With Fast Menus And Smooth Mobile Performance." },
+      // Highest Bonus Picks (3 Per Line)
+      { name: "Yono Rummy", series: "mega", gameType: "yono", bonus: "Sign Up Bonus ₹50-999+", minWd: "Min. Withdrawal ₹100", downloads: "140 Million+", rating: "4.9★", url: "https://yonorummy070.com/?code=VIP4ELJ3NT9&t=1795866014", logo: "yono-rummy.jpg", desc: "Top-Listed Yono Edition Featured In Earnoy's Highest Bonus Showcase (₹50-999+) For Android." },
+      { name: "Yono Games", series: "mega", gameType: "yono", bonus: "Sign Up Bonus ₹50-999+", minWd: "Min. Withdrawal ₹100", downloads: "150 Million+", rating: "4.9★", url: "https://www.youonogameearn.com/?code=GK1N3SE4LU1&t=1795866548", logo: "yono-games.jpg", desc: "Top-Listed Yono Games Hub Featured In Earnoy's Highest Bonus Showcase (₹50-999+) For Android." },
+      { name: "Yono Vip", series: "mega", gameType: "yono", bonus: "Sign Up Bonus ₹50-999+", minWd: "Min. Withdrawal ₹100", downloads: "64 Lakh+", rating: "4.8★", url: "https://yonovipga.me/?code=3CRS7EVCQ9Q&t=1795714623", logo: "yono-vip.jpg", desc: "Featured Vip Yono Pick In Earnoy's Top Bonus Row With Fast Menus For Android." },
 
-      // Rummy Series (123 Rummy & Rummy77 in Rummy Series)
-      { name: "123 Rummy", series: "rummy", bonus: "Sign Up Bonus ₹20-200", minWd: "Min. Withdrawal ₹100", downloads: "85 Million+", rating: "4.8★", url: "https://www.123rummy13.com/?code=HT997JCKU2R&t=1795775785", logo: "123-rummy.jpg", desc: "Easy-To-Use Rummy Tables With Fast Matchmaking, Clear Wallet Layout, And Regular Bonus Events." },
-      { name: "Rummy77", series: "rummy", bonus: "Sign Up Bonus ₹20-220", minWd: "Min. Withdrawal ₹100", downloads: "580K+", rating: "4.7★", url: "https://rummy77n.net/?code=F3V5RW3UGZY&t=1796111791", logo: "rummy77.jpg", desc: "Fast Rummy Lobby With Smooth Tables, Easy Mobile Controls, And Quick Round Transitions." },
-      { name: "Rummy 888", series: "rummy", bonus: "Sign Up Bonus ₹25-220", minWd: "Min. Withdrawal ₹100", downloads: "42 Lakh+", rating: "4.7★", url: "https://rummy888vip50.com/?code=7WTB45Y48G4&t=1795713798", logo: "rummy-888.jpg", desc: "Smooth Rummy Lineup With Fast Tables, Clear Lobby Menus, And Regular Daily Events." },
-      { name: "Rumble Rummy", series: "rummy", bonus: "Sign Up Bonus ₹20-190", minWd: "Min. Withdrawal ₹100", downloads: "920K+", rating: "4.6★", url: "https://www.rumblerummy444.net/?code=UC043EQVT97&t=1795714804", logo: "rumble-rummy.jpg", desc: "Responsive Rummy Rooms Designed For Quick Transitions And Clean Mobile Touch Play." },
-      { name: "Rummy Zip", series: "rummy", bonus: "Sign Up Bonus ₹10-140", minWd: "Min. Withdrawal ₹100", downloads: "185K+", rating: "4.4★", url: "https://rummyzip9.com/?code=AMJK6WRE&t=1795714920", logo: "rummy-zip.jpg", desc: "Lightweight Rummy App With Quick Table Entry And Easy Wallet Navigation." },
-      { name: "Win Rummy", series: "rummy", bonus: "Sign Up Bonus ₹15-191", minWd: "Min. Withdrawal ₹100", downloads: "110 Million+", rating: "4.9★", url: "https://www.winrummy39.com/?code=8JT35X58VL9&t=1795715707", logo: "win-rummy.jpg", desc: "Popular Rummy Edition Featuring Fast Rooms, Simple Controls, And Regular Bonus Events." },
-      { name: "Abc Rummy", series: "rummy", bonus: "Sign Up Bonus ₹30-220", minWd: "Min. Withdrawal ₹100", downloads: "540K+", rating: "4.5★", url: "https://www.abcrummy4.com/?code=75CG49U9G8C&t=1795774853", logo: "abc-rummy.jpg", desc: "Beginner-Friendly Rummy Interface With Crisp Card Layout And Quick Switching." },
-      { name: "Money Rummy", series: "rummy", bonus: "Sign Up Bonus ₹35-280", minWd: "Min. Withdrawal ₹100", downloads: "68 Lakh+", rating: "4.8★", url: "https://moneyrummyk.com/?code=T1XHHJZXMB5&t=1795775385", logo: "money-rummy.jpg", desc: "High-Activity Rummy Tables With Smooth Ui And Fast Mobile Loading." },
-      { name: "Joy Rummy", series: "rummy", bonus: "Sign Up Bonus ₹30-240", minWd: "Min. Withdrawal ₹100", downloads: "390K+", rating: "4.6★", url: "https://www.joyrummy9.com/?code=J5KPYT1WWTP&t=1795775731", logo: "joy-rummy.jpg", desc: "Clean Rummy Lobby With Quick Game Start And Everyday Bonus Alerts." },
-      { name: "Rummy Ludo", series: "rummy", bonus: "Sign Up Bonus ₹20-150", minWd: "Min. Withdrawal ₹100", downloads: "2.3 Lakh+", rating: "4.5★", url: "https://rummyludo6.download/?code=UWPAPKN791A&t=1795777114", logo: "rummy-ludo.jpg", desc: "Combo Rummy & Ludo Style Lobby With Easy Controls And Fast Round Flow." },
-      { name: "Boss Rummy", series: "rummy", bonus: "Sign Up Bonus ₹25-220", minWd: "Min. Withdrawal ₹100", downloads: "770K+", rating: "4.7★", url: "https://www.bossrummyll.com/?code=9HFRJEQJVRW&t=1795902781", logo: "boss-rummy.jpg", desc: "Classic Rummy Experience With Structured Tables And Responsive Controls." },
-      { name: "Hi Rummy", series: "rummy", bonus: "Sign Up Bonus ₹15-190", minWd: "Min. Withdrawal ₹100", downloads: "19 Lakh+", rating: "4.6★", url: "https://joinhirummy.cc/?code=RX38SEXW5F9&t=1795903229", logo: "hi-rummy.jpg", desc: "Quick-Loading Rummy App With Clean Menus And Regular Bonus Perks." },
-      { name: "Love Rummy", series: "rummy", bonus: "Sign Up Bonus ₹20-200", minWd: "Min. Withdrawal ₹100", downloads: "260K+", rating: "4.4★", url: "https://www.loverummy1.com/?code=AFCJ4EA8WYN&t=1795903276", logo: "love-rummy.jpg", desc: "Smooth Mobile Rummy Tables With Simple Layout And Quick Entry." },
-      { name: "Rummy 91", series: "rummy", bonus: "Sign Up Bonus ₹20-200", minWd: "Min. Withdrawal ₹100", downloads: "55 Lakh+", rating: "4.7★", url: "https://www.crummy91.com/?code=4KT9W1FTL2R&t=1795904909", logo: "rummy-91.jpg", desc: "Fast Rummy Tables With Steady Performance And Easy Lobby Access." },
-      { name: "Ind Rummy", series: "rummy", bonus: "Sign Up Bonus ₹15-180", minWd: "Min. Withdrawal ₹100", downloads: "880K+", rating: "4.6★", url: "https://p-pg.com/?code=2BAWWLRFQZW&t=1795905259", logo: "ind-rummy.jpg", desc: "Indian Rummy Edition Featuring Clean Visuals And Quick Table Transitions." },
-      { name: "Inr Rummy", series: "rummy", bonus: "Sign Up Bonus ₹20-200", minWd: "Min. Withdrawal ₹100", downloads: "340K+", rating: "4.5★", url: "https://inrrummy.id/?code=JMQFMX95KTV&t=1795905556", logo: "inr-rummy.jpg", desc: "Compact Rummy App With Straightforward Menus And Smooth Touch Response." },
-      { name: "Ok Rummy", series: "rummy", bonus: "Sign Up Bonus ₹20-210", minWd: "Min. Withdrawal ₹100", downloads: "1.8 Lakh+", rating: "4.6★", url: "https://www.okrummy46.com/?code=H2GJ7LBC4Z5&t=1795905679", logo: "ok-rummy.jpg", desc: "Quick Rummy Tables With Neat Layout And Regular Bonus Milestones." },
-      { name: "Cash Rummy", series: "rummy", bonus: "Sign Up Bonus ₹15-199", minWd: "Min. Withdrawal ₹100", downloads: "95 Million+", rating: "4.8★", url: "https://www.cashrummy77.com/?code=M3JJLC9S&t=1795907182", logo: "cash-rummy.jpg", desc: "High-Reach Rummy Platform With Smooth Gameplay And Fast Lobby Switching." },
-      { name: "Max Rummy", series: "rummy", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", downloads: "490K+", rating: "4.7★", url: "https://www.maxrummy88.com/?code=QUMTK2Q7RVH&t=1795908237", logo: "max-rummy.jpg", desc: "Crisp Rummy Lobby With Responsive Controls And Daily Bonus Perks." },
-      { name: "Game Rummy", series: "rummy", bonus: "Sign Up Bonus ₹15-170", minWd: "Min. Withdrawal ₹100", downloads: "125K+", rating: "4.4★", url: "https://t.me/earnoy", logo: "game-rummy.jpg", desc: "Simple Rummy Rooms With Easy Navigation And Regular Updates." },
-      { name: "Gogo Rummy", series: "rummy", bonus: "Sign Up Bonus ₹20-200", minWd: "Min. Withdrawal ₹100", downloads: "610K+", rating: "4.6★", url: "https://t.me/earnoy", logo: "gogo-rummy.jpg", desc: "Fast-Paced Rummy App Built For Quick Rounds And Clean Mobile Play." },
-      { name: "Gold Rummy", series: "rummy", bonus: "Sign Up Bonus ₹30-250", minWd: "Min. Withdrawal ₹100", downloads: "37 Lakh+", rating: "4.8★", url: "https://t.me/earnoy", logo: "gold-rummy.jpg", desc: "Gold-Themed Rummy Lobby With Smooth Menus And Frequent Bonus Events." },
+      // Rummy Series
+      { name: "123 Rummy", series: "rummy", gameType: "rummy", bonus: "Sign Up Bonus ₹20-200", minWd: "Min. Withdrawal ₹100", downloads: "85 Million+", rating: "4.8★", url: "https://www.123rummy13.com/?code=HT997JCKU2R&t=1795775785", logo: "123-rummy.jpg", desc: "Easy-To-Use Rummy Tables With Fast Matchmaking And Clear Wallet Layout On Android." },
+      { name: "Rummy77", series: "rummy", gameType: "rummy", bonus: "Sign Up Bonus ₹20-220", minWd: "Min. Withdrawal ₹100", downloads: "580K+", rating: "4.7★", url: "https://rummy77n.net/?code=F3V5RW3UGZY&t=1796111791", logo: "rummy77.jpg", desc: "Fast Rummy Lobby With Smooth Tables And Quick Round Transitions On Android." },
+      { name: "Rummy 888", series: "rummy", gameType: "rummy", bonus: "Sign Up Bonus ₹25-220", minWd: "Min. Withdrawal ₹100", downloads: "42 Lakh+", rating: "4.7★", url: "https://rummy888vip50.com/?code=7WTB45Y48G4&t=1795713798", logo: "rummy-888.jpg", desc: "Smooth Rummy Lineup With Fast Tables And Clear Lobby Menus On Android." },
+      { name: "Rumble Rummy", series: "rummy", gameType: "rummy", bonus: "Sign Up Bonus ₹20-190", minWd: "Min. Withdrawal ₹100", downloads: "920K+", rating: "4.6★", url: "https://www.rumblerummy444.net/?code=UC043EQVT97&t=1795714804", logo: "rumble-rummy.jpg", desc: "Responsive Rummy Rooms Designed For Quick Transitions On Android." },
+      { name: "Rummy Zip", series: "rummy", gameType: "rummy", bonus: "Sign Up Bonus ₹10-140", minWd: "Min. Withdrawal ₹100", downloads: "185K+", rating: "4.4★", url: "https://rummyzip9.com/?code=AMJK6WRE&t=1795714920", logo: "rummy-zip.jpg", desc: "Lightweight Rummy App With Quick Table Entry On Android." },
+      { name: "Win Rummy", series: "rummy", gameType: "rummy", bonus: "Sign Up Bonus ₹15-191", minWd: "Min. Withdrawal ₹100", downloads: "110 Million+", rating: "4.9★", url: "https://www.winrummy39.com/?code=8JT35X58VL9&t=1795715707", logo: "win-rummy.jpg", desc: "Popular Rummy Edition Featuring Fast Rooms And Simple Controls On Android." },
+      { name: "Abc Rummy", series: "rummy", gameType: "rummy", bonus: "Sign Up Bonus ₹30-220", minWd: "Min. Withdrawal ₹100", downloads: "540K+", rating: "4.5★", url: "https://www.abcrummy4.com/?code=75CG49U9G8C&t=1795774853", logo: "abc-rummy.jpg", desc: "Beginner-Friendly Rummy Interface With Crisp Card Layout On Android." },
+      { name: "Money Rummy", series: "rummy", gameType: "rummy", bonus: "Sign Up Bonus ₹35-280", minWd: "Min. Withdrawal ₹100", downloads: "68 Lakh+", rating: "4.8★", url: "https://moneyrummyk.com/?code=T1XHHJZXMB5&t=1795775385", logo: "money-rummy.jpg", desc: "High-Activity Rummy Tables With Smooth Ui And Fast Android Loading." },
+      { name: "Joy Rummy", series: "rummy", gameType: "rummy", bonus: "Sign Up Bonus ₹30-240", minWd: "Min. Withdrawal ₹100", downloads: "390K+", rating: "4.6★", url: "https://www.joyrummy9.com/?code=J5KPYT1WWTP&t=1795775731", logo: "joy-rummy.jpg", desc: "Clean Rummy Lobby With Quick Game Start On Android." },
+      { name: "Rummy Ludo", series: "rummy", gameType: "rummy", bonus: "Sign Up Bonus ₹20-150", minWd: "Min. Withdrawal ₹100", downloads: "2.3 Lakh+", rating: "4.5★", url: "https://rummyludo6.download/?code=UWPAPKN791A&t=1795777114", logo: "rummy-ludo.jpg", desc: "Combo Rummy & Ludo Style Lobby With Easy Controls On Android." },
+      { name: "Boss Rummy", series: "rummy", gameType: "rummy", bonus: "Sign Up Bonus ₹25-220", minWd: "Min. Withdrawal ₹100", downloads: "770K+", rating: "4.7★", url: "https://www.bossrummyll.com/?code=9HFRJEQJVRW&t=1795902781", logo: "boss-rummy.jpg", desc: "Classic Rummy Experience With Structured Tables On Android." },
+      { name: "Hi Rummy", series: "rummy", gameType: "rummy", bonus: "Sign Up Bonus ₹15-190", minWd: "Min. Withdrawal ₹100", downloads: "19 Lakh+", rating: "4.6★", url: "https://joinhirummy.cc/?code=RX38SEXW5F9&t=1795903229", logo: "hi-rummy.jpg", desc: "Quick-Loading Rummy App With Clean Menus On Android." },
+      { name: "Love Rummy", series: "rummy", gameType: "rummy", bonus: "Sign Up Bonus ₹20-200", minWd: "Min. Withdrawal ₹100", downloads: "260K+", rating: "4.4★", url: "https://www.loverummy1.com/?code=AFCJ4EA8WYN&t=1795903276", logo: "love-rummy.jpg", desc: "Smooth Mobile Rummy Tables With Simple Layout On Android." },
+      { name: "Rummy 91", series: "rummy", gameType: "rummy", bonus: "Sign Up Bonus ₹20-200", minWd: "Min. Withdrawal ₹100", downloads: "55 Lakh+", rating: "4.7★", url: "https://www.crummy91.com/?code=4KT9W1FTL2R&t=1795904909", logo: "rummy-91.jpg", desc: "Fast Rummy Tables With Steady Performance On Android." },
+      { name: "Ind Rummy", series: "rummy", gameType: "rummy", bonus: "Sign Up Bonus ₹15-180", minWd: "Min. Withdrawal ₹100", downloads: "880K+", rating: "4.6★", url: "https://p-pg.com/?code=2BAWWLRFQZW&t=1795905259", logo: "ind-rummy.jpg", desc: "Indian Rummy Edition Featuring Clean Visuals On Android." },
+      { name: "Inr Rummy", series: "rummy", gameType: "rummy", bonus: "Sign Up Bonus ₹20-200", minWd: "Min. Withdrawal ₹100", downloads: "340K+", rating: "4.5★", url: "https://inrrummy.id/?code=JMQFMX95KTV&t=1795905556", logo: "inr-rummy.jpg", desc: "Compact Rummy App With Straightforward Menus On Android." },
+      { name: "Ok Rummy", series: "rummy", gameType: "rummy", bonus: "Sign Up Bonus ₹20-210", minWd: "Min. Withdrawal ₹100", downloads: "1.8 Lakh+", rating: "4.6★", url: "https://www.okrummy46.com/?code=H2GJ7LBC4Z5&t=1795905679", logo: "ok-rummy.jpg", desc: "Quick Rummy Tables With Neat Layout On Android." },
+      { name: "Cash Rummy", series: "rummy", gameType: "rummy", bonus: "Sign Up Bonus ₹15-199", minWd: "Min. Withdrawal ₹100", downloads: "95 Million+", rating: "4.8★", url: "https://www.cashrummy77.com/?code=M3JJLC9S&t=1795907182", logo: "cash-rummy.jpg", desc: "High-Reach Rummy Platform With Smooth Gameplay On Android." },
+      { name: "Max Rummy", series: "rummy", gameType: "rummy", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", downloads: "490K+", rating: "4.7★", url: "https://www.maxrummy88.com/?code=QUMTK2Q7RVH&t=1795908237", logo: "max-rummy.jpg", desc: "Crisp Rummy Lobby With Responsive Controls On Android." },
+      { name: "Game Rummy", series: "rummy", gameType: "rummy", bonus: "Sign Up Bonus ₹15-170", minWd: "Min. Withdrawal ₹100", downloads: "125K+", rating: "4.4★", url: "https://t.me/earnoy", logo: "game-rummy.jpg", desc: "Simple Rummy Rooms With Easy Navigation On Android." },
+      { name: "Gogo Rummy", series: "rummy", gameType: "rummy", bonus: "Sign Up Bonus ₹20-200", minWd: "Min. Withdrawal ₹100", downloads: "610K+", rating: "4.6★", url: "https://t.me/earnoy", logo: "gogo-rummy.jpg", desc: "Fast-Paced Rummy App Built For Quick Rounds On Android." },
+      { name: "Gold Rummy", series: "rummy", gameType: "rummy", bonus: "Sign Up Bonus ₹30-250", minWd: "Min. Withdrawal ₹100", downloads: "37 Lakh+", rating: "4.8★", url: "https://t.me/earnoy", logo: "gold-rummy.jpg", desc: "Gold-Themed Rummy Lobby With Smooth Menus On Android." },
 
-      // Jaiho Series (All 6 in Uniform 2 Per Line Cards)
-      { name: "Jaiho Win", series: "jaiho", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", downloads: "75 Lakh+", rating: "4.8★", url: "https://www.jaihowin12.com/?code=1XNMA3RTXLW&t=1795903068", logo: "jaiho-win.jpg", desc: "Jaiho Win Edition With Quick Rooms, Daily Check-Ins, And Smooth Mobile Speed." },
-      { name: "Jaiho 777", series: "jaiho", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", downloads: "920K+", rating: "4.7★", url: "https://t.me/earnoy", logo: "jaiho-777.jpg", desc: "Jaiho 777 Edition Featuring Fast Rounds, Simple Controls, And Regular Event Bonuses." },
-      { name: "Jaiho Rummy", series: "jaiho", bonus: "Sign Up Bonus ₹20-220", minWd: "Min. Withdrawal ₹100", downloads: "4.5 Lakh+", rating: "4.6★", url: "https://t.me/earnoy", logo: "jaiho-rummy.jpg", desc: "Jaiho Rummy Edition Combining Jaiho Style With Classic Tables And Quick Switching." },
-      { name: "Jaiho Play", series: "jaiho", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", downloads: "630K+", rating: "4.7★", url: "https://9r52e3cu.jaihogo.com/?code=EGP5TMYSZ4Y&t=1796111474", logo: "jaiho-play.jpg", desc: "Jaiho Play Edition Built For Lightweight Mobile Play With Smooth Lobby And Clear Bonus Milestones." },
-      { name: "Jaiho Spin", series: "jaiho", bonus: "Sign Up Bonus ₹15-190", minWd: "Min. Withdrawal ₹100", downloads: "280K+", rating: "4.5★", url: "https://t.me/earnoy", logo: "jaiho-spin.jpg", desc: "Jaiho Spin Edition With Clean Menus And Instant Lobby Access." },
-      { name: "Jaiho Arcade", series: "jaiho", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", downloads: "120 Million+", rating: "4.9★", url: "https://jaihoreferral10.com/?code=AZDHH786EPP&t=1795903750", logo: "jaiho-arcade.jpg", desc: "Jaiho Arcade Edition With Vibrant Rooms, Smooth Animations, And Quick Controls." },
+      // Jaiho Series
+      { name: "Jaiho Win", series: "jaiho", gameType: "jaiho", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", downloads: "75 Lakh+", rating: "4.8★", url: "https://www.jaihowin12.com/?code=1XNMA3RTXLW&t=1795903068", logo: "jaiho-win.jpg", desc: "Jaiho Win Edition With Quick Rooms And Smooth Android Speed." },
+      { name: "Jaiho 777", series: "jaiho", gameType: "jaiho", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", downloads: "920K+", rating: "4.7★", url: "https://t.me/earnoy", logo: "jaiho-777.jpg", desc: "Jaiho 777 Edition Featuring Fast Rounds And Simple Controls On Android." },
+      { name: "Jaiho Rummy", series: "jaiho", gameType: "jaiho", bonus: "Sign Up Bonus ₹20-220", minWd: "Min. Withdrawal ₹100", downloads: "4.5 Lakh+", rating: "4.6★", url: "https://t.me/earnoy", logo: "jaiho-rummy.jpg", desc: "Jaiho Rummy Edition Combining Jaiho Style With Classic Tables On Android." },
+      { name: "Jaiho Play", series: "jaiho", gameType: "jaiho", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", downloads: "630K+", rating: "4.7★", url: "https://9r52e3cu.jaihogo.com/?code=EGP5TMYSZ4Y&t=1796111474", logo: "jaiho-play.jpg", desc: "Jaiho Play Edition Built For Lightweight Android Play With Smooth Lobby." },
+      { name: "Jaiho Spin", series: "jaiho", gameType: "jaiho", bonus: "Sign Up Bonus ₹15-190", minWd: "Min. Withdrawal ₹100", downloads: "280K+", rating: "4.5★", url: "https://t.me/earnoy", logo: "jaiho-spin.jpg", desc: "Jaiho Spin Edition With Clean Menus And Instant Lobby Access On Android." },
+      { name: "Jaiho Arcade", series: "jaiho", gameType: "jaiho", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", downloads: "120 Million+", rating: "4.9★", url: "https://jaihoreferral10.com/?code=AZDHH786EPP&t=1795903750", logo: "jaiho-arcade.jpg", desc: "Jaiho Arcade Edition With Vibrant Rooms And Quick Controls On Android." },
 
-      // Yono, Spin & Slots Series
-      { name: "Yono 777", series: "other", bonus: "Sign Up Bonus ₹20-250", minWd: "Min. Withdrawal ₹100", downloads: "130 Million+", rating: "4.9★", url: "https://yono777spins.net/?code=F9MFU9C9BYZ&t=1795714120", logo: "yono-777.jpg", desc: "High-Popularity Yono 777 Edition With Fast Menus And Smooth Mobile Play." },
-      { name: "Yono Arcade", series: "other", bonus: "Sign Up Bonus ₹20-250", minWd: "Min. Withdrawal ₹100", downloads: "78 Lakh+", rating: "4.8★", url: "https://uonoreferral5.com/?code=96LCHE4KUHA&t=1795906922", logo: "yono-arcade.jpg", desc: "Arcade-Style Yono Lobby With Quick Switching And Responsive Touch Controls." },
-      { name: "Yono Slots", series: "other", bonus: "Sign Up Bonus ₹20-250", minWd: "Min. Withdrawal ₹100", downloads: "105 Million+", rating: "4.9★", url: "https://t.me/earnoy", logo: "yono-slots.jpg", desc: "Yono Slots Edition With Clean Animations And Quick-Start Mobile Interface." },
-      { name: "Spin 777", series: "other", bonus: "Sign Up Bonus ₹10-150", minWd: "Min. Withdrawal ₹100", downloads: "2.8 Lakh+", rating: "4.6★", url: "https://spin777ff.com/?code=7V9BLFF7ZT6&t=1795713500", logo: "spin-777.jpg", desc: "Lightweight Spin Lobby With Easy Controls And Regular Bonus Drops." },
-      { name: "Spin Gold", series: "other", bonus: "Sign Up Bonus ₹15-180", minWd: "Min. Withdrawal ₹100", downloads: "510K+", rating: "4.5★", url: "https://spingoldv.com/?code=HLT46KS8X1P&t=1795714301", logo: "spin-gold.jpg", desc: "Gold Spin Edition With Crisp Buttons And Smooth Mobile Transitions." },
-      { name: "Jeet Spin", series: "other", bonus: "Sign Up Bonus ₹20-210", minWd: "Min. Withdrawal ₹100", downloads: "440K+", rating: "4.6★", url: "https://www.jeetspin17.com/?code=SYHQ1BC5J45&t=1795715873", logo: "jeet-spin.jpg", desc: "Fast Spin App With Clean Layout And Quick Lobby Access." },
-      { name: "Spin Crush", series: "other", bonus: "Sign Up Bonus ₹10-199", minWd: "Min. Withdrawal ₹100", downloads: "730K+", rating: "4.7★", url: "https://bsiusagakaao.2sosbfgsnaosle02.com/?code=PYSJDX956FP&t=1795818974", logo: "spin-crush.jpg", desc: "Responsive Spin Edition With Smooth Rounds And Simple Wallet View." },
-      { name: "Spin 101", series: "other", bonus: "Sign Up Bonus ₹10-101", minWd: "Min. Withdrawal ₹100", downloads: "1.9 Lakh+", rating: "4.5★", url: "https://101-spin.com/?code=P4CHVSJRF4E&t=1795752945", logo: "spin-101.jpg", desc: "Compact Spin Lobby Built For Quick Taps And Smooth Performance." },
-      { name: "Spin Winner", series: "other", bonus: "Sign Up Bonus ₹25-240", minWd: "Min. Withdrawal ₹100", downloads: "1.6 Lakh+", rating: "4.5★", url: "https://asspinwinner.com/?code=SDNDA1J4RJ6&t=1795906781", logo: "spin-winner.jpg", desc: "Simple Spin Layout With Quick Transitions And Clear Bonus Range." },
-      { name: "Yes Spin", series: "other", bonus: "Sign Up Bonus ₹10-160", minWd: "Min. Withdrawal ₹100", downloads: "145K+", rating: "4.4★", url: "https://t.me/earnoy", logo: "yes-spin.jpg", desc: "Easy Spin Interface With Lightweight Loading On Mobile Devices." },
-      { name: "567 Slots", series: "other", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", downloads: "48 Lakh+", rating: "4.8★", url: "https://join567slots.cc/?code=4NY9XBL6P2Z&t=1795775070", logo: "567-slots.jpg", desc: "Popular 567 Slots Edition Featuring Smooth Reels And Quick Navigation." },
-      { name: "Saga Slots", series: "other", bonus: "Sign Up Bonus ₹10-149", minWd: "Min. Withdrawal ₹100", downloads: "160K+", rating: "4.4★", url: "https://www.sagaslots22.com/?code=41LRC82D1NN&t=1795744759", logo: "saga-slots.jpg", desc: "Clean Slots App With Fast Start And Simple Mobile Controls." },
-      { name: "Share Slots", series: "other", bonus: "Sign Up Bonus ₹15-185", minWd: "Min. Withdrawal ₹100", downloads: "245K+", rating: "4.5★", url: "https://share0044.com/?code=YAZBA4CLL9G&t=1795776496", logo: "share-slots.jpg", desc: "Smooth Slots Lobby With Clear Menus And Everyday Bonus Updates." },
-      { name: "Slots Spin", series: "other", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", downloads: "530K+", rating: "4.6★", url: "https://slotsspinp.com/?code=XJBMKBHGLLX&t=1795907506", logo: "slots-spin.jpg", desc: "Combined Slots & Spin Lobby With Fast Response And Clean Ui." },
-      { name: "Slot Winner", series: "other", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", downloads: "410K+", rating: "4.6★", url: "https://slotswinnerv.com/?code=K4EVZB2NYLZ&t=1795905769", logo: "slots-winner.jpg", desc: "Responsive Slots Lobby With Quick Switching And Clear Stats." },
-      { name: "Ind Slots", series: "other", bonus: "Sign Up Bonus ₹20-230", minWd: "Min. Withdrawal ₹100", downloads: "350K+", rating: "4.5★", url: "https://www.indslotplatform.in/?code=T2QCW93ECY4&t=1796073974", logo: "ind-slots.jpg", desc: "Ind Slots Platform With Smooth Slot & Spin Lobby, Quick Entry, And Clean Mobile Controls." },
-      { name: "101z", series: "other", bonus: "Sign Up Bonus ₹10-120", minWd: "Min. Withdrawal ₹100", downloads: "215K+", rating: "4.4★", url: "https://101z11.com/?code=398CK5TX75E&t=1795714387", logo: "101z.jpg", desc: "Fast-Loading Lobby With Clean Controls And Simple Layout." },
-      { name: "Maha Games", series: "other", bonus: "Sign Up Bonus ₹40-300", minWd: "Min. Withdrawal ₹100", downloads: "950K+", rating: "4.7★", url: "https://mahagames-52.com/?code=J24ZXG52D6H&t=1795775281", logo: "maha-games.jpg", desc: "Multi-Mode Game Hub With Smooth Ui And Regular Bonus Events." },
-      { name: "Bingo 101", series: "other", bonus: "Sign Up Bonus ₹10-160", minWd: "Min. Withdrawal ₹100", downloads: "310K+", rating: "4.6★", url: "https://bingoo101.help/?code=3WFPGCG5UQT&t=1795775543", logo: "bingo-101.jpg", desc: "Quick Bingo & Number Lobby With Crisp Visuals And Easy Play." },
-      { name: "Yn 777", series: "other", bonus: "Sign Up Bonus ₹45-299", minWd: "Min. Withdrawal ₹100", downloads: "115 Million+", rating: "4.9★", url: "https://www.yn077.com/?code=4SWBKP728KQ&t=1795775979", logo: "yn777.jpg", desc: "High-Reach Yn 777 Edition With Fast Performance And Smooth Lobby." },
-      { name: "Mbm Bet", series: "other", bonus: "Sign Up Bonus ₹25-200", minWd: "Min. Withdrawal ₹100", downloads: "820K+", rating: "4.7★", url: "https://www.mbmbet9.com/?code=g9hQUFMWWYP&t=1795776321", logo: "mbm-bet.jpg", desc: "Clean Interface With Quick Lobby Access And Regular Bonus Updates." },
-      { name: "Neta Vip", series: "other", bonus: "Sign Up Bonus ₹50-320", minWd: "Min. Withdrawal ₹100", downloads: "52 Lakh+", rating: "4.8★", url: "https://neta7.vip/?code=DR0HU9LSKHP&t=1795776650", logo: "neta-vip.jpg", desc: "Vip-Styled Lobby With Fast Menus And Smooth Mobile Response." },
-      { name: "Club Inr", series: "other", bonus: "Sign Up Bonus ₹20-230", minWd: "Min. Withdrawal ₹100", downloads: "380K+", rating: "4.6★", url: "https://clubinrvip1.vip/?code=9VC5TDHHWXG&t=1795902117", logo: "club-inr.jpg", desc: "Club Lobby With Clean Navigation And Steady Mobile Performance." },
-      { name: "Hindi 777", series: "other", bonus: "Sign Up Bonus ₹20-250", minWd: "Min. Withdrawal ₹100", downloads: "670K+", rating: "4.7★", url: "https://www.hindi777agent4.com/?code=7LFULFZU53W&t=1795903018", logo: "hindi-777.jpg", desc: "Easy-To-Follow Lobby With Quick Start And Regular Bonus Perks." },
-      { name: "Dhan Game", series: "other", bonus: "Sign Up Bonus ₹30-260", minWd: "Min. Withdrawal ₹100", downloads: "29 Lakh+", rating: "4.8★", url: "https://www.dhangameaccount.com/?code=L2VJT9CV1T6&t=1795903420", logo: "dhan-game.jpg", desc: "Smooth Mobile Game Hub With Clear Menus And Fast Switching." },
-      { name: "789 Jackpot", series: "other", bonus: "Sign Up Bonus ₹35-290", minWd: "Min. Withdrawal ₹100", downloads: "890K+", rating: "4.7★", url: "https://join789jackpots.cc/?code=S3M7WPLCMBA&t=1795904747", logo: "789-jackpot.jpg", desc: "Fast-Loading Lobby With Clean Controls And Regular Event Alerts." },
-      { name: "Ind Club", series: "other", bonus: "Sign Up Bonus ₹30-260", minWd: "Min. Withdrawal ₹100", downloads: "980K+", rating: "4.7★", url: "https://indclubhhh.com/?code=W23FHMKEC5G&t=1795907937", logo: "ind-club.jpg", desc: "Responsive Mobile Club Lobby With Quick Start And Clear Stats." }
+      // Spin Series (Alag)
+      { name: "Spin 777", series: "other", gameType: "spin", bonus: "Sign Up Bonus ₹10-150", minWd: "Min. Withdrawal ₹100", downloads: "2.8 Lakh+", rating: "4.6★", url: "https://spin777ff.com/?code=7V9BLFF7ZT6&t=1795713500", logo: "spin-777.jpg", desc: "Lightweight Spin Lobby With Easy Controls On Android." },
+      { name: "Spin Gold", series: "other", gameType: "spin", bonus: "Sign Up Bonus ₹15-180", minWd: "Min. Withdrawal ₹100", downloads: "510K+", rating: "4.5★", url: "https://spingoldv.com/?code=HLT46KS8X1P&t=1795714301", logo: "spin-gold.jpg", desc: "Gold Spin Edition With Crisp Buttons On Android." },
+      { name: "Jeet Spin", series: "other", gameType: "spin", bonus: "Sign Up Bonus ₹20-210", minWd: "Min. Withdrawal ₹100", downloads: "440K+", rating: "4.6★", url: "https://www.jeetspin17.com/?code=SYHQ1BC5J45&t=1795715873", logo: "jeet-spin.jpg", desc: "Fast Spin App With Clean Layout On Android." },
+      { name: "Spin Crush", series: "other", gameType: "spin", bonus: "Sign Up Bonus ₹10-199", minWd: "Min. Withdrawal ₹100", downloads: "730K+", rating: "4.7★", url: "https://bsiusagakaao.2sosbfgsnaosle02.com/?code=PYSJDX956FP&t=1795818974", logo: "spin-crush.jpg", desc: "Responsive Spin Edition With Smooth Rounds On Android." },
+      { name: "Spin 101", series: "other", gameType: "spin", bonus: "Sign Up Bonus ₹10-101", minWd: "Min. Withdrawal ₹100", downloads: "1.9 Lakh+", rating: "4.5★", url: "https://101-spin.com/?code=P4CHVSJRF4E&t=1795752945", logo: "spin-101.jpg", desc: "Compact Spin Lobby Built For Quick Taps On Android." },
+      { name: "Spin Winner", series: "other", gameType: "spin", bonus: "Sign Up Bonus ₹25-240", minWd: "Min. Withdrawal ₹100", downloads: "1.6 Lakh+", rating: "4.5★", url: "https://asspinwinner.com/?code=SDNDA1J4RJ6&t=1795906781", logo: "spin-winner.jpg", desc: "Simple Spin Layout With Quick Transitions On Android." },
+      { name: "Yes Spin", series: "other", gameType: "spin", bonus: "Sign Up Bonus ₹10-160", minWd: "Min. Withdrawal ₹100", downloads: "145K+", rating: "4.4★", url: "https://t.me/earnoy", logo: "yes-spin.jpg", desc: "Easy Spin Interface With Lightweight Loading On Android." },
+
+      // Slots Series (Alag)
+      { name: "Yono Slots", series: "other", gameType: "slots", bonus: "Sign Up Bonus ₹20-250", minWd: "Min. Withdrawal ₹100", downloads: "105 Million+", rating: "4.9★", url: "https://t.me/earnoy", logo: "yono-slots.jpg", desc: "Yono Slots Edition With Clean Animations On Android." },
+      { name: "567 Slots", series: "other", gameType: "slots", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", downloads: "48 Lakh+", rating: "4.8★", url: "https://join567slots.cc/?code=4NY9XBL6P2Z&t=1795775070", logo: "567-slots.jpg", desc: "Popular 567 Slots Edition Featuring Smooth Reels On Android." },
+      { name: "Saga Slots", series: "other", gameType: "slots", bonus: "Sign Up Bonus ₹10-149", minWd: "Min. Withdrawal ₹100", downloads: "160K+", rating: "4.4★", url: "https://www.sagaslots22.com/?code=41LRC82D1NN&t=1795744759", logo: "saga-slots.jpg", desc: "Clean Slots App With Fast Start On Android." },
+      { name: "Share Slots", series: "other", gameType: "slots", bonus: "Sign Up Bonus ₹15-185", minWd: "Min. Withdrawal ₹100", downloads: "245K+", rating: "4.5★", url: "https://share0044.com/?code=YAZBA4CLL9G&t=1795776496", logo: "share-slots.jpg", desc: "Smooth Slots Lobby With Clear Menus On Android." },
+      { name: "Slots Spin", series: "other", gameType: "slots", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", downloads: "530K+", rating: "4.6★", url: "https://slotsspinp.com/?code=XJBMKBHGLLX&t=1795907506", logo: "slots-spin.jpg", desc: "Combined Slots & Spin Lobby With Fast Response On Android." },
+      { name: "Slot Winner", series: "other", gameType: "slots", bonus: "Sign Up Bonus ₹25-250", minWd: "Min. Withdrawal ₹100", downloads: "410K+", rating: "4.6★", url: "https://slotswinnerv.com/?code=K4EVZB2NYLZ&t=1795905769", logo: "slots-winner.jpg", desc: "Responsive Slots Lobby With Quick Switching On Android." },
+      { name: "Ind Slots", series: "other", gameType: "slots", bonus: "Sign Up Bonus ₹20-230", minWd: "Min. Withdrawal ₹100", downloads: "350K+", rating: "4.5★", url: "https://www.indslotplatform.in/?code=T2QCW93ECY4&t=1796073974", logo: "ind-slots.jpg", desc: "Ind Slots Platform With Smooth Slot & Spin Lobby On Android." },
+
+      // Arcade Series (Alag)
+      { name: "Yono Arcade", series: "other", gameType: "arcade", bonus: "Sign Up Bonus ₹20-250", minWd: "Min. Withdrawal ₹100", downloads: "78 Lakh+", rating: "4.8★", url: "https://uonoreferral5.com/?code=96LCHE4KUHA&t=1795906922", logo: "yono-arcade.jpg", desc: "Arcade-Style Lobby With Quick Switching On Android." },
+      { name: "101z", series: "other", gameType: "arcade", bonus: "Sign Up Bonus ₹10-120", minWd: "Min. Withdrawal ₹100", downloads: "215K+", rating: "4.4★", url: "https://101z11.com/?code=398CK5TX75E&t=1795714387", logo: "101z.jpg", desc: "Fast-Loading Arcade Lobby With Clean Controls On Android." },
+      { name: "Maha Games", series: "other", gameType: "arcade", bonus: "Sign Up Bonus ₹40-300", minWd: "Min. Withdrawal ₹100", downloads: "950K+", rating: "4.7★", url: "https://mahagames-52.com/?code=J24ZXG52D6H&t=1795775281", logo: "maha-games.jpg", desc: "Multi-Mode Arcade Hub With Smooth Ui On Android." },
+      { name: "Bingo 101", series: "other", gameType: "arcade", bonus: "Sign Up Bonus ₹10-160", minWd: "Min. Withdrawal ₹100", downloads: "310K+", rating: "4.6★", url: "https://bingoo101.help/?code=3WFPGCG5UQT&t=1795775543", logo: "bingo-101.jpg", desc: "Quick Bingo & Arcade Number Lobby With Crisp Visuals On Android." },
+      { name: "Dhan Game", series: "other", gameType: "arcade", bonus: "Sign Up Bonus ₹30-260", minWd: "Min. Withdrawal ₹100", downloads: "29 Lakh+", rating: "4.8★", url: "https://www.dhangameaccount.com/?code=L2VJT9CV1T6&t=1795903420", logo: "dhan-game.jpg", desc: "Smooth Mobile Arcade Game Hub With Clear Menus On Android." },
+
+      // Yono, 777 & Vip Series (Alag)
+      { name: "Yono 777", series: "other", gameType: "yono", bonus: "Sign Up Bonus ₹20-250", minWd: "Min. Withdrawal ₹100", downloads: "130 Million+", rating: "4.9★", url: "https://yono777spins.net/?code=F9MFU9C9BYZ&t=1795714120", logo: "yono-777.jpg", desc: "High-Popularity Yono 777 Edition With Fast Menus On Android." },
+      { name: "Yn 777", series: "other", gameType: "vip777", bonus: "Sign Up Bonus ₹45-299", minWd: "Min. Withdrawal ₹100", downloads: "115 Million+", rating: "4.9★", url: "https://www.yn077.com/?code=4SWBKP728KQ&t=1795775979", logo: "yn777.jpg", desc: "High-Reach Yn 777 Edition With Fast Performance On Android." },
+      { name: "Mbm Bet", series: "other", gameType: "vip777", bonus: "Sign Up Bonus ₹25-200", minWd: "Min. Withdrawal ₹100", downloads: "820K+", rating: "4.7★", url: "https://www.mbmbet9.com/?code=g9hQUFMWWYP&t=1795776321", logo: "mbm-bet.jpg", desc: "Clean Interface With Quick Lobby Access On Android." },
+      { name: "Neta Vip", series: "other", gameType: "vip777", bonus: "Sign Up Bonus ₹50-320", minWd: "Min. Withdrawal ₹100", downloads: "52 Lakh+", rating: "4.8★", url: "https://neta7.vip/?code=DR0HU9LSKHP&t=1795776650", logo: "neta-vip.jpg", desc: "Vip-Styled Lobby With Fast Menus On Android." },
+      { name: "Club Inr", series: "other", gameType: "vip777", bonus: "Sign Up Bonus ₹20-230", minWd: "Min. Withdrawal ₹100", downloads: "380K+", rating: "4.6★", url: "https://clubinrvip1.vip/?code=9VC5TDHHWXG&t=1795902117", logo: "club-inr.jpg", desc: "Club Lobby With Clean Navigation On Android." },
+      { name: "Hindi 777", series: "other", gameType: "vip777", bonus: "Sign Up Bonus ₹20-250", minWd: "Min. Withdrawal ₹100", downloads: "670K+", rating: "4.7★", url: "https://www.hindi777agent4.com/?code=7LFULFZU53W&t=1795903018", logo: "hindi-777.jpg", desc: "Easy-To-Follow Lobby With Quick Start On Android." },
+      { name: "789 Jackpot", series: "other", gameType: "vip777", bonus: "Sign Up Bonus ₹35-290", minWd: "Min. Withdrawal ₹100", downloads: "890K+", rating: "4.7★", url: "https://join789jackpots.cc/?code=S3M7WPLCMBA&t=1795904747", logo: "789-jackpot.jpg", desc: "Fast-Loading Lobby With Clean Controls On Android." },
+      { name: "Ind Club", series: "other", gameType: "vip777", bonus: "Sign Up Bonus ₹30-260", minWd: "Min. Withdrawal ₹100", downloads: "980K+", rating: "4.7★", url: "https://indclubhhh.com/?code=W23FHMKEC5G&t=1795907937", logo: "ind-club.jpg", desc: "Responsive Mobile Club Lobby With Quick Start On Android." }
     ].map(function (g) {
       return Object.assign({}, g, {
         name: toTitleCase(g.name),
@@ -2365,33 +2393,39 @@
       });
     });
 
-    const HEADER_SLIDE_ASSETS = [
-      "spin-dost.jpg",
-      "yono-rummy.jpg",
-      "yono-games.jpg",
-      "yono-vip.jpg",
-      "diwa-rich.jpg",
-      "diwa-wow.jpg",
-      "diwa-king.jpg",
-      "jaiho-win.jpg",
-      "jaiho-play.jpg",
-      "jaiho-arcade.jpg",
-      "123-rummy.jpg",
-      "rummy77.jpg",
-      "win-rummy.jpg",
-      "567-slots.jpg",
-      "yono-777.jpg",
-      "spin-777.jpg"
+    const NEW_LAUNCH_NAMES_20 = [
+      "Spin Dost", "Rush Gala", "Spin Rummy", "Vip Rummy",
+      "123 Rummy", "Rummy Zip", "Money Rummy", "Boss Rummy",
+      "Cash Rummy", "Jaiho Play", "Jeet Spin", "Gold Rummy",
+      "Game Rummy", "Joy Rummy", "Jaiho Win", "Win Rummy",
+      "Abc Rummy", "Jaiho Rummy", "Hi Rummy", "Ok Rummy"
     ];
 
-    function mountHeaderSlider() {
-      const track = document.getElementById("headerSlideTrack");
-      if (!track || !HEADER_SLIDE_ASSETS.length) return;
-      const loopList = HEADER_SLIDE_ASSETS.concat(HEADER_SLIDE_ASSETS);
-      track.innerHTML = loopList.map(function (file) {
-        return '<div class="header-slide-item"><img src="' + file + '" alt="" loading="lazy" onerror="this.parentElement.style.display=\'none\'" /></div>';
-      }).join("");
+    function buildNewLaunchItems20() {
+      return NEW_LAUNCH_NAMES_20.map(function (targetName) {
+        const found = GAMES.find(function (g) {
+          return g.name.toLowerCase() === targetName.toLowerCase();
+        });
+        if (found) {
+          return Object.assign({}, found, { series: "launch" });
+        }
+        const slug = targetName.toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".jpg";
+        return {
+          name: targetName,
+          series: "launch",
+          gameType: "launch",
+          bonus: "Sign Up Bonus ₹20-220",
+          minWd: "Min. Withdrawal ₹100",
+          downloads: "450K+",
+          rating: "4.6★",
+          url: "https://t.me/earnoy",
+          logo: slug,
+          desc: targetName + " Listed Under Earnoy New Launches For Android Devices (Not For IPhone). Min. Withdrawal ₹100."
+        };
+      });
     }
+
+    const NEW_LAUNCH_ITEMS_20 = buildNewLaunchItems20();
 
     const PALETTES = [
       { bg: "linear-gradient(135deg, #e11d48, #881337)", fg: "#ffe4e6" },
@@ -2406,10 +2440,31 @@
     const MOON_SVG = '<svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
 
     let activeTab = "home";
+    let showNewLaunchesSection = false;
     let selectedGameName = "";
     let subViewOpen = false;
     let ignoringPopState = false;
     let savedScrollY = 0;
+    let activeGuideKey = "";
+    let activeInlineCatKey = "";
+
+    function openDashDrawer() {
+      document.getElementById("dashDrawer").classList.add("open");
+      document.getElementById("dashBackdrop").classList.add("open");
+    }
+
+    function closeDashDrawer() {
+      document.getElementById("dashDrawer").classList.remove("open");
+      document.getElementById("dashBackdrop").classList.remove("open");
+    }
+
+    function flashCardWithoutScroll(elId) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.classList.remove("jump-target-anim");
+      void el.offsetWidth;
+      el.classList.add("jump-target-anim");
+    }
 
     function syncHeaderAndHeroForTab(tab) {
       const topHeading = document.getElementById("topBrandHeading");
@@ -2417,27 +2472,53 @@
       const heroHeading = document.getElementById("heroHeading");
       const heroDesc = document.getElementById("heroDesc");
 
+      if (showNewLaunchesSection) {
+        topHeading.textContent = "All Yono Games";
+        heroTag.textContent = "New Launches Hub • Fresh Apps";
+        heroHeading.textContent = "New Launches";
+        heroDesc.textContent = "Showing Fresh New Launch Games With Animated Badges, Bonus Info & Details For Android (Not For IPhone).";
+        return;
+      }
+
       if (tab === "diwa") {
         topHeading.textContent = "All Diwa Games";
-        heroTag.textContent = "Verified 2026 List • All Diwa Hub";
+        heroTag.textContent = "Verified 2026 List • Android Only";
         heroHeading.textContent = "All Diwa Games";
-        heroDesc.textContent = "Top 4 New Diwa Games Followed By 3-Per-Line Diwa Lineup With Jili Games, Slot Games, Rummy, Casino, High Winning, Instant Withdrawal, Min Withdrawal ₹100 & Min Deposit ₹10.";
+        heroDesc.textContent = "Top 4 New Diwa Games Followed By Diwa Lineup With Jili Games, Slot Games, Rummy, Casino, Instant Withdrawal & Min Withdrawal ₹100 (Android Only, Not For IPhone).";
       } else {
-        topHeading.textContent = "ALL YONO GAMES";
-        heroTag.textContent = "Verified 2026 List • Series Wise Hub";
-        heroHeading.textContent = "ALL YONO GAMES";
-        heroDesc.textContent = "Series-Wise Rummy, Yono & Jaiho Apps With Highest Bonus Picks (₹50-999+) Right Below New Games And Direct All Apps Downloads.";
+        topHeading.textContent = "All Yono Games";
+        heroTag.textContent = "Verified 2026 List • Android Hub";
+        heroHeading.textContent = "All Yono Games";
+        heroDesc.textContent = "Explore All Yono Apps & New Launches, Highest Bonus Picks, Rummy, Jaiho, Spin, Slots, Arcade & All Diwa Games With Clear Bonus, Withdrawal & Android Info (Not For IPhone).";
       }
     }
 
-    function restoreSavedScrollExact() {
-      const targetY = savedScrollY;
+    function applyNewLaunchesExclusiveMode() {
+      const launchSec = document.getElementById("newLaunches19Section");
+      const mainDir = document.getElementById("mainDirectoryContent");
+      const btnAll = document.getElementById("btnSwitchAllYonoApps");
+      const btnLaunch = document.getElementById("btnSwitchNewLaunches");
+
+      if (launchSec) launchSec.style.display = showNewLaunchesSection ? "block" : "none";
+      if (mainDir) mainDir.style.display = showNewLaunchesSection ? "none" : "block";
+      if (btnAll) btnAll.classList.toggle("active", !showNewLaunchesSection);
+      if (btnLaunch) btnLaunch.classList.toggle("active", showNewLaunchesSection);
+      syncHeaderAndHeroForTab(activeTab);
+    }
+
+    function lockScrollToY(y) {
+      const safeY = Math.max(0, Number(y) || 0);
+      window.scrollTo(0, safeY);
       requestAnimationFrame(function () {
-        window.scrollTo({ top: targetY, left: 0, behavior: "instant" });
-        setTimeout(function () {
-          window.scrollTo({ top: targetY, left: 0, behavior: "instant" });
-        }, 40);
+        window.scrollTo(0, safeY);
+        requestAnimationFrame(function () {
+          window.scrollTo(0, safeY);
+        });
       });
+    }
+
+    function restoreSavedScrollExact() {
+      lockScrollToY(savedScrollY);
     }
 
     function isSubViewVisible() {
@@ -2446,7 +2527,10 @@
     }
 
     function pushSubViewHistory() {
-      savedScrollY = window.scrollY || window.pageYOffset || 0;
+      savedScrollY = Math.max(
+        0,
+        window.scrollY || window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0
+      );
       if (!subViewOpen && window.history && typeof window.history.pushState === "function") {
         try {
           window.history.pushState({ earnoySubView: true, tab: activeTab, scrollY: savedScrollY }, "");
@@ -2456,6 +2540,7 @@
     }
 
     function hideSubViewsOnly(restorePos) {
+      const targetY = restorePos !== false ? savedScrollY : 0;
       subViewOpen = false;
       document.getElementById("viewGameDetail").style.display = "none";
       document.getElementById("viewTelegramHub").style.display = "none";
@@ -2463,17 +2548,16 @@
       document.getElementById("viewHome").style.display = activeTab === "home" ? "block" : "none";
       document.getElementById("viewAllApps").style.display = activeTab === "all" ? "block" : "none";
       document.getElementById("viewAllDiwa").style.display = activeTab === "diwa" ? "block" : "none";
-      syncHeaderAndHeroForTab(activeTab);
+      applyNewLaunchesExclusiveMode();
 
-      document.querySelectorAll(".dock-item").forEach(function (el) {
-        el.classList.remove("active");
-      });
+      document.querySelectorAll(".dock-item").forEach(function (el) { el.classList.remove("active"); });
       const currentDock = document.getElementById("tab-" + activeTab);
       if (currentDock) currentDock.classList.add("active");
 
       renderDirectory();
       if (restorePos !== false) {
-        restoreSavedScrollExact();
+        savedScrollY = targetY;
+        lockScrollToY(targetY);
       }
     }
 
@@ -2482,31 +2566,37 @@
         hideSubViewsOnly(true);
         return;
       }
+      const targetY = savedScrollY;
       if (subViewOpen && window.history && window.history.length > 1) {
         subViewOpen = false;
+        savedScrollY = targetY;
         hideSubViewsOnly(true);
         try {
           ignoringPopState = true;
           window.history.back();
-          setTimeout(function () { ignoringPopState = false; }, 120);
+          setTimeout(function () {
+            ignoringPopState = false;
+            lockScrollToY(targetY);
+          }, 80);
         } catch (e) {
           ignoringPopState = false;
+          lockScrollToY(targetY);
         }
       } else {
         hideSubViewsOnly(true);
       }
     }
 
-    window.addEventListener("popstate", function (event) {
+    window.addEventListener("popstate", function () {
       if (ignoringPopState) {
         ignoringPopState = false;
+        restoreSavedScrollExact();
         return;
-      }
-      if (event && event.state && typeof event.state.scrollY === "number") {
-        savedScrollY = event.state.scrollY;
       }
       if (isSubViewVisible()) {
         hideSubViewsOnly(true);
+      } else {
+        restoreSavedScrollExact();
       }
     });
 
@@ -2530,9 +2620,7 @@
       document.body.style.backgroundColor = whiteOn ? "#eef0f4" : "#050508";
       document.body.style.color = whiteOn ? "#090b10" : "#ffffff";
       syncThemeIcon();
-      try {
-        localStorage.setItem("earnoy_theme_mode", whiteOn ? "white" : "dark");
-      } catch (e) {}
+      try { localStorage.setItem("earnoy_theme_mode", whiteOn ? "white" : "dark"); } catch (e) {}
     }
 
     function toggleWhiteDark() {
@@ -2549,22 +2637,14 @@
 
       img.addEventListener("load", function () {
         if (!img.naturalWidth || img.naturalWidth <= 16) {
-          if (idx < fallbacks.length) {
-            img.src = fallbacks[idx++];
-          } else {
-            img.style.display = "none";
-            fb.style.display = "flex";
-          }
+          if (idx < fallbacks.length) img.src = fallbacks[idx++];
+          else { img.style.display = "none"; fb.style.display = "flex"; }
         }
       });
 
       img.addEventListener("error", function () {
-        if (idx < fallbacks.length) {
-          img.src = fallbacks[idx++];
-        } else {
-          img.style.display = "none";
-          fb.style.display = "flex";
-        }
+        if (idx < fallbacks.length) img.src = fallbacks[idx++];
+        else { img.style.display = "none"; fb.style.display = "flex"; }
       });
     }
 
@@ -2575,27 +2655,17 @@
       if (upper === "SPIN CRUSH") return "Sc";
       if (upper === "567 SLOTS") return "567";
       const parts = name.trim().split(/\s+/);
-      if (parts.length >= 2) {
-        return toTitleCase(parts[0][0] + parts[1].slice(0, 2));
-      }
+      if (parts.length >= 2) return toTitleCase(parts[0][0] + parts[1].slice(0, 2));
       return toTitleCase(name.slice(0, 3));
     }
 
     function pickPalette(name) {
       const upper = name.toUpperCase();
-      if (upper.startsWith("DIWA")) {
-        return { bg: "linear-gradient(135deg, #be123c, #78350f)", fg: "#fef08a" };
-      }
-      if (upper.startsWith("JAIHO")) {
-        return { bg: "linear-gradient(135deg, #e11d48, #78350f)", fg: "#fef08a" };
-      }
-      if (upper.startsWith("YONO")) {
-        return { bg: "linear-gradient(135deg, #ca8a04, #881337)", fg: "#fef08a" };
-      }
+      if (upper.startsWith("DIWA")) return { bg: "linear-gradient(135deg, #be123c, #78350f)", fg: "#fef08a" };
+      if (upper.startsWith("JAIHO")) return { bg: "linear-gradient(135deg, #e11d48, #78350f)", fg: "#fef08a" };
+      if (upper.startsWith("YONO")) return { bg: "linear-gradient(135deg, #ca8a04, #881337)", fg: "#fef08a" };
       let sum = 0;
-      for (let i = 0; i < name.length; i++) {
-        sum += name.charCodeAt(i);
-      }
+      for (let i = 0; i < name.length; i++) sum += name.charCodeAt(i);
       return PALETTES[sum % PALETTES.length];
     }
 
@@ -2649,12 +2719,8 @@
 
     function applyGlowSelection(cardEl, gameName) {
       selectedGameName = gameName;
-      document.querySelectorAll(".game-glow").forEach(function (el) {
-        el.classList.remove("game-glow");
-      });
-      if (cardEl) {
-        cardEl.classList.add("game-glow");
-      }
+      document.querySelectorAll(".game-glow").forEach(function (el) { el.classList.remove("game-glow"); });
+      if (cardEl) cardEl.classList.add("game-glow");
     }
 
     function playButtonTapAnimation(btnEl, doneCb) {
@@ -2676,21 +2742,17 @@
       document.getElementById("directoryContainer").style.display = "none";
       document.getElementById("viewGameDetail").style.display = "none";
       document.getElementById("viewTelegramHub").style.display = "block";
-
-      document.querySelectorAll(".dock-item").forEach(function (el) {
-        el.classList.remove("active");
-      });
-
-      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      document.querySelectorAll(".dock-item").forEach(function (el) { el.classList.remove("active"); });
+      window.scrollTo(0, 0);
     }
 
     function buildFullDetailDescription(game) {
       const baseDesc = capitalizeFirstLetter(game.desc || (game.name + " Is A Mobile Game App With Smooth Tables And Quick Start."));
-      if (game.series === "diwa") {
-        if (baseDesc.indexOf("Jili Games") !== -1) {
-          return baseDesc;
-        }
+      if (game.series === "diwa" && baseDesc.indexOf("Jili Games") === -1) {
         return baseDesc + " " + DIWA_HIGHLIGHTS;
+      }
+      if (baseDesc.toLowerCase().indexOf("android") === -1) {
+        return baseDesc + " Supported On Android Only (Not For IPhone).";
       }
       return baseDesc;
     }
@@ -2703,25 +2765,26 @@
       document.getElementById("viewTelegramHub").style.display = "none";
       document.getElementById("viewGameDetail").style.display = "block";
 
-      document.getElementById("detailGameName").textContent = game.name;
+      document.getElementById("detailGameName").textContent = toTitleCase(game.name);
       const badgeMap = {
         diwa: "All Diwa Series",
         new: "New Yono Series",
         mega: "Highest Bonus (₹50-999+)",
         rummy: "Rummy Series",
         jaiho: "Jaiho Series",
-        other: "Yono / Spin / Slots Series"
+        other: "Series App",
+        launch: "New Launches"
       };
-      document.getElementById("detailCategoryBadge").textContent = badgeMap[game.series] || "Series App";
-      document.getElementById("detailBonusPill").textContent = game.bonus;
+      document.getElementById("detailCategoryBadge").textContent = toTitleCase(badgeMap[game.series] || "Series App");
+      document.getElementById("detailBonusPill").textContent = toTitleCase(game.bonus);
       document.getElementById("detailDownloadsVal").textContent = game.downloads || "500K+";
       document.getElementById("detailRatingLbl").textContent = "Downloads (" + (game.rating || "4.6★") + ")";
       document.getElementById("detailBonusShortVal").textContent = game.bonus.replace(/^Sign Up Bonus\s*/i, "");
-      document.getElementById("detailMinWdVal").textContent = (game.minWd || "Min. Withdrawal ₹100").replace(/^Min\.\s*Withdrawal\s*/i, "");
+      document.getElementById("detailMinWdVal").textContent = toTitleCase((game.minWd || "Min. Withdrawal ₹100").replace(/^Min\.\s*Withdrawal\s*/i, ""));
 
       const dlLink = document.getElementById("detailDownloadLink");
       dlLink.href = game.url || "https://t.me/earnoy";
-      dlLink.textContent = "Download " + game.name;
+      dlLink.textContent = "Download " + toTitleCase(game.name);
 
       document.getElementById("detailGameDesc").textContent = buildFullDetailDescription(game);
 
@@ -2729,7 +2792,7 @@
       iconHost.innerHTML = "";
       iconHost.appendChild(buildThumb(game));
 
-      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      window.scrollTo(0, 0);
     }
 
     function triggerSafeExternalLink(url) {
@@ -2759,43 +2822,33 @@
 
     function registerGameCardRef(game, cardEl) {
       cardEl.setAttribute("data-game-key", game.name.toLowerCase());
-      if (game.series === "diwa" && activeTab !== "diwa") {
-        cardEl.setAttribute("data-cross-tab", "diwa");
-      } else if (game.series !== "diwa" && activeTab === "diwa") {
-        cardEl.setAttribute("data-cross-tab", "home");
-      }
     }
 
-    function scrollToGameCard(game) {
+    function highlightGameCardWithoutScroll(game) {
       if (!game) return;
+      const keepY = window.scrollY || window.pageYOffset || 0;
       const key = game.name.toLowerCase();
-
       const targetTab = (game.series === "diwa" && activeTab !== "diwa")
         ? "diwa"
         : ((game.series !== "diwa" && activeTab === "diwa") ? "home" : activeTab);
 
-      if (targetTab !== activeTab) {
-        setTab(targetTab, false);
+      if (targetTab !== activeTab || showNewLaunchesSection) {
+        setTab(targetTab, false, false);
       }
 
       requestAnimationFrame(function () {
         const allMatches = Array.from(document.querySelectorAll('[data-game-key="' + key + '"]'));
         const visibleMatch = allMatches.find(function (el) {
           return el.offsetParent !== null && !el.closest("#searchTopBox");
-        }) || allMatches.find(function (el) {
-          return el.offsetParent !== null;
-        });
+        }) || allMatches.find(function (el) { return el.offsetParent !== null; });
 
         if (visibleMatch) {
           applyGlowSelection(visibleMatch, game.name);
-          const headerOffset = 72;
-          const rect = visibleMatch.getBoundingClientRect();
-          const absoluteTop = rect.top + (window.scrollY || window.pageYOffset || 0) - headerOffset;
-          window.scrollTo({ top: Math.max(0, absoluteTop), left: 0, behavior: "smooth" });
           visibleMatch.classList.remove("jump-target-anim");
           void visibleMatch.offsetWidth;
           visibleMatch.classList.add("jump-target-anim");
         }
+        window.scrollTo(0, keepY);
       });
     }
 
@@ -2805,11 +2858,8 @@
       if (selectedGameName === game.name) card.classList.add("game-glow");
       registerGameCardRef(game, card);
 
-      card.addEventListener("click", function () {
-        applyGlowSelection(card, game.name);
-      });
-
-      const thumbWrap = buildThumb(game);
+      card.addEventListener("click", function () { applyGlowSelection(card, game.name); });
+      card.appendChild(buildThumb(game));
 
       const nameDiv = document.createElement("div");
       nameDiv.className = "app-label";
@@ -2833,7 +2883,6 @@
         handleDownloadAction(game, card, false, dlBtn);
       });
 
-      card.appendChild(thumbWrap);
       card.appendChild(nameDiv);
       card.appendChild(bonusDiv);
       card.appendChild(statDiv);
@@ -2847,9 +2896,7 @@
       if (selectedGameName === game.name) card.classList.add("game-glow");
       registerGameCardRef(game, card);
 
-      card.addEventListener("click", function () {
-        applyGlowSelection(card, game.name);
-      });
+      card.addEventListener("click", function () { applyGlowSelection(card, game.name); });
 
       const topRow = document.createElement("div");
       topRow.className = "new-card-top";
@@ -2884,7 +2931,7 @@
       descDiv.className = "new-card-desc";
       descDiv.textContent = game.series === "diwa"
         ? "Jili Games, Slot Games, Rummy, Casino • Instant Withdrawal"
-        : capitalizeFirstLetter(game.desc || (game.name + " Edition With Smooth Tables And Quick Start."));
+        : capitalizeFirstLetter(game.desc || (game.name + " Edition For Android."));
 
       const dlBtn = document.createElement("button");
       dlBtn.type = "button";
@@ -2901,16 +2948,53 @@
       return card;
     }
 
-    function buildGridCard(game, directDownload, compactMode) {
-      return buildCompactNewCard(game, directDownload, compactMode);
-    }
+    function renderLaunch20Grid() {
+      const grid = document.getElementById("launch19Grid");
+      if (!grid) return;
+      grid.innerHTML = "";
 
-    function buildSingleCard(game, idx, directDownload) {
-      return buildCompactNewCard(game, directDownload);
+      NEW_LAUNCH_ITEMS_20.forEach(function (item) {
+        const tile = document.createElement("div");
+        tile.className = "launch-19-tile fade-card";
+
+        const left = document.createElement("div");
+        left.className = "launch-19-left";
+        left.appendChild(buildThumb(item));
+
+        const info = document.createElement("div");
+        info.style.minWidth = "0";
+        info.style.flex = "1";
+
+        const nm = document.createElement("div");
+        nm.className = "launch-19-name";
+        nm.textContent = toTitleCase(item.name);
+
+        const sub = document.createElement("div");
+        sub.className = "launch-19-sub";
+        sub.textContent = toTitleCase(item.bonus.replace(/^Sign Up Bonus\s*/i, "Bonus "));
+
+        info.appendChild(nm);
+        info.appendChild(sub);
+        left.appendChild(info);
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "launch-19-btn";
+        btn.textContent = "Details";
+        btn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          openGameDetailPage(item, tile);
+        });
+
+        tile.appendChild(left);
+        tile.appendChild(btn);
+        grid.appendChild(tile);
+      });
     }
 
     function populateList(targetId, items, factory, emptyMsg, spanAllCols) {
       const host = document.getElementById(targetId);
+      if (!host) return;
       host.innerHTML = "";
       if (!items.length) {
         if (!emptyMsg) return;
@@ -2921,9 +3005,7 @@
         host.appendChild(div);
         return;
       }
-      items.forEach(function (item, idx) {
-        host.appendChild(factory(item, idx));
-      });
+      items.forEach(function (item, idx) { host.appendChild(factory(item, idx)); });
     }
 
     function renderSearchSuggestions(q) {
@@ -2941,7 +3023,6 @@
         return g.name.toLowerCase().startsWith(q) ||
           g.name.toLowerCase().split(/\s+/).some(function (w) { return w.startsWith(q); });
       });
-
       const substringMatches = GAMES.filter(function (g) {
         return g.name.toLowerCase().includes(q) && !prefixMatches.includes(g);
       });
@@ -2954,7 +3035,7 @@
       }
 
       box.style.display = "block";
-      titleEl.textContent = 'Suggested Apps For "' + toTitleCase(q) + '" (Tap To Jump):';
+      titleEl.textContent = 'Suggested Apps For "' + toTitleCase(q) + '":';
       listEl.innerHTML = "";
 
       matches.forEach(function (g) {
@@ -2966,7 +3047,7 @@
           const inp = document.getElementById("searchInp");
           inp.value = g.name;
           renderDirectory();
-          scrollToGameCard(g);
+          highlightGameCardWithoutScroll(g);
         });
         listEl.appendChild(btn);
       });
@@ -2978,6 +3059,9 @@
     }
 
     function renderDirectory() {
+      renderLaunch20Grid();
+      if (showNewLaunchesSection) return;
+
       const q = document.getElementById("searchInp").value.toLowerCase().trim();
       document.getElementById("clearInpBtn").style.display = q ? "block" : "none";
       renderSearchSuggestions(q);
@@ -2992,14 +3076,7 @@
       const searchBox = document.getElementById("searchTopBox");
       if (q) {
         searchBox.style.display = "block";
-        document.getElementById("searchTopCount").textContent = String(matchedAll.length);
-        populateList(
-          "searchTopGrid",
-          matchedAll,
-          function (g) { return buildCompactNewCard(g, activeTab === "all"); },
-          'No Matching Game Found For "' + q + '".',
-          true
-        );
+        populateList("searchTopGrid", matchedAll, function (g) { return buildCompactNewCard(g, activeTab === "all"); }, 'No Matching Game Found For "' + toTitleCase(q) + '".', true);
       } else {
         searchBox.style.display = "none";
       }
@@ -3009,7 +3086,12 @@
       const megaRaw = GAMES.filter(function (g) { return g.series === "mega"; });
       const rummyRaw = GAMES.filter(function (g) { return g.series === "rummy"; });
       const jaihoRaw = GAMES.filter(function (g) { return g.series === "jaiho"; });
-      const otherRaw = GAMES.filter(function (g) { return g.series === "other"; });
+      const spinRaw = GAMES.filter(function (g) { return g.gameType === "spin"; });
+      const slotsRaw = GAMES.filter(function (g) { return g.gameType === "slots"; });
+      const arcadeRaw = GAMES.filter(function (g) { return g.gameType === "arcade"; });
+      const yonoVipRaw = GAMES.filter(function (g) {
+        return g.series === "other" && (g.gameType === "yono" || g.gameType === "vip777");
+      });
       const directoryRaw = GAMES.filter(function (g) { return g.series !== "diwa"; });
 
       const diwaList = q ? diwaRaw.filter(isMatch) : diwaRaw;
@@ -3020,16 +3102,11 @@
       const megaList = q ? megaRaw.filter(isMatch) : megaRaw;
       const rummyList = q ? rummyRaw.filter(isMatch) : rummyRaw;
       const jaihoList = q ? jaihoRaw.filter(isMatch) : jaihoRaw;
-      const otherList = q ? otherRaw.filter(isMatch) : otherRaw;
+      const spinList = q ? spinRaw.filter(isMatch) : spinRaw;
+      const slotsList = q ? slotsRaw.filter(isMatch) : slotsRaw;
+      const arcadeList = q ? arcadeRaw.filter(isMatch) : arcadeRaw;
+      const yonoVipList = q ? yonoVipRaw.filter(isMatch) : yonoVipRaw;
       const allList = q ? directoryRaw.filter(isMatch) : directoryRaw;
-
-      document.getElementById("homeNewCount").textContent = String(newList.length);
-      document.getElementById("homeRummyCount").textContent = String(rummyList.length);
-      document.getElementById("homeJaihoCount").textContent = String(jaihoList.length);
-      document.getElementById("homeOtherCount").textContent = String(otherList.length);
-      document.getElementById("allGridCount").textContent = String(allList.length);
-      document.getElementById("diwaTopCount").textContent = String(diwaTopList.length);
-      document.getElementById("diwaMoreCount").textContent = String(diwaMoreList.length);
 
       const showSec = function (list) { return !q || list.length > 0; };
       toggleBlockVisibility("homeNewBox", showSec(newList));
@@ -3037,7 +3114,10 @@
       toggleBlockVisibility("homeMidNote", !q);
       toggleBlockVisibility("homeRummyBox", showSec(rummyList));
       toggleBlockVisibility("homeJaihoBox", showSec(jaihoList));
-      toggleBlockVisibility("homeOtherBox", showSec(otherList));
+      toggleBlockVisibility("homeSpinBox", showSec(spinList));
+      toggleBlockVisibility("homeSlotsBox", showSec(slotsList));
+      toggleBlockVisibility("homeArcadeBox", showSec(arcadeList));
+      toggleBlockVisibility("homeYonoVipBox", showSec(yonoVipList));
       toggleBlockVisibility("allAppsBox", showSec(allList));
       toggleBlockVisibility("diwaTopBox", showSec(diwaTopList));
       toggleBlockVisibility("diwaMoreBox", showSec(diwaMoreList));
@@ -3049,22 +3129,25 @@
       toggleBlockVisibility("homeRummyBand3", !q || r3.length > 0);
       toggleBlockVisibility("homeRummyBand1", !q || r1.length > 0);
 
-      const o4 = otherList.slice(0, 8);
-      const o1 = otherList.slice(8);
-      toggleBlockVisibility("homeOtherBand4", !q || o4.length > 0);
-      toggleBlockVisibility("homeOtherBand1", !q || o1.length > 0);
+      const y4 = yonoVipList.slice(0, 8);
+      const y1 = yonoVipList.slice(8);
+      toggleBlockVisibility("homeYonoVipBand4", !q || y4.length > 0);
+      toggleBlockVisibility("homeYonoVipBand1", !q || y1.length > 0);
 
       populateList("homeNewRow2", newList, function (g) { return buildCompactNewCard(g, false); }, "", true);
       populateList("homeMegaBonusRow3", megaList, function (g) { return buildMegaTileCard(g); }, "", true);
 
-      populateList("homeRummyRow4", r4, function (g) { return buildGridCard(g, false, "row4"); }, "", true);
-      populateList("homeRummyRow3", r3, function (g) { return buildGridCard(g, false); }, "", true);
-      populateList("homeRummyRow1", r1, function (g, i) { return buildSingleCard(g, i, false); }, "", false);
+      populateList("homeRummyRow4", r4, function (g) { return buildCompactNewCard(g, false, "row4"); }, "", true);
+      populateList("homeRummyRow3", r3, function (g) { return buildCompactNewCard(g, false); }, "", true);
+      populateList("homeRummyRow1", r1, function (g) { return buildCompactNewCard(g, false); }, "", false);
 
       populateList("homeJaihoRow2", jaihoList, function (g) { return buildCompactNewCard(g, false); }, "", true);
+      populateList("homeSpinRow3", spinList, function (g) { return buildCompactNewCard(g, false); }, "", true);
+      populateList("homeSlotsRow3", slotsList, function (g) { return buildCompactNewCard(g, false); }, "", true);
+      populateList("homeArcadeRow3", arcadeList, function (g) { return buildCompactNewCard(g, false); }, "", true);
 
-      populateList("homeOtherRow4", o4, function (g) { return buildGridCard(g, false, "row4"); }, "", true);
-      populateList("homeOtherRow1", o1, function (g, i) { return buildSingleCard(g, i, false); }, "", false);
+      populateList("homeYonoVipRow4", y4, function (g) { return buildCompactNewCard(g, false, "row4"); }, "", true);
+      populateList("homeYonoVipRow1", y1, function (g) { return buildCompactNewCard(g, false); }, "", false);
 
       populateList("allAppsRow3", allList, function (g) { return buildCompactNewCard(g, true); }, "", true);
 
@@ -3072,8 +3155,9 @@
       populateList("diwaMoreRow3", diwaMoreList, function (g) { return buildCompactNewCard(g, false); }, "", true);
     }
 
-    function setTab(tab, scrollTop) {
+    function setTab(tab, scrollTop, openLaunches) {
       activeTab = tab;
+      showNewLaunchesSection = !!openLaunches;
       subViewOpen = false;
       document.getElementById("viewGameDetail").style.display = "none";
       document.getElementById("viewTelegramHub").style.display = "none";
@@ -3082,25 +3166,265 @@
       document.getElementById("viewHome").style.display = tab === "home" ? "block" : "none";
       document.getElementById("viewAllApps").style.display = tab === "all" ? "block" : "none";
       document.getElementById("viewAllDiwa").style.display = tab === "diwa" ? "block" : "none";
-      syncHeaderAndHeroForTab(tab);
+      applyNewLaunchesExclusiveMode();
 
-      document.querySelectorAll(".dock-item").forEach(function (el) {
-        el.classList.remove("active");
-      });
+      document.querySelectorAll(".dock-item").forEach(function (el) { el.classList.remove("active"); });
       const currentDock = document.getElementById("tab-" + tab);
       if (currentDock) currentDock.classList.add("active");
 
       renderDirectory();
       if (scrollTop === true) {
         savedScrollY = 0;
-        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+        window.scrollTo(0, 0);
       }
     }
 
+    function getGamesForInlineCategory(catKey) {
+      if (catKey === "all-yono") {
+        return GAMES.filter(function (g) { return g.series !== "diwa"; });
+      }
+      if (catKey === "new-yono") {
+        return GAMES.filter(function (g) { return g.series === "new"; });
+      }
+      if (catKey === "mega-bonus") {
+        return GAMES.filter(function (g) { return g.series === "mega"; });
+      }
+      if (catKey === "new-launches") {
+        return NEW_LAUNCH_ITEMS_20;
+      }
+      if (catKey === "rummy") {
+        return GAMES.filter(function (g) { return g.gameType === "rummy"; });
+      }
+      if (catKey === "jaiho") {
+        return GAMES.filter(function (g) { return g.gameType === "jaiho"; });
+      }
+      if (catKey === "spin") {
+        return GAMES.filter(function (g) { return g.gameType === "spin"; });
+      }
+      if (catKey === "slots") {
+        return GAMES.filter(function (g) { return g.gameType === "slots"; });
+      }
+      if (catKey === "arcade") {
+        return GAMES.filter(function (g) { return g.gameType === "arcade"; });
+      }
+      if (catKey === "yono-vip777") {
+        return GAMES.filter(function (g) { return g.gameType === "yono" || g.gameType === "vip777"; });
+      }
+      if (catKey === "all-diwa") {
+        return GAMES.filter(function (g) { return g.series === "diwa"; });
+      }
+      return [];
+    }
+
+    function renderInlineCategoryGames(catKey, labelText) {
+      const box = document.getElementById("inlineCatGamesBox");
+      if (!box) return;
+
+      if (activeInlineCatKey === catKey && box.classList.contains("open")) {
+        activeInlineCatKey = "";
+        box.classList.remove("open");
+        box.innerHTML = "";
+        document.querySelectorAll(".cat-opt-btn").forEach(function (b) { b.classList.remove("active-opt"); });
+        return;
+      }
+
+      activeInlineCatKey = catKey;
+      document.querySelectorAll(".cat-opt-btn").forEach(function (b) {
+        b.classList.toggle("active-opt", b.getAttribute("data-cat-key") === catKey);
+      });
+
+      const list = getGamesForInlineCategory(catKey);
+      box.innerHTML =
+        '<div class="inline-cat-games-head">' +
+          '<span class="inline-cat-games-title">' + labelText + '</span>' +
+          '<button type="button" class="guide-hide-btn" id="inlineCatHideBtn">Hide Games ✕</button>' +
+        '</div>' +
+        '<div class="row-of-3" id="inlineCatGamesGrid"></div>';
+
+      box.classList.add("open");
+
+      populateList("inlineCatGamesGrid", list, function (g) {
+        return buildCompactNewCard(g, false);
+      }, "No Games Found In This Option.", true);
+
+      document.getElementById("inlineCatHideBtn").addEventListener("click", function (e) {
+        e.stopPropagation();
+        activeInlineCatKey = "";
+        box.classList.remove("open");
+        box.innerHTML = "";
+        document.querySelectorAll(".cat-opt-btn").forEach(function (b) { b.classList.remove("active-opt"); });
+      });
+    }
+
+    function hideGuideDrawer() {
+      const panel = document.getElementById("guideDetailDrawer");
+      activeGuideKey = "";
+      activeInlineCatKey = "";
+      panel.classList.remove("open");
+      panel.innerHTML = "";
+      document.querySelectorAll(".how-step-tile").forEach(function (tile) {
+        tile.classList.remove("active-tile");
+      });
+    }
+
+    function toggleGuideCard(mode) {
+      const panel = document.getElementById("guideDetailDrawer");
+
+      if (activeGuideKey === mode && panel.classList.contains("open")) {
+        hideGuideDrawer();
+        return;
+      }
+
+      activeGuideKey = mode;
+      activeInlineCatKey = "";
+      document.querySelectorAll(".how-step-tile").forEach(function (tile) {
+        tile.classList.toggle("active-tile", tile.getAttribute("data-guide-key") === mode);
+      });
+
+      let titleText = "";
+      let bodyHtml = "";
+
+      if (mode === "category") {
+        const categoriesList = [
+          { key: "all-yono", label: "All Yono Games" },
+          { key: "new-yono", label: "New Yono Games" },
+          { key: "mega-bonus", label: "Highest Bonus Picks" },
+          { key: "new-launches", label: "New Launches" },
+          { key: "rummy", label: "Rummy Series" },
+          { key: "jaiho", label: "Jaiho Series" },
+          { key: "spin", label: "Spin Series" },
+          { key: "slots", label: "Slots Series" },
+          { key: "arcade", label: "Arcade Series" },
+          { key: "yono-vip777", label: "Yono, 777 & Vip Series" },
+          { key: "all-diwa", label: "All Diwa Series" }
+        ];
+
+        const pillsHtml = categoriesList.map(function (c) {
+          return '<button type="button" class="cat-opt-btn" data-cat-key="' + c.key + '" data-cat-label="' + c.label + '">' +
+            c.label +
+          '</button>';
+        }).join("");
+
+        titleText = "Series Wise Categories";
+        bodyHtml =
+          '<div class="cat-option-pills">' + pillsHtml + '</div>' +
+          '<p style="font-size:10.8px;color:#cbd5e1;line-height:1.45;">Kisi bhi series option par tap karne par <strong>isi ke neeche</strong> us type ke games show honge (alag page nahi khulega). Usi option par dubara tap karne par hide ho jayenge.</p>' +
+          '<div class="inline-cat-games-box" id="inlineCatGamesBox"></div>';
+      } else if (mode === "details") {
+        titleText = "Read App Details — Bonus & Rules";
+        bodyHtml =
+          '<p style="font-size:11.4px;color:#f8fafc;line-height:1.5;margin-bottom:6px;"><strong>Bonus &amp; Withdrawal:</strong> Sign-up bonus ranges depend on app terms; minimum withdrawal is generally <strong>₹100</strong> (minimum deposit ₹10 where applicable in Diwa lobby).</p>' +
+          '<p style="font-size:11.2px;color:#bef264;font-weight:800;">Supported On Android Only (Not For IPhone). Tap This Card Again To Hide.</p>';
+      } else if (mode === "download") {
+        titleText = "Verify And Download — How To Download";
+        bodyHtml =
+          '<p style="font-size:11.4px;color:#f8fafc;line-height:1.5;">' +
+          '<strong>How To Download:</strong><br>' +
+          '1. Pick Your Game From New Launches, Series Wise Sections, Or All Diwa.<br>' +
+          '2. Check Bonus Info And Tap <strong>Download</strong>.<br>' +
+          '3. Open On An <strong>Android</strong> Phone (Not Supported On IPhone) And Check Storage/Permissions Before Installing.</p>';
+      } else if (mode === "safe") {
+        titleText = "Safe To Play Guidelines";
+        bodyHtml =
+          '<p style="font-size:11.4px;color:#f8fafc;line-height:1.5;">' +
+          '<strong>Warning:</strong> Don\'t Deposit Any Game, Just Play Free And Enjoy. Never Add Real Money Or Chase Losses. 18+ Only — Always Play Responsibly For Casual Fun.<br>' +
+          '<span style="color:#fde047;font-weight:800;">Tip: Tap "Safe To Play" Card Again To Hide This Box.</span></p>';
+      }
+
+      panel.innerHTML =
+        '<div class="guide-drawer-top">' +
+          '<span class="guide-drawer-heading">' + titleText + '</span>' +
+          '<button type="button" class="guide-hide-btn" id="guideDrawerHideBtn">Hide ✕</button>' +
+        '</div>' +
+        bodyHtml;
+
+      panel.classList.add("open");
+
+      document.getElementById("guideDrawerHideBtn").addEventListener("click", function (e) {
+        e.stopPropagation();
+        hideGuideDrawer();
+      });
+
+      if (mode === "category") {
+        panel.querySelectorAll(".cat-opt-btn").forEach(function (btn) {
+          btn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            const key = btn.getAttribute("data-cat-key");
+            const lbl = btn.getAttribute("data-cat-label");
+            renderInlineCategoryGames(key, lbl);
+          });
+        });
+      }
+    }
+
+    // Drawer & Menu Wiring
+    document.getElementById("openDashBtn").addEventListener("click", openDashDrawer);
+    document.getElementById("closeDashBtn").addEventListener("click", closeDashDrawer);
+    document.getElementById("dashBackdrop").addEventListener("click", closeDashDrawer);
+
+    document.getElementById("drawerHomeBtn").addEventListener("click", function () {
+      closeDashDrawer();
+      setTab("home", true, false);
+    });
+    document.getElementById("drawerAllYonoBtn").addEventListener("click", function () {
+      closeDashDrawer();
+      setTab("home", false, false);
+      flashCardWithoutScroll("homeRummyBox");
+    });
+    document.getElementById("drawerNewYonoBtn").addEventListener("click", function () {
+      closeDashDrawer();
+      setTab("home", false, false);
+      flashCardWithoutScroll("homeNewBox");
+    });
+    document.getElementById("drawerAllDiwaBtn").addEventListener("click", function () {
+      closeDashDrawer();
+      setTab("diwa", true, false);
+    });
+    document.getElementById("drawerDirectDownloadBtn").addEventListener("click", function () {
+      closeDashDrawer();
+      setTab("all", true, false);
+    });
+    document.getElementById("drawerContactLink").addEventListener("click", function () {
+      closeDashDrawer();
+    });
+    document.getElementById("drawerAboutToggleBtn").addEventListener("click", function () {
+      const aboutPanel = document.getElementById("aboutDrawerPanel");
+      const arrow = document.getElementById("aboutArrow");
+      const open = aboutPanel.classList.toggle("open");
+      arrow.innerHTML = open ? "&#9652;" : "&#9662;";
+    });
+
+    // Switcher Pills
+    document.getElementById("btnSwitchAllYonoApps").addEventListener("click", function () {
+      showNewLaunchesSection = false;
+      applyNewLaunchesExclusiveMode();
+      renderDirectory();
+    });
+
+    document.getElementById("btnSwitchNewLaunches").addEventListener("click", function () {
+      showNewLaunchesSection = true;
+      applyNewLaunchesExclusiveMode();
+      renderLaunch20Grid();
+    });
+
+    // 4 Hub Guide Cards
+    document.getElementById("tileChooseCategory").addEventListener("click", function () {
+      toggleGuideCard("category");
+    });
+    document.getElementById("tileReadAppDetails").addEventListener("click", function () {
+      toggleGuideCard("details");
+    });
+    document.getElementById("tileVerifyDownload").addEventListener("click", function () {
+      toggleGuideCard("download");
+    });
+    document.getElementById("tileSafeToPlay").addEventListener("click", function () {
+      toggleGuideCard("safe");
+    });
+
     document.getElementById("themeSwitch").addEventListener("click", toggleWhiteDark);
-    document.getElementById("tab-home").addEventListener("click", function () { setTab("home", true); });
-    document.getElementById("tab-all").addEventListener("click", function () { setTab("all", true); });
-    document.getElementById("tab-diwa").addEventListener("click", function () { setTab("diwa", true); });
+    document.getElementById("tab-home").addEventListener("click", function () { setTab("home", true, false); });
+    document.getElementById("tab-all").addEventListener("click", function () { setTab("all", true, false); });
+    document.getElementById("tab-diwa").addEventListener("click", function () { setTab("diwa", true, false); });
 
     document.getElementById("openTgHubTop").addEventListener("click", openTelegramHubView);
     document.getElementById("openTgHubBanner").addEventListener("click", openTelegramHubView);
@@ -3108,12 +3432,7 @@
     document.getElementById("backFromTgBtn").addEventListener("click", closeSubView);
     document.getElementById("backToListBtn").addEventListener("click", closeSubView);
 
-    document.getElementById("detailDownloadLink").addEventListener("click", function (e) {
-      playButtonTapAnimation(e.currentTarget);
-    });
-
     document.getElementById("searchInp").addEventListener("input", renderDirectory);
-
     document.getElementById("clearInpBtn").addEventListener("click", function () {
       const box = document.getElementById("searchInp");
       box.value = "";
@@ -3121,29 +3440,12 @@
       box.focus();
     });
 
-    document.getElementById("topBrandBtn").addEventListener("click", function (e) {
-      e.preventDefault();
-      setTab("home", true);
-    });
-    document.getElementById("footLinkHome").addEventListener("click", function (e) {
-      e.preventDefault();
-      setTab("home", true);
-    });
-    document.getElementById("footLinkAll").addEventListener("click", function (e) {
-      e.preventDefault();
-      setTab("all", true);
-    });
-    document.getElementById("footLinkDiwa").addEventListener("click", function (e) {
-      e.preventDefault();
-      setTab("diwa", true);
-    });
-    document.getElementById("footLinkTg").addEventListener("click", function (e) {
-      e.preventDefault();
-      openTelegramHubView();
-    });
+    document.getElementById("topBrandBtn").addEventListener("click", function (e) { e.preventDefault(); setTab("home", true, false); });
+    document.getElementById("footLinkHome").addEventListener("click", function (e) { e.preventDefault(); setTab("home", true, false); });
+    document.getElementById("footLinkAll").addEventListener("click", function (e) { e.preventDefault(); setTab("home", false, false); flashCardWithoutScroll("homeRummyBox"); });
+    document.getElementById("footLinkDiwa").addEventListener("click", function (e) { e.preventDefault(); setTab("diwa", true, false); });
 
     (function boot() {
-      mountHeaderSlider();
       wireBrandImg("headerLogo", "headerLogoFallback");
       wireBrandImg("footLogo", "footLogoFallback");
 
